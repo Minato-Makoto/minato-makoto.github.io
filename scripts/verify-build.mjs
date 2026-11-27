@@ -171,6 +171,17 @@ function checkDataAndLayoutSeparation() {
   }
 
   // Verify base layout separation on _site/404.html vs portfolio layout on _site/work/harmony-2025/index.html
+  const tokensCss = readText(path.join(ROOT, 'assets', 'css', 'tokens.css'));
+  const nodesDataJs = readText(path.join(ROOT, 'assets', 'js', 'nodes-data.js'));
+  const nodeWMatch = tokensCss.match(/--node-w:\s*(\d+)px/);
+  const nodeHMatch = tokensCss.match(/--node-h:\s*(\d+)px/);
+  assert.ok(nodeWMatch && nodeHMatch, 'Missing --node-w or --node-h in assets/css/tokens.css');
+  const expectedViewBox = `viewBox="0 0 ${nodeWMatch[1]} ${nodeHMatch[1]}"`;
+  assert.ok(
+    nodesDataJs.includes(expectedViewBox),
+    `Poster SVG viewBox in assets/js/nodes-data.js must match tokens.css (${expectedViewBox})`
+  );
+
   const notFoundHtml = readText(path.join(SITE_DIR, '404.html'));
   assert.match(notFoundHtml, /<meta name="robots" content="noindex">/i);
   assert.match(notFoundHtml, /href="\/assets\/css\/tokens\.css"/);
@@ -220,10 +231,13 @@ function checkDataAndLayoutSeparation() {
   assert.match(homeHtml, /<html[^>]+lang="vi"/i);
   assert.match(homeHtml, /G-7LSEN9HJPK/);
   assert.match(homeHtml, /<link rel="canonical" href="https:\/\/minato-makoto\.github\.io\/">/);
+  assert.match(homeHtml, /<meta property="og:site_name" content="Minato Makoto Portfolio">/);
+  assert.match(homeHtml, /<meta property="og:locale" content="vi_VN">/);
   const homeLdMatches = [...homeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   assert.equal(homeLdMatches.length, 1, 'Expected 1 JSON-LD block on /');
   const homeLd = JSON.parse(homeLdMatches[0][1]);
   assert.ok(Array.isArray(homeLd) && homeLd[0]['@type'] === 'Person' && homeLd[1]['@type'] === 'CollectionPage');
+  assert.equal(homeLd[0].birthDate, catalog.author.birthDateIso, 'Home Person.birthDate mismatch');
   assert.equal(homeLd[1].mainEntity.itemListElement.length, 13);
 
   const homeBubbleMatch = homeHtml.match(/<div class="chat-bubble">([\s\S]*?)<\/div>/);
@@ -246,6 +260,8 @@ function checkDataAndLayoutSeparation() {
 
     const ogUrlMatch = html.match(/<meta property="og:url" content="([^"]+)">/i);
     assert.ok(ogUrlMatch && ogUrlMatch[1] === canonicalMatch[1], `og:url mismatch on ${node.permalink}`);
+    assert.match(html, /<meta property="og:site_name" content="Minato Makoto Portfolio">/);
+    assert.match(html, /<meta property="og:locale" content="vi_VN">/);
 
     const nodeExpr = exprs.byNodeId[node.id];
     const bubbleMatch = html.match(/<div class="chat-bubble">([\s\S]*?)<\/div>/);
@@ -277,6 +293,7 @@ function checkDataAndLayoutSeparation() {
     if (node.id === 'genesis-node') {
       assert.equal(ld['@type'], 'ProfilePage');
       assert.equal(ld.mainEntity['@type'], 'Person');
+      assert.equal(ld.mainEntity.birthDate, catalog.author.birthDateIso);
       assert.equal(ld.mainEntity.sameAs.length, 5);
     } else if (node.video && node.video.exportVideoObject === true) {
       assert.equal(ld['@type'], 'VideoObject');
@@ -363,6 +380,8 @@ function checkStaticArtifact(catalog) {
 
   // 3. Excluded authoring/source & non-published legacy files must not enter _site
   for (const excluded of [
+    'README.md',
+    'THIRD_PARTY_NOTICES.md',
     'Portfolio_LuongBaoHuy_EN.pdf',
     'portfolio-design-research.md',
     'docs',

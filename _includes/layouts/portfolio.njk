@@ -49,7 +49,7 @@ isPortfolioLayout: true
   <aside class="z-scrubber" aria-label="Danh sách tác phẩm">
     <div class="z-scrubber-head">
       <span>Tác phẩm</span>
-      <strong id="scrubber-readout">{{ ('Mục ' + currentNode.code + ' / 12') if currentNode else 'Bản đồ' }}</strong>
+      <strong id="scrubber-readout">{{ ('Mục ' + currentNode.code + ' / ' + catalog.nodes[catalog.nodes.length - 1].code) if currentNode else 'Bản đồ' }}</strong>
     </div>
     <nav class="z-stops-list" id="z-stops-list" aria-label="Danh sách 13 tác phẩm và hồ sơ">
       <div class="z-progress-fill" id="z-progress-fill"></div>

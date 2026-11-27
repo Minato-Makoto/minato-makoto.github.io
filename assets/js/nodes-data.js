@@ -162,29 +162,33 @@
     return '';
   }
 
-  // Procedural FUI Schematic Poster Generator scaled to 640x384 (clean geometry without telemetry text)
+  // Procedural FUI Schematic Poster Generator scaled to 690x444 (matches --node-w / --node-h)
   function buildPosterSVG(node, index) {
+    const W = 690;
+    const H = 444;
+    const CX = W * 0.5;
+    const CY = H * 0.5;
     const seed = (index + 1) * 37;
     const rings = 3 + (index % 2);
     let ringMarkup = '';
     for (let r = 1; r <= rings; r++) {
-      const rad = 40 * r + (index % 2) * 13;
+      const rad = 44 * r + (index % 2) * 14;
       const dash = r % 2 === 0 ? '6 8' : '22 6 4 6';
       const spinClass = r % 2 === 0 ? 'orbit-ring-ccw' : 'orbit-ring-cw';
-      ringMarkup += `<circle class="${spinClass}" cx="320" cy="192" r="${rad}" fill="none" stroke="${r === 1 ? node.accent : 'rgba(236,232,223,0.16)'}" stroke-width="${r === 1 ? 1.45 : 1}" stroke-dasharray="${dash}" />`;
+      ringMarkup += `<circle class="${spinClass}" cx="${CX}" cy="${CY}" r="${rad}" fill="none" stroke="${r === 1 ? node.accent : 'rgba(236,232,223,0.16)'}" stroke-width="${r === 1 ? 1.45 : 1}" stroke-dasharray="${dash}" />`;
     }
 
     let bars = '';
-    for (let b = 0; b < 32; b++) {
-      const x = 58 + b * 16.5;
-      const h = 14 + ((b * seed * 7) % 72);
-      const y = 192 - h / 2;
+    for (let b = 0; b < 35; b++) {
+      const x = 56 + b * 17;
+      const h = 16 + ((b * seed * 7) % 82);
+      const y = CY - h / 2;
       const isHighlight = b % 6 === index % 6;
       bars += `<rect x="${x}" y="${y}" width="2.5" height="${h}" fill="${isHighlight ? node.accent : 'rgba(236,232,223,0.16)'}" />`;
     }
 
     return `
-      <svg class="poster-art" viewBox="0 0 640 384" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="poster-art" viewBox="0 0 690 444" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <radialGradient id="glow-${index}" cx="50%" cy="50%" r="58%">
             <stop offset="0%" stop-color="${node.accent}" stop-opacity="0.22"/>
@@ -192,11 +196,11 @@
             <stop offset="100%" stop-color="#070706" stop-opacity="1"/>
           </radialGradient>
         </defs>
-        <rect width="640" height="384" fill="url(#glow-${index})"/>
-        <line x1="0" y1="192" x2="640" y2="192" stroke="rgba(236,232,223,0.1)" stroke-width="1"/>
-        <line x1="320" y1="0" x2="320" y2="384" stroke="rgba(236,232,223,0.1)" stroke-width="1"/>
-        <line x1="0" y1="0" x2="640" y2="384" stroke="rgba(236,232,223,0.04)" stroke-width="1"/>
-        <line x1="640" y1="0" x2="0" y2="384" stroke="rgba(236,232,223,0.04)" stroke-width="1"/>
+        <rect width="690" height="444" fill="url(#glow-${index})"/>
+        <line x1="0" y1="${CY}" x2="${W}" y2="${CY}" stroke="rgba(236,232,223,0.1)" stroke-width="1"/>
+        <line x1="${CX}" y1="0" x2="${CX}" y2="${H}" stroke="rgba(236,232,223,0.1)" stroke-width="1"/>
+        <line x1="0" y1="0" x2="${W}" y2="${H}" stroke="rgba(236,232,223,0.04)" stroke-width="1"/>
+        <line x1="${W}" y1="0" x2="0" y2="${H}" stroke="rgba(236,232,223,0.04)" stroke-width="1"/>
         ${ringMarkup}
         <g opacity="0.62">${bars}</g>
       </svg>

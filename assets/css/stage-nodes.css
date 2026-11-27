@@ -254,7 +254,7 @@ body:not([data-scene-state="3d"]) .overview-labels-layer {
 }
 
 /* =========================================================================
-   3. ENLARGED 4-LAYER FLOATING 3D HUD NODE (640x384 native)
+   3. ENLARGED 4-LAYER FLOATING 3D HUD NODE (690x444 native via --node-w / --node-h)
    ========================================================================= */
 .hud-node {
   position: absolute;
@@ -360,12 +360,12 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
 }
 
 .poster-art .orbit-ring-cw {
-  transform-origin: 320px 192px;
+  transform-origin: 345px 222px;
   animation: hud-spin-cw 38s linear infinite;
 }
 
 .poster-art .orbit-ring-ccw {
-  transform-origin: 320px 192px;
+  transform-origin: 345px 222px;
   animation: hud-spin-ccw 28s linear infinite;
 }
 
@@ -400,7 +400,7 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
 
 @keyframes node-horizon-loop {
   0%   { transform: translateY(-40px); }
-  100% { transform: translateY(336px); }
+  100% { transform: translateY(calc(var(--node-h, 444px) - 48px)); }
 }
 
 .node-shimmer {

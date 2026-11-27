@@ -26,6 +26,10 @@
   const OVERVIEW_LABEL_OFFSET_LOCAL = 14;
   const OVERVIEW_LABEL_GAP_PX = 8;
   const JOURNEY_STATION_RY = 0.12;
+  const JOURNEY_CAM_PARALLAX_X = 22;
+  const JOURNEY_CAM_PARALLAX_Y = 15;
+  const OVERVIEW_CAM_PARALLAX_X = 16;
+  const OVERVIEW_CAM_PARALLAX_Y = 11;
   const cardMetrics = { halfW: 345, halfH: 222, labelLocalY: -236, dirty: true };
 
   const state = {
@@ -83,6 +87,14 @@
   let pulsePointsMesh = null;
   let pulseProgress = 0;
   let lastTickMs = 0;
+  let rafId = 0;
+  let webglContextLost = false;
+
+  function scheduleTick() {
+    if (!rafId && !document.hidden && !webglContextLost) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
 
   let projVec = null;
   let labelProjVec = null;
@@ -299,7 +311,36 @@
       frame.remove();
     });
 
-    requestAnimationFrame(tick);
+    canvas.addEventListener('webglcontextlost', (ev) => {
+      ev.preventDefault();
+      webglContextLost = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTickMs = 0;
+    });
+
+    canvas.addEventListener('webglcontextrestored', () => {
+      webglContextLost = false;
+      lastTickMs = 0;
+      scheduleTick();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastTickMs = 0;
+      } else {
+        lastTickMs = 0;
+        scheduleTick();
+      }
+    });
+
+    scheduleTick();
   }
 
   function createStarlightTexture() {
@@ -617,7 +658,7 @@
         ev.stopPropagation();
         if (state.mode === 'OVERVIEW' || state.activeNodeId !== node.id) {
           goToStation(node.id, { historyMode: 'push' });
-        } else {
+        } else if (!state.stageMoving) {
           toggleNodePrimaryAction(node.id);
         }
       });
@@ -796,8 +837,9 @@
     });
 
     const n = NODES[activeIdx];
+    const maxCode = NODES[NODES.length - 1].code;
     const scrubReadout = document.getElementById('scrubber-readout');
-    if (scrubReadout && n) scrubReadout.textContent = `Mục ${n.code} / 12`;
+    if (scrubReadout && n) scrubReadout.textContent = `Mục ${n.code} / ${maxCode}`;
     const pct = NODES.length > 1 ? (activeIdx / (NODES.length - 1)) * 100 : 0;
     const progressFill = document.getElementById('z-progress-fill');
     if (progressFill) progressFill.style.height = `${pct.toFixed(1)}%`;
@@ -1365,6 +1407,9 @@
   }
 
   function getNodePortScreenCoords(item) {
+    if (cardMetrics.dirty) {
+      syncCardMetrics();
+    }
     if (item && item.portRightEl) {
       const rect = item.portRightEl.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
@@ -1374,12 +1419,10 @@
         };
       }
     }
-    projVec.copy(item.cssObj.position);
-    projVec.x += 160;
-    projVec.project(camera);
+    const fallbackPt = projectCardLocalPoint(item.cssObj, cardMetrics.halfW, 0, 0, window.innerWidth, window.innerHeight);
     return {
-      x: (projVec.x * 0.5 + 0.5) * window.innerWidth,
-      y: (-projVec.y * 0.5 + 0.5) * window.innerHeight
+      x: fallbackPt.x,
+      y: fallbackPt.y
     };
   }
 
@@ -1387,13 +1430,16 @@
     if (!item) return false;
     if (state.mode === 'OVERVIEW') return !state.stageMoving;
     if (state.flightActive || state.freeScrollRoaming) return false;
-    const expectedCamX = state.camTargetPos.x + state.smoothPointerX * 22;
+    const expectedCamX = state.camTargetPos.x + state.smoothPointerX * JOURNEY_CAM_PARALLAX_X;
+    const expectedCamY = state.camTargetPos.y - state.smoothPointerY * JOURNEY_CAM_PARALLAX_Y;
     const camCloseZ = Math.abs(state.camPos.z - state.camTargetPos.z) <= 30;
     const camCloseX = Math.abs(state.camPos.x - expectedCamX) <= 30;
+    const camCloseY = Math.abs(state.camPos.y - expectedCamY) <= 30;
     const cardCloseZ = Math.abs(item.cssObj.position.z - item.targetPos.z) <= 30;
     const cardCloseX = Math.abs(item.cssObj.position.x - item.targetPos.x) <= 30;
+    const cardCloseY = Math.abs(item.cssObj.position.y - item.targetPos.y) <= 30;
     const cardCloseScale = Math.abs(item.cssObj.scale.x - item.targetScale) <= 0.016;
-    return camCloseZ && camCloseX && cardCloseZ && cardCloseX && cardCloseScale;
+    return camCloseZ && camCloseX && camCloseY && cardCloseZ && cardCloseX && cardCloseY && cardCloseScale;
   }
 
   function updateScreenTether(nowMs) {
@@ -1617,7 +1663,7 @@
       const item = nodeDomItems[i];
       const settledInOverview =
         Math.abs(item.cssObj.position.z - item.targetPos.z) <= 180 &&
-        item.cssObj.scale.x <= 0.34;
+        item.cssObj.scale.x <= item.targetScale + 0.08;
 
       if (!settledInOverview) {
         projected[i] = null;
@@ -1737,7 +1783,12 @@
   }
 
   function tick(nowMs) {
-    requestAnimationFrame(tick);
+    rafId = 0;
+    if (document.hidden || webglContextLost) {
+      lastTickMs = 0;
+      return;
+    }
+    scheduleTick();
     const now = nowMs || performance.now();
     const dtMs = lastTickMs > 0 ? Math.min(80, Math.max(4, now - lastTickMs)) : 16.667;
     lastTickMs = now;
@@ -1800,8 +1851,8 @@
     }
 
     const isJourney = state.mode === 'JOURNEY';
-    const camParallaxX = isJourney ? state.smoothPointerX * 22 : state.smoothPointerX * 16;
-    const camParallaxY = isJourney ? -state.smoothPointerY * 15 : -state.smoothPointerY * 11;
+    const camParallaxX = state.smoothPointerX * (isJourney ? JOURNEY_CAM_PARALLAX_X : OVERVIEW_CAM_PARALLAX_X);
+    const camParallaxY = -state.smoothPointerY * (isJourney ? JOURNEY_CAM_PARALLAX_Y : OVERVIEW_CAM_PARALLAX_Y);
     const lookParallaxX = isJourney ? state.smoothPointerX * 8 : state.smoothPointerX * 6;
     const lookParallaxY = isJourney ? -state.smoothPointerY * 6 : -state.smoothPointerY * 4;
 
@@ -1864,9 +1915,12 @@
         }
       }
     } else if (state.stageMoving) {
-      const firstCard = nodeDomItems[0];
       const camSettled = Math.abs(state.camPos.z - state.camTargetPos.z) <= 36;
-      const cardsSettled = !firstCard || firstCard.cssObj.scale.x <= 0.285;
+      const cardsSettled = nodeDomItems.every(
+        (entry) =>
+          Math.abs(entry.cssObj.position.z - entry.targetPos.z) <= 48 &&
+          Math.abs(entry.cssObj.scale.x - entry.targetScale) <= 0.025
+      );
       if (camSettled && cardsSettled) {
         setStageMoving(false);
         if (state.hoveredNodeIndex !== -1 && NODES[state.hoveredNodeIndex]) {

@@ -956,6 +956,23 @@ body[data-scene-state="fallback"] .chat-dock {
   display: none;
 }
 
+@media (max-width: 1260px) and (min-width: 1025px) {
+  .chrome-top {
+    padding: 0 20px;
+    gap: 18px;
+  }
+
+  .header-titles-spread {
+    max-width: 640px;
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+
+  .header-titles-spread li {
+    gap: 6px;
+  }
+}
+
 @media (max-width: 1024px) {
   .z-scrubber { display: none; }
 

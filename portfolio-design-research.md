@@ -252,17 +252,23 @@ Từ phản hồi sau Phase 2, prototype được chỉnh lại toàn diện:
 
 ## 5. Cấu Trúc Tệp Production Hiện Hành
 
-| Tệp trong `D:/github/minato-makoto.github.io` | Vai trò trong bản Production |
+| Tệp / Thư mục trong `D:/github/minato-makoto.github.io` | Vai trò trong bản Production |
 | :--- | :--- |
-| `index.html` | Entry point HTML5 ngữ nghĩa cho GitHub Pages (trang bị 1 Sub-HUD tối giản xuyên suốt, cụm `<g id="tether-capsule-group">` oval 3 lớp + `#tether-comet-trail` và 4 cạnh `.subhud-edge`). |
-| `assets/css/tokens.css` | Hệ thống biến màu, font chữ, kích thước `--node-w: 640px` / `--node-h: 384px` và đường cong easing `--ease-beam`. |
-| `assets/css/stage-nodes.css` | Viewport 3D kép, hệ dây nối SVG tether kiểu Dreamina (oval capsule + comet stream) và cấu trúc 4 tầng của `.hud-node` kèm hiệu ứng bung mở/phát sáng 4 góc (`.hud-corner`) + 4 cạnh (`.hud-edge`) khi hover. |
-| `assets/css/chrome-hud.css` | Thanh công cụ đỉnh kèm la bàn quang học, Z-scrubber trái, khung Sub-HUD cố định xuyên suốt kiểu khung chat hiện đại (`15px` text, `13px` full-width choices), cột 3 nút VN bên phải (`▲ PREV`, `❖ MAP`, `▼ NEXT`) và hiệu ứng bung sáng 4 góc / 4 cạnh của Sub-HUD. |
-| `assets/js/nodes-data.js` | Dữ liệu 13 trạm Node (`00`–`12`) xếp dọc 2 cột ở `OVERVIEW`, hồ sơ sự nghiệp, danh mục VIB & Brands 2024 và trình tạo SVG schematic `640×384`. |
-| `assets/js/text-fx.js` | Module `window.TextFX` với 4 preset (`cipher`, `telemetry`, `stagger`, `typewriter`). |
-| `assets/js/subhud-controller.js` | Bộ điều khiển Sub-HUD xuyên suốt (cập nhật nội dung trực tiếp không ẩn/hiện, hội thoại tối giản không lặp metadata). |
-| `assets/js/scene-engine.js` | Engine Three.js r128 WebGL + CSS3D, thị sai bất biến theo Z (`corridorGroup.position`), tracking chuột toàn cục chống rung cho Node HUD, tiếp tuyến Bezier cho hạt Oval + Comet Trail và đồng bộ cổng `.port-right` chính xác tuyệt đối. |
-| `Portfolio_LuongBaoHuy_EN.pdf` | Tài liệu nguồn chứa dữ liệu CV, timeline và danh mục chiến dịch của Minato-sama. |
-| `portfolio-design-research.md` | Tài liệu benchmark thiết kế & kiến trúc dự án (tệp này). |
+| `eleventy.config.mjs` | Cấu hình build tĩnh Eleventy 3 (`content/` → `_site/`), bộ lọc sinh JSON-LD (`homeSchema`, `nodeSchema`) và danh mục `sitemapEntries`. |
+| `_data/catalog.json` | Nguồn dữ liệu chuẩn duy nhất cho 13 trạm (`00`–`12`), thông tin tác giả, kịch bản lời thoại Witness, biểu cảm kaomoji tách riêng và metadata SEO/Video. |
+| `_includes/layouts/base.njk` | Khung HTML cha dùng chung cho toàn site (`lang`, Google Analytics `G-7LSEN9HJPK`, Google Fonts tiếng Việt, canonical/OpenGraph/JSON-LD và khe gắn CSS/JS mở rộng). |
+| `_includes/layouts/portfolio.njk` | Layout không gian 3D (WebGL + CSS3D + dây nối Bezier một lượt + nhãn Bản đồ không khung + Sub-HUD Witness cố định + vỏ HTML ngữ nghĩa dự phòng). |
+| `content/` | Các template xuất bản tĩnh: `index.njk` (`/`), `work-pages.njk` (13 trang `/work/<slug>/`), `404.njk`, `sitemap.xml.njk`, `robots.txt.njk` và `catalog-data.js.njk`. |
+| `assets/css/tokens.css` | Hệ thống biến màu, font chữ (`Be Vietnam Pro`, `Newsreader`, `IBM Plex Mono`), kích thước thẻ `--node-w: 690px` / `--node-h: 444px` và shell đọc bài viết dùng chung. |
+| `assets/css/stage-nodes.css` | Viewport 3D kép, dây nối SVG một lượt kèm viên nang Oval xoay theo tiếp tuyến, nhãn Bản đồ không khung và thẻ `.hud-node` 4 tầng chiều sâu. |
+| `assets/css/chrome-hud.css` | Thanh định danh đỉnh trang, Z-scrubber bên trái, khung hội thoại Sub-HUD cố định bên phải và cột 3 nút điều hướng (`Trước`, `Bản đồ`, `Tiếp`). |
+| `assets/js/nodes-data.js` | Bộ chuyển đổi dữ liệu không gian 13 trạm từ `PortfolioCatalog`, dựng hồ sơ 00/04 và poster SVG schematic chuẩn `690×444`. |
+| `assets/js/text-fx.js` | Module `window.TextFX` an toàn dấu tiếng Việt (`Intl.Segmenter`) với 4 preset (`cipher`, `telemetry`, `stagger`, `typewriter`). |
+| `assets/js/subhud-controller.js` | Bộ điều khiển hội thoại Witness xuyên suốt, tách kaomoji trang trí (`aria-hidden="true"`) khỏi văn bản biên tập và đồng bộ nút mở/đóng media. |
+| `assets/js/scene-engine.js` | Engine Three.js r128 WebGL + CSS3D (điều hướng khóa đích tách khỏi tọa độ bay camera, cuộn một nhịp, đồng bộ dừng trạm X/Y/Z/Scale và tạm nghỉ `rAF` khi ẩn tab). |
+| `public/` | Các tệp hạ tầng gốc của domain được giữ nguyên byte khi xuất ra `_site/` (`google96fbb76f00681fc4.html`, `.nojekyll`). |
+| `legacy/` | Lưu trữ nội bộ `mobile.html` và `blog/` làm lời nhắc cho vòng adapt Mobile và dựng mới Blog tiếp theo (không xuất vào `_site/`). |
+| `scripts/verify-build.mjs` | Bộ kiểm tra tự động cú pháp JS, tính toàn vẹn dữ liệu/hình học thẻ, JSON-LD, sitemap, liên kết nội bộ, SHA-256 tệp hạ tầng và HTTP tĩnh. |
+| `Portfolio_LuongBaoHuy_EN.pdf` | Tài liệu nguồn chứa dữ liệu CV, timeline và danh mục chiến dịch của Minato-sama (không xuất vào `_site/`). |
 
 

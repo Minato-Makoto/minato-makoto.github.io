@@ -5,8 +5,9 @@
 {% set resolvedPath = currentNode.permalink if currentNode else page.url -%}
 {% set hasCanonical = (canonical != false) and (not (robots and ('noindex' in robots))) and resolvedPath -%}
 {% set canonicalUrl = (catalog.site.url + resolvedPath) if hasCanonical else '' -%}
-{% set ogType = 'video.other' if (currentNode and currentNode.video and currentNode.video.exportVideoObject) else ('article' if currentNode else 'website') -%}
-{% set ogImage = currentNode.video.thumbnailUrl if (currentNode and currentNode.video and currentNode.video.thumbnailUrl) else catalog.site.ogImage -%}
+{% set resolvedOgType = 'video.other' if (currentNode and currentNode.video and currentNode.video.exportVideoObject) else (ogType or ('article' if currentNode else 'website')) -%}
+{% set rawPageOgImage = currentNode.video.thumbnailUrl if (currentNode and currentNode.video and currentNode.video.thumbnailUrl) else (ogImage if ogImage else '') -%}
+{% set resolvedOgImage = ((catalog.site.url + rawPageOgImage) if (rawPageOgImage and rawPageOgImage.startsWith('/')) else rawPageOgImage) if rawPageOgImage else catalog.site.ogImage -%}
 <!DOCTYPE html>
 <html lang="{{ catalog.site.lang }}">
 <head>
@@ -30,19 +31,21 @@
   {% endif %}
   {% if canonicalUrl %}
   <link rel="canonical" href="{{ canonicalUrl }}">
-  <meta property="og:type" content="{{ ogType }}">
+  <meta property="og:site_name" content="{{ catalog.site.name }}">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:type" content="{{ resolvedOgType }}">
   <meta property="og:url" content="{{ canonicalUrl }}">
   <meta property="og:title" content="{{ resolvedTitle }}">
   {% if resolvedDescription %}
   <meta property="og:description" content="{{ resolvedDescription }}">
   {% endif %}
-  <meta property="og:image" content="{{ ogImage }}">
+  <meta property="og:image" content="{{ resolvedOgImage }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ resolvedTitle }}">
   {% if resolvedDescription %}
   <meta name="twitter:description" content="{{ resolvedDescription }}">
   {% endif %}
-  <meta name="twitter:image" content="{{ ogImage }}">
+  <meta name="twitter:image" content="{{ resolvedOgImage }}">
   {% endif %}
   <link rel="icon" type="image/svg+xml" href="{{ catalog.site.favicon }}">
 
@@ -62,6 +65,11 @@
   {% elseif schema %}
   <script type="application/ld+json">{{ schema | safeJson(2) | safe }}</script>
   {% endif %}
+  {% if not isPortfolio and stylesheets %}
+  {% for href in stylesheets %}
+  <link rel="stylesheet" href="{{ href }}">
+  {% endfor %}
+  {% endif %}
 </head>
 {% if isPortfolio %}
 <body data-mode="{{ 'JOURNEY' if currentNode else 'OVERVIEW' }}" data-scene-state="static"{% if currentNode %} data-initial-node-id="{{ currentNode.id }}"{% endif %}>
@@ -72,6 +80,11 @@
   <main class="page-shell">
     {{ content | safe }}
   </main>
+  {% if scripts %}
+  {% for src in scripts %}
+  <script defer src="{{ src }}"></script>
+  {% endfor %}
+  {% endif %}
 </body>
 {% endif %}
 </html>

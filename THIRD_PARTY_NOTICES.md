@@ -47,7 +47,7 @@ SOFTWARE.
 
 ## 3. Repository Internal Sources Reused
 - **Commit `63464e5d83f38d79e6f41bb7bc6540bd7fa2ce4d` (`main`):**
-  - `mobile.html` (L175–196 `videoLinkAndThumb` adapted into `assets/js/nodes-data.js` to support both YouTube `watch?v=`/`embed/`/`youtu.be/` and Google Drive URLs; `mailto:`/`tel:` patterns).
+  - `mobile.html` (L175–196 YouTube `watch?v=` / `embed/` and Google Drive `/view` / `/preview` URL patterns + `mailto:` / `tel:` contact link patterns adapted into `_data/catalog.json`, `_includes/layouts/portfolio.njk`, `assets/js/nodes-data.js`, and `assets/js/subhud-controller.js`).
   - `index.html` (L70–134 JSON-LD `Person`, `sameAs`, `VideoObject` / `MusicVideoObject` seed metadata).
   - Site-root hosting/verification files preserved verbatim in `public/`: `google96fbb76f00681fc4.html`, `.nojekyll`.
   - Non-published legacy reference archive kept in `legacy/` (excluded from `_site/` build): `mobile.html`, `blog/`.
