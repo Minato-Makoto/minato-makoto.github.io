@@ -287,29 +287,22 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
   transform-style: preserve-3d;
 }
 
-/* LAYER -1 (Back Z-Plane: unified resting geometry across Overview & Journey) */
+/* LAYER -1 (Back Z-Plane: unified resting geometry across Overview & Journey, compositor-only) */
 .node-layer-back {
   position: absolute;
   inset: -20px -26px;
-  transform: translateZ(-32px);
+  transform: translate3d(0, 0, -32px) scale(1);
   border: 1px dashed rgba(236, 232, 223, 0.14);
   background:
     linear-gradient(90deg, rgba(236, 232, 223, 0.025) 1px, transparent 1px),
     linear-gradient(0deg, rgba(236, 232, 223, 0.025) 1px, transparent 1px);
   background-size: 28px 28px;
-  animation: grid-drift-loop 14s linear infinite;
   pointer-events: none;
   transition:
-    inset 480ms cubic-bezier(0.19, 1, 0.22, 1),
-    transform 540ms cubic-bezier(0.19, 1, 0.22, 1),
+    transform 520ms cubic-bezier(0.19, 1, 0.22, 1),
     border-color 420ms var(--ease-soft),
     background-color 420ms var(--ease-soft),
-    box-shadow 420ms var(--ease-soft);
-}
-
-@keyframes grid-drift-loop {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 28px 28px, 28px 28px; }
+    opacity 420ms var(--ease-soft);
 }
 
 .node-ghost-index {
@@ -360,13 +353,24 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
 }
 
 .poster-art .orbit-ring-cw {
+  transform-box: view-box;
   transform-origin: 345px 222px;
-  animation: hud-spin-cw 38s linear infinite;
+  animation: hud-spin-cw 34s linear infinite;
 }
 
 .poster-art .orbit-ring-ccw {
+  transform-box: view-box;
   transform-origin: 345px 222px;
-  animation: hud-spin-ccw 28s linear infinite;
+  animation: hud-spin-ccw 24s linear infinite;
+}
+
+.poster-art .poster-pulse {
+  animation: poster-signal-breathe 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes poster-signal-breathe {
+  0%   { opacity: 0.34; }
+  100% { opacity: 0.96; }
 }
 
 @keyframes hud-spin-cw {
@@ -497,7 +501,7 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
   color: var(--void);
 }
 
-/* Exact Right-Edge Port Anchor on .node-layer-core (0px offset with SVG wire) */
+/* Exact Right-Edge & Bottom-Center Port Anchors on .node-layer-core (0px offset with SVG wire) */
 .node-port-socket.port-right {
   position: absolute;
   right: -5px;
@@ -505,6 +509,19 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
   width: 10px;
   height: 10px;
   transform: translateY(-50%);
+  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+
+.node-port-socket.port-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
   border-radius: 50%;
   background: transparent;
   border: 0;
@@ -741,11 +758,9 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
 .node-layer-frame {
   position: absolute;
   inset: -9px;
-  transform: translateZ(24px);
+  transform: translate3d(0, 0, 24px) scale(1);
   pointer-events: none;
-  transition:
-    transform 500ms cubic-bezier(0.19, 1, 0.22, 1),
-    inset 460ms cubic-bezier(0.19, 1, 0.22, 1);
+  transition: transform 500ms cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .hud-corner {
@@ -754,11 +769,9 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
   height: 22px;
   border-color: rgba(236, 232, 223, 0.52);
   border-style: solid;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
     transform 440ms cubic-bezier(0.19, 1, 0.22, 1),
-    width 440ms cubic-bezier(0.19, 1, 0.22, 1),
-    height 440ms cubic-bezier(0.19, 1, 0.22, 1),
     border-color 360ms var(--ease-soft),
     filter 360ms var(--ease-soft);
 }
@@ -842,7 +855,8 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
   height: 5px;
   border-radius: 50%;
   background: var(--phosphor);
-  opacity: 0.8;
+  opacity: 0.85;
+  animation: poster-signal-breathe 2.6s ease-in-out infinite alternate;
   transition: background-color 420ms var(--ease-soft), box-shadow 420ms var(--ease-soft);
 }
 
@@ -891,12 +905,14 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
 }
 
 .reticle-ring-outer {
+  transform-box: view-box;
   transform-origin: 56px 56px;
   animation: hud-spin-cw 26s linear infinite;
   transition: stroke 420ms var(--ease-soft);
 }
 
 .reticle-ring-inner {
+  transform-box: view-box;
   transform-origin: 56px 56px;
   animation: hud-spin-ccw 19s linear infinite;
   transition: stroke 420ms var(--ease-soft);
@@ -1077,31 +1093,33 @@ body[data-mode="JOURNEY"] .hud-node.is-distant {
   box-shadow: 0 0 22px rgba(207, 236, 230, 0.16);
 }
 
-/* Interactive Hover (Only When Stage Is Not Moving) */
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover {
+/* Interactive Hover & Keyboard Focus (Only When Stage Is Not Moving; Compositor-Only Transforms) */
+.hud-node:focus-visible {
+  outline: none;
+}
+
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible),
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) {
   opacity: 1 !important;
   filter: none !important;
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-layer-back,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-layer-back {
-  inset: -26px -34px;
-  transform: translateZ(-46px);
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-layer-back,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-layer-back {
+  transform: translate3d(0, 0, -46px) scale(1.022, 1.026);
   border-color: rgba(255, 68, 37, 0.46);
   background-color: rgba(255, 68, 37, 0.032);
-  box-shadow: 0 0 28px rgba(255, 68, 37, 0.16);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-ghost-index,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-ghost-index {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-ghost-index,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-ghost-index {
   -webkit-text-stroke-color: rgba(255, 68, 37, 0.58);
   transform: translate3d(-6px, -5px, 0);
   filter: drop-shadow(0 0 10px rgba(255, 68, 37, 0.35));
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-layer-core,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-layer-core {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-layer-core,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-layer-core {
   border-color: var(--phosphor);
   box-shadow:
     0 28px 80px rgba(0, 0, 0, 0.85),
@@ -1110,133 +1128,175 @@ body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:h
     inset 0 0 28px rgba(207, 236, 230, 0.1);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-visual-poster svg.poster-art,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:not(.is-playing):hover .node-visual-poster svg.poster-art {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-visual-poster svg.poster-art,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:not(.is-playing):is(:hover, :focus-visible) .node-visual-poster svg.poster-art {
   transform: scale(1.034);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-shimmer,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:not(.is-playing):hover .node-shimmer {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-shimmer,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:not(.is-playing):is(:hover, :focus-visible) .node-shimmer {
   opacity: 1;
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-layer-frame,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-layer-frame {
-  transform: translateZ(34px);
-  inset: -12px;
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-layer-frame,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-layer-frame {
+  transform: translate3d(0, 0, 34px) scale(1.008);
 }
 
-/* 4 Corners Expand Outward Diagonally + Ignite With Diode Glow on Hover */
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-corner,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-corner {
-  width: 26px;
-  height: 26px;
+/* 4 Corners Expand Outward Diagonally + Ignite With Diode Glow on Hover/Focus */
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-corner,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-corner {
   border-color: var(--phosphor);
   filter: drop-shadow(0 0 6px var(--signal)) drop-shadow(0 0 12px var(--phosphor));
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-corner.tl,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-corner.tl { transform: translate3d(-8px, -8px, 0); }
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-corner.tl,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-corner.tl { transform: translate3d(-8px, -8px, 0) scale(1.16); }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-corner.tr,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-corner.tr { transform: translate3d(8px, -8px, 0); }
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-corner.tr,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-corner.tr { transform: translate3d(8px, -8px, 0) scale(1.16); }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-corner.bl,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-corner.bl { transform: translate3d(-8px, 8px, 0); }
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-corner.bl,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-corner.bl { transform: translate3d(-8px, 8px, 0) scale(1.16); }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-corner.br,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-corner.br { transform: translate3d(8px, 8px, 0); }
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-corner.br,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-corner.br { transform: translate3d(8px, 8px, 0) scale(1.16); }
 
-/* 4 Edges Expand Outward Along All 4 Sides + Luminous Glow on Hover */
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-edge.top,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-edge.top {
+/* 4 Edges Expand Outward Along All 4 Sides + Luminous Glow on Hover/Focus */
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-edge.top,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-edge.top {
   opacity: 1;
   background: var(--phosphor);
   box-shadow: 0 0 14px var(--phosphor), 0 0 6px var(--signal);
   transform: translate3d(-50%, -7px, 0) scaleX(1);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-edge.bottom,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-edge.bottom {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-edge.bottom,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-edge.bottom {
   opacity: 1;
   background: var(--phosphor);
   box-shadow: 0 0 14px var(--phosphor), 0 0 6px var(--signal);
   transform: translate3d(-50%, 7px, 0) scaleX(1);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-edge.left,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-edge.left {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-edge.left,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-edge.left {
   opacity: 1;
   background: var(--signal);
   box-shadow: 0 0 14px var(--signal), 0 0 6px var(--phosphor);
   transform: translate3d(-7px, -50%, 0) scaleY(1);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .hud-edge.right,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .hud-edge.right {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .hud-edge.right,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .hud-edge.right {
   opacity: 1;
   background: var(--signal);
   box-shadow: 0 0 14px var(--signal), 0 0 6px var(--phosphor);
   transform: translate3d(7px, -50%, 0) scaleY(1);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-top-strip,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-top-strip {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-top-strip,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-top-strip {
   transform: translateY(-5px);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-tally {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-tally {
   border-color: var(--phosphor);
   color: var(--ink);
   box-shadow: 0 0 14px rgba(207, 236, 230, 0.28);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-tally-dot {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-tally-dot {
   background: var(--phosphor);
   box-shadow: 0 0 10px var(--phosphor);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-layer-front,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-layer-front {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-layer-front,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-layer-front {
   transform: translateZ(60px);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-reticle-wrap,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-reticle-wrap {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-reticle-wrap,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-reticle-wrap {
   transform: translate(-50%, -50%) scale(1.1);
   opacity: 0.98;
   filter: drop-shadow(0 0 10px rgba(255, 68, 37, 0.45));
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .reticle-ring-outer {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .reticle-ring-outer {
   stroke: var(--signal);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .reticle-ring-inner {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .reticle-ring-inner {
   stroke: var(--phosphor);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-cat-badge,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-cat-badge {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-cat-badge,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-cat-badge {
   border-color: var(--amber);
   box-shadow: 0 0 12px rgba(226, 171, 75, 0.28);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-coords-tag,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-coords-tag {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-coords-tag,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-coords-tag {
   border-color: var(--phosphor);
   color: var(--ink);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-caption-deck {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-caption-deck {
   border-color: var(--phosphor);
   border-left-color: var(--signal);
   box-shadow: 0 0 22px rgba(207, 236, 230, 0.16);
 }
 
-body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:hover .node-action-hint,
-body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:hover .node-action-hint {
+body[data-mode="OVERVIEW"]:not([data-stage-moving="true"]) .hud-node:is(:hover, :focus-visible) .node-action-hint,
+body[data-mode="JOURNEY"]:not([data-stage-moving="true"]) .hud-node.is-arrived:is(:hover, :focus-visible) .node-action-hint {
   border-color: var(--phosphor);
   background: rgba(207, 236, 230, 0.14);
   box-shadow: 0 0 14px rgba(207, 236, 230, 0.32);
+}
+
+/* =========================================================================
+   5. SCREENING-ROOM MEDIA CALM STATE & REDUCED MOTION PARITY
+      - Preserves neutral #070706 surround with zero peripheral motion or color
+        cast while a commercial film iframe is playing.
+   ========================================================================= */
+body[data-media-playing="true"] .hud-node.is-distant {
+  opacity: 0.12;
+  filter: brightness(0.45);
+}
+
+body[data-media-playing="true"] .hud-node.is-playing .node-layer-core {
+  border-color: rgba(236, 232, 223, 0.28);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.94);
+}
+
+body[data-media-playing="true"] .hud-node.is-playing .orbit-ring-cw,
+body[data-media-playing="true"] .hud-node.is-playing .orbit-ring-ccw,
+body[data-media-playing="true"] .hud-node.is-playing .poster-pulse,
+body[data-media-playing="true"] .hud-node.is-playing .node-tally-dot,
+body[data-media-playing="true"] .hud-node.is-playing .node-scan-beam,
+body[data-media-playing="true"] .hud-node.is-playing .reticle-ring-outer,
+body[data-media-playing="true"] .hud-node.is-playing .reticle-ring-inner {
+  animation-play-state: paused !important;
+}
+
+body[data-motion="reduced"] .poster-art .orbit-ring-cw,
+body[data-motion="reduced"] .poster-art .orbit-ring-ccw,
+body[data-motion="reduced"] .poster-art .poster-pulse,
+body[data-motion="reduced"] .node-tally-dot,
+body[data-motion="reduced"] .node-scan-beam,
+body[data-motion="reduced"] .reticle-ring-outer,
+body[data-motion="reduced"] .reticle-ring-inner {
+  animation: none !important;
+}
+
+body[data-motion="reduced"] .hud-node,
+body[data-motion="reduced"] .node-layer-back,
+body[data-motion="reduced"] .node-layer-core,
+body[data-motion="reduced"] .node-layer-frame,
+body[data-motion="reduced"] .node-layer-front,
+body[data-motion="reduced"] .hud-corner,
+body[data-motion="reduced"] .hud-edge {
+  transition-duration: 140ms !important;
 }

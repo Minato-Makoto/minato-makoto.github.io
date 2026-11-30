@@ -33,6 +33,10 @@
   --hud-top-h: 58px;
   --node-w: 690px;
   --node-h: 444px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -281,6 +285,12 @@ button, a {
   flex-direction: column;
   gap: 6px;
   font-size: 13.5px;
+  transition: transform 240ms var(--ease-fluid), border-color 220ms var(--ease-soft);
+}
+
+.seo-work-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--phosphor-border);
 }
 
 .seo-work-card h2 {

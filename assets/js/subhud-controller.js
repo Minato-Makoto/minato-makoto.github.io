@@ -135,6 +135,15 @@
       finishImmediately();
     });
 
+    const explicitReduced = Boolean(
+      (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-motion') === 'reduced') ||
+      (global.location && /[?&]motion=reduced(?:&|$)/.test(global.location.search || ''))
+    );
+    if (explicitReduced) {
+      finishImmediately();
+      return;
+    }
+
     function stepChar() {
       if (finished || runId !== chatRunId) {
         return;

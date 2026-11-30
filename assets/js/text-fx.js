@@ -169,8 +169,26 @@
     activeTimers.set(el, requestAnimationFrame(step));
   }
 
+  function isExplicitReducedMotion() {
+    if (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-motion') === 'reduced') {
+      return true;
+    }
+    try {
+      const params = new URLSearchParams(global.location && global.location.search ? global.location.search : '');
+      return params.get('motion') === 'reduced';
+    } catch {
+      return false;
+    }
+  }
+
   function run(el, mode, opts) {
     if (!el) return;
+    if (isExplicitReducedMotion()) {
+      clearElTimer(el);
+      const raw = resolveRaw(el, opts && typeof opts === 'object' ? opts.text : undefined);
+      el.textContent = raw;
+      return;
+    }
     const fxMode = mode || el.dataset.textFx || 'cipher';
     if (fxMode === 'telemetry') runTelemetry(el, opts);
     else if (fxMode === 'stagger') runStagger(el, opts);
