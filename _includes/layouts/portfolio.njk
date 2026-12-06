@@ -145,7 +145,18 @@ isPortfolioLayout: true
       {% if currentNode.video %}
       <div class="seo-player-box">
         <div class="seo-player-frame">
-          <iframe data-fallback-player="true" src="{{ currentNode.video.embedUrl }}" title="{{ currentNode.title }}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          {% set staticPlayer %}<iframe src="{{ currentNode.video.embedUrl }}" title="{{ currentNode.title }}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>{% endset %}
+          <noscript>{{ staticPlayer | safe }}</noscript>
+          <template id="static-player">{{ staticPlayer | safe }}</template>
+          <script>
+            // Deferred scene scripts choose the presentation before the player loads.
+            document.addEventListener('DOMContentLoaded', () => {
+              if (document.body.dataset.sceneState !== '3d') {
+                const template = document.getElementById('static-player');
+                template.replaceWith(template.content);
+              }
+            }, { once: true });
+          </script>
         </div>
         <div class="seo-player-links">
           {% if currentNode.video.thumbnailUrl %}

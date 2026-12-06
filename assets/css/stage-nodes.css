@@ -1286,6 +1286,7 @@ body[data-motion="reduced"] .poster-art .orbit-ring-ccw,
 body[data-motion="reduced"] .poster-art .poster-pulse,
 body[data-motion="reduced"] .node-tally-dot,
 body[data-motion="reduced"] .node-scan-beam,
+body[data-motion="reduced"] .hud-node.is-arriving-pulse .node-shimmer,
 body[data-motion="reduced"] .reticle-ring-outer,
 body[data-motion="reduced"] .reticle-ring-inner {
   animation: none !important;

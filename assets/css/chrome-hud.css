@@ -1146,6 +1146,10 @@ body[data-scene-state="fallback"] .chat-dock {
   }
 }
 
+body[data-motion="reduced"] .chat-msg {
+  animation: none;
+}
+
 body[data-motion="reduced"] .z-progress-fill,
 body[data-motion="reduced"] .z-stop-btn,
 body[data-motion="reduced"] .subhud-layer-back,

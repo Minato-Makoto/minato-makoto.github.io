@@ -20,6 +20,10 @@ npm run build
 npm run verify
 ```
 
+Sau khi build, chạy `python scripts/check-portfolio-browser.py` để kiểm tra con lăn, giảm chuyển động, URL canonical khi chuyển trạm và số lần tải player trong Chromium. Phép thử cần Python Playwright và Chromium (`python -m pip install playwright`, `python -m playwright install chromium`). Nội dung player được mô phỏng cục bộ.
+
+Trong vùng sân khấu 3D, một nấc cuộn ngắn chọn trạm liền kề theo hướng lăn. Khi ngừng cuộn, URL và HUD chuyển sang tác phẩm đã chọn rồi camera hoàn tất đường bay. Cuộn liên tục có thể đi qua nhiều trạm. Khung chat, hồ sơ và player giữ thao tác cuộn riêng.
+
 ## 2. Bản đồ kiến trúc & nơi chỉnh sửa
 
 | Tác vụ | Nơi sửa chính | Ghi chú |

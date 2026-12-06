@@ -73,6 +73,11 @@
 </head>
 {% if isPortfolio %}
 <body data-mode="{{ 'JOURNEY' if currentNode else 'OVERVIEW' }}" data-scene-state="static"{% if currentNode %} data-initial-node-id="{{ currentNode.id }}"{% endif %}>
+  <script>
+    if (new URLSearchParams(location.search).get('motion') === 'reduced') {
+      document.body.dataset.motion = 'reduced';
+    }
+  </script>
   {{ content | safe }}
 </body>
 {% else %}

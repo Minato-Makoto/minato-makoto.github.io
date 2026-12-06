@@ -42,20 +42,6 @@
 
   const cardMetrics = { halfW: 345, halfH: 222, labelLocalY: -236, dirty: true };
 
-  // Explicit opt-in reduced motion (?motion=reduced or data-motion="reduced")
-  // Avoids Windows MinAnimate=0 false-positive prefers-reduced-motion freezes.
-  function parseExplicitReducedMotion() {
-    if (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-motion') === 'reduced') {
-      return true;
-    }
-    try {
-      const params = new URLSearchParams(global.location && global.location.search ? global.location.search : '');
-      return params.get('motion') === 'reduced';
-    } catch {
-      return false;
-    }
-  }
-
   const state = {
     mode: 'OVERVIEW',
     activeNodeId: NODES[0].id,
@@ -68,7 +54,7 @@
     activeOverviewLabelIdx: -1,
     playingNodeId: null,
     mediaCalmFactor: 0,
-    reducedMotion: parseExplicitReducedMotion(),
+    reducedMotion: document.body.dataset.motion === 'reduced',
     currentFov: BASE_FOV_DEG,
     targetProgress: 0,
     currentProgress: 0,
@@ -80,7 +66,6 @@
     flightDuration: 760,
     flightActive: false,
     freeScrollRoaming: false,
-    scrollSnapCommitted: false,
     wheelSnapTimer: null,
     modeSwitchLockUntil: 0,
     camPos: null,
@@ -205,11 +190,15 @@
       ? SITE.title
       : (NODES[state.activeNodeIndex].seoTitle || `${NODES[state.activeNodeIndex].title} | ${SITE.name}`);
 
-    if (historyMode === 'none') return;
-    const mode = historyMode === 'push' ? 'push' : 'replace';
     const targetUrl = state.mode === 'OVERVIEW'
       ? '/'
       : NODES[state.activeNodeIndex].permalink;
+    const canonicalUrl = new URL(targetUrl, SITE.url).href;
+    document.querySelector('link[rel="canonical"]').href = canonicalUrl;
+    document.querySelector('meta[property="og:url"]').content = canonicalUrl;
+
+    if (historyMode === 'none') return;
+    const mode = historyMode === 'push' ? 'push' : 'replace';
     const stateObj = state.mode === 'OVERVIEW'
       ? { mode: 'OVERVIEW' }
       : { mode: 'JOURNEY', nodeId: state.activeNodeId };
@@ -443,9 +432,6 @@
     }
 
     state.frozenTimeSec = parseFreezeParam();
-    state.reducedMotion = parseExplicitReducedMotion();
-
-    const fallbackIframe = document.querySelector('.seo-fallback-shell iframe[data-fallback-player]');
 
     tetherPathEl = document.getElementById('tether-path');
     tetherAnchorEl = document.getElementById('tether-anchor');
@@ -499,10 +485,7 @@
         historyMode: initialLoc.canonicalizeHash ? 'replace' : 'none'
       });
       if (initialNode.video && initialNode.video.embedUrl) {
-        openNodeMedia(initialNode.id, {
-          autoplay: false,
-          adoptIframe: fallbackIframe
-        });
+        openNodeMedia(initialNode.id, { autoplay: false });
       }
     } else {
       enterOverviewMode({
@@ -518,10 +501,6 @@
         });
       }
     }
-
-    document.querySelectorAll('.seo-fallback-shell iframe[data-fallback-player]').forEach((frame) => {
-      frame.remove();
-    });
 
     canvas.addEventListener('webglcontextlost', (ev) => {
       ev.preventDefault();
@@ -1028,7 +1007,6 @@
     state.hoveredNodeIndex = -1;
     state.flightActive = false;
     state.freeScrollRoaming = false;
-    state.scrollSnapCommitted = false;
     state.currentProgress = 0;
     state.targetProgress = 0;
     state.progressVel = 0;
@@ -1181,8 +1159,7 @@
     state.activeNodeIndex = clamped;
     state.hoveredNodeIndex = -1;
     state.freeScrollRoaming = false;
-    state.scrollSnapCommitted = false;
-    state.modeSwitchLockUntil = immediate ? 0 : performance.now() + 240;
+    state.modeSwitchLockUntil = wasOverview && !immediate ? performance.now() + 240 : 0;
 
     document.body.setAttribute('data-mode', 'JOURNEY');
     const stageMetrics = measureClearStageMetrics('JOURNEY');
@@ -1238,34 +1215,6 @@
     }
   }
 
-  function commitFreeScrollArrival(idx) {
-    const clamped = Math.max(0, Math.min(NODES.length - 1, idx));
-    const node = NODES[clamped];
-    if (!node) return;
-
-    const sameStation = state.activeNodeIndex === clamped && state.activeNodeId === node.id;
-    state.freeScrollRoaming = false;
-    state.scrollSnapCommitted = false;
-
-    if (!sameStation) {
-      if (state.playingNodeId && state.playingNodeId !== node.id) {
-        stopNodeMedia(state.playingNodeId);
-      }
-      state.activeNodeIndex = clamped;
-      state.activeNodeId = node.id;
-      document.body.setAttribute('data-mode', 'JOURNEY');
-      syncScrubberState(clamped);
-      syncNavButtonsState();
-      syncLocationUrl('replace');
-      SubHudController.populateNodeContent(node.id, state.playingNodeId, subHudActions());
-    } else {
-      syncNavButtonsState();
-    }
-
-    triggerStationArrival(node.id, { playFx: !sameStation });
-    startTetherConnection(node.id);
-  }
-
   function stepJourney(dir) {
     if (state.mode === 'OVERVIEW') {
       if (dir > 0) {
@@ -1289,7 +1238,6 @@
     if (!resolved) return;
     const { node, index: idx } = resolved;
     const autoplay = opts.autoplay !== false;
-    const adoptIframe = opts.adoptIframe || null;
 
     if (state.playingNodeId && state.playingNodeId !== node.id) {
       stopNodeMedia(state.playingNodeId);
@@ -1330,19 +1278,12 @@
     const wrap = document.createElement('div');
     wrap.className = 'node-player-wrap';
 
-    let iframeEl;
-    if (adoptIframe && !autoplay && adoptIframe.getAttribute('src') === video.embedUrl) {
-      adoptIframe.removeAttribute('data-fallback-player');
-      adoptIframe.title = node.title;
-      iframeEl = adoptIframe;
-    } else {
-      iframeEl = document.createElement('iframe');
-      iframeEl.src = embedUrl;
-      iframeEl.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
-      iframeEl.setAttribute('allowfullscreen', '');
-      iframeEl.title = node.title;
-      iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    }
+    const iframeEl = document.createElement('iframe');
+    iframeEl.src = embedUrl;
+    iframeEl.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
+    iframeEl.setAttribute('allowfullscreen', '');
+    iframeEl.title = node.title;
+    iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
 
     const bar = document.createElement('div');
     bar.className = 'node-player-bar';
@@ -1428,34 +1369,19 @@
         ? ev.deltaY * 32
         : (ev.deltaMode === 2 ? ev.deltaY * 320 : ev.deltaY);
 
-      if (state.mode === 'OVERVIEW') {
-        if (pixelDeltaY > 15) {
-          goToStation(NODES[0].id, { historyMode: 'push' });
-        }
-        return;
-      }
-
       if (Math.abs(pixelDeltaY) < 0.5) return;
 
-      if (pixelDeltaY < -15 && state.activeNodeIndex === 0 && state.currentProgress <= 0.035 && !state.flightActive && !state.freeScrollRoaming) {
-        if (state.wheelSnapTimer) clearTimeout(state.wheelSnapTimer);
-        enterOverviewMode({ announceChat: true, immediate: false, historyMode: 'push' });
-        return;
-      }
-
-      if (state.reducedMotion) {
+      if (state.mode === 'OVERVIEW' || state.reducedMotion ||
+          (pixelDeltaY < 0 && state.activeNodeIndex === 0 && !state.freeScrollRoaming)) {
         stepJourney(pixelDeltaY > 0 ? 1 : -1);
         return;
       }
 
-      const baseProgress = state.freeScrollRoaming
-        ? state.targetProgress
-        : state.currentProgress;
       const rawDelta = pixelDeltaY * 0.00052;
       const deltaU = Math.max(-0.075, Math.min(0.075, rawDelta));
-      const nextTargetU = Math.max(0, Math.min(1, baseProgress + deltaU));
+      const nextTargetU = Math.max(0, Math.min(1, state.targetProgress + deltaU));
 
-      if (!state.freeScrollRoaming && !state.flightActive && Math.abs(nextTargetU - state.targetProgress) < 1e-6) {
+      if (!state.freeScrollRoaming && nextTargetU === state.targetProgress) {
         return;
       }
 
@@ -1463,7 +1389,6 @@
       setStageMoving(true);
       state.flightActive = false;
       state.freeScrollRoaming = true;
-      state.scrollSnapCommitted = false;
       state.pendingArrivalNodeId = null;
       state.targetProgress = nextTargetU;
 
@@ -1474,11 +1399,11 @@
       state.wheelSnapTimer = setTimeout(() => {
         state.wheelSnapTimer = null;
         if (state.mode !== 'JOURNEY' || !state.freeScrollRoaming) return;
-        const nearestIdx = Math.round(state.targetProgress * (NODES.length - 1));
-        const stationU = NODES.length > 1 ? nearestIdx / (NODES.length - 1) : 0;
-        state.targetProgress = stationU;
-        state.scrollSnapCommitted = true;
-        syncJourneyApproachingState(nearestIdx, { keepDepartingId: state.activeNodeId });
+        // A short wheel gesture selects its neighbour. Longer gestures keep
+        // their travel distance, measured from the last selected station.
+        const offset = state.targetProgress * (NODES.length - 1) - state.activeNodeIndex;
+        const steps = Math.abs(offset) < 1e-6 ? 0 : Math.sign(offset) * Math.max(1, Math.round(Math.abs(offset)));
+        goToStation(state.activeNodeIndex + steps, { historyMode: 'replace' });
       }, 150);
     }, { passive: false });
 
@@ -2209,16 +2134,7 @@
     }
 
     if (isJourney) {
-      if (state.freeScrollRoaming && state.scrollSnapCommitted && !state.wheelSnapTimer) {
-        const uDiff = Math.abs(state.targetProgress - state.currentProgress);
-        const camDiffZ = Math.abs(state.camTargetPos.z - state.camPos.z);
-        if (uDiff <= 0.0014 && camDiffZ <= 26) {
-          state.currentProgress = state.targetProgress;
-          state.progressVel = 0;
-          const settledIdx = Math.round(state.targetProgress * (NODES.length - 1));
-          commitFreeScrollArrival(settledIdx);
-        }
-      } else if (state.pendingArrivalNodeId) {
+      if (state.pendingArrivalNodeId) {
         const pendingIdx = getNodeIndexById(state.pendingArrivalNodeId);
         const pendingItem = pendingIdx !== -1 ? nodeDomItems[pendingIdx] : null;
         if (pendingItem && isTargetCardAtStation(pendingItem)) {

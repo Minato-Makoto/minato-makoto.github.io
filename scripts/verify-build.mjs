@@ -280,8 +280,12 @@ function checkDataAndLayoutSeparation() {
 
     const iframeTags = html.match(/<iframe\b[^>]*>/gi) || [];
     if (node.video) {
-      assert.equal(iframeTags.length, 1, `Expected exactly 1 static iframe player on ${node.permalink}, got ${iframeTags.length}`);
-      assert.ok(iframeTags[0].includes(`src="${node.video.embedUrl}"`), `Static player iframe src mismatch on ${node.permalink}`);
+      const noScriptPlayer = fallbackMatch[0].match(/<noscript>\s*(<iframe\b[^>]*>)<\/iframe>\s*<\/noscript>/i);
+      const fallbackPlayer = fallbackMatch[0].match(/<template id="static-player">\s*(<iframe\b[^>]*>)<\/iframe>\s*<\/template>/i);
+      assert.ok(noScriptPlayer && fallbackPlayer, `Missing fallback player on ${node.permalink}`);
+      assert.equal(noScriptPlayer[1], fallbackPlayer[1], `Fallback player attributes differ on ${node.permalink}`);
+      assert.ok(noScriptPlayer[1].includes(`src="${node.video.embedUrl}"`), `Static player iframe src mismatch on ${node.permalink}`);
+      assert.equal(iframeTags.length, 2, `Unexpected additional iframe on ${node.permalink}`);
     } else {
       assert.equal(iframeTags.length, 0, `Unexpected iframe on non-video page ${node.permalink}`);
     }
