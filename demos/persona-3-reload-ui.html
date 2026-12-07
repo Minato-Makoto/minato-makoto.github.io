@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minato Makoto — 3 Phương Án Phối Ngôn Ngữ Thiết Kế Persona 3 Reload</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --ease-p3: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: #03091c;
+      color: #f4f9ff;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       DEDICATED TOP SHOWCASE SWITCHER BAR (ONLY INTERACTIVE UI — KEYS 1, 2, 3)
+       Separated into its own 48px top rail so 100% of the stage below belongs
+       purely to each website design concept without header overlap.
+       ========================================================================= */
+    .concept-switcher {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: #020818;
+      border-bottom: 2px solid rgba(22, 207, 251, 0.45);
+    }
+
+    .switcher-label {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      color: #77fefc;
+      text-transform: uppercase;
+    }
+
+    .switcher-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switcher-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(215, 236, 255, 0.65);
+      letter-spacing: 0.04em;
+    }
+
+    .concept-tab {
+      appearance: none;
+      border: 0;
+      background: rgba(255, 255, 255, 0.06);
+      color: #9ec8f0;
+      padding: 6px 18px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+      transition: background 160ms ease, color 160ms ease, transform 160ms var(--ease-back);
+      white-space: nowrap;
+    }
+
+    .concept-tab:hover {
+      color: #ffffff;
+      background: rgba(22, 207, 251, 0.2);
+    }
+
+    .concept-tab.is-active {
+      background: #f4f9ff;
+      color: #020d28;
+      box-shadow: 4px -3px 0 #ff143c;
+      transform: translateY(1px) scale(1.03);
+    }
+
+    /* Ambient Cel-Caustics Canvas shared underneath all 3 concepts */
+    #caustic-bg {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100% - 48px);
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Concept Panels */
+    .concept-stage {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      display: none;
+      width: 100%;
+      height: calc(100% - 48px);
+      overflow: hidden;
+    }
+
+    .concept-stage.is-visible {
+      display: block;
+      animation: stage-reveal 340ms var(--ease-p3);
+    }
+
+    @keyframes stage-reveal {
+      from { opacity: 0; transform: scale(0.992); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Concept Note Pill (Bottom-Left architectural caption explaining the design ratio) */
+    .concept-caption-pill {
+      position: absolute;
+      left: 24px;
+      bottom: 18px;
+      z-index: 50;
+      max-width: 470px;
+      padding: 10px 18px 10px 16px;
+      background: rgba(2, 11, 34, 0.9);
+      border-left: 5px solid #16cffb;
+      clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #d7ecff;
+    }
+
+    .concept-caption-pill b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      color: #16cffb;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* Shared Keyframe Visual Helper */
+    .film-still-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(22, 207, 251, 0.35), transparent 52%),
+        linear-gradient(135deg, #071d4f 0%, #030d26 65%, #160a1c 100%);
+    }
+
+    .film-still-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =========================================================================
+       CONCEPT A — "DARK HOUR CINEMA" (70% Cinema Dark Neutral · 30% P3R Blade)
+       Preserves exact current site layout (Left Scrubber + 3D Z-Corridor Card +
+       Bezier Tether + Right Witness Dock) while replacing all AI FUI tropes
+       with P3R flat polygons, diagonal spear inversion, and neutral film surround.
+       ========================================================================= */
+    .ca-backdrop-slashes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ca-slash-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 9, 24, 0.94), rgba(5, 18, 48, 0.88));
+      clip-path: polygon(0 0, 21% 0, 15% 100%, 0 100%);
+    }
+
+    .ca-slash-hairline {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 207, 251, 0.45);
+      clip-path: polygon(20.9% 0, 21.1% 0, 15.1% 100%, 14.9% 100%);
+    }
+
+    .ca-watermark-num {
+      position: absolute;
+      left: 21%;
+      top: 7vh;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 30vh;
+      line-height: 0.8;
+      color: rgba(255, 255, 255, 0.03);
+      -webkit-text-stroke: 1.5px rgba(22, 207, 251, 0.14);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    /* Top Header */
+    .ca-header {
+      position: absolute;
+      top: 22px;
+      left: 26px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .ca-brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      background: #f4f9ff;
+      color: #030e26;
+      padding: 8px 24px 8px 14px;
+      clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%);
+      box-shadow: 4px -4px 0 #ff143c;
+    }
+
+    .ca-brand-tag {
+      background: #030e26;
+      color: #16cffb;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 13px;
+      padding: 1px 7px;
+      letter-spacing: 0.08em;
+    }
+
+    .ca-brand-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 23px;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .ca-roles-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(4, 16, 42, 0.88);
+      padding: 8px 20px;
+      clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+      border-right: 4px solid #16cffb;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: #cfeaff;
+      text-transform: uppercase;
+    }
+
+    .ca-roles-pill i {
+      color: #ff143c;
+      font-style: normal;
+    }
+
+    /* Left Tartarus Floor Scrubber */
+    .ca-scrubber {
+      position: absolute;
+      left: 26px;
+      top: 96px;
+      bottom: 98px;
+      width: 220px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .ca-scrub-head {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: #16cffb;
+      margin-bottom: 6px;
+      padding-left: 6px;
+    }
+
+    .ca-stop {
+      position: relative;
+      padding: 5px 12px 5px 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(226, 241, 255, 0.58);
+      transform: rotate(-2deg);
+    }
+
+    .ca-stop .s-code {
+      color: #16cffb;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .ca-stop.is-current {
+      background: #f4f9ff;
+      color: #030e26;
+      clip-path: polygon(0 12%, 100% 0, 93% 100%, 2% 94%);
+      box-shadow: 4px -4px 0 #ff143c;
+      transform: rotate(-2deg) translateX(10px) scale(1.05);
+      padding: 6px 16px 6px 10px;
+    }
+
+    .ca-stop.is-current .s-code {
+      color: #ff143c;
+    }
+
+    /* Center 3D Z-Corridor Cards (Distant Card + Active Hero Card) */
+    .ca-corridor-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Background Distant Station Card in Z-Corridor */
+    .ca-card-distant {
+      position: absolute;
+      left: 23%;
+      top: 18%;
+      width: 340px;
+      height: 210px;
+      background: #061433;
+      clip-path: polygon(2% 0, 100% 2%, 98% 98%, 0 96%);
+      opacity: 0.34;
+      transform: perspective(900px) rotateY(10deg) scale(0.78);
+      border-left: 4px solid #16cffb;
+      overflow: hidden;
+    }
+
+    /* Active Station 3D Card (Color-Neutral Surround for Film Grading + P3R Frame) */
+    .ca-card-hero-wrap {
+      position: absolute;
+      left: 25.5%;
+      top: 50%;
+      width: min(39vw, 590px);
+      height: min(47vh, 370px);
+      transform: translateY(-52%) perspective(1100px) rotateY(6deg);
+    }
+
+    .ca-card-crimson-plate {
+      position: absolute;
+      right: -9px;
+      top: -9px;
+      width: 46%;
+      height: 44%;
+      background: #ff143c;
+      clip-path: polygon(12% 0, 100% 0, 94% 100%, 0 100%);
+    }
+
+    .ca-card-white-plate {
+      position: absolute;
+      inset: -5px 5px 5px -6px;
+      background: #f4f9ff;
+      clip-path: polygon(1.8% 0, 100% 1.2%, 98.2% 100%, 0 98.4%);
+    }
+
+    .ca-card-core {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #07090e;
+      clip-path: polygon(2% 0.8%, 99.6% 1.8%, 98% 99.2%, 0.4% 98%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ca-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 8, 20, 0.32) 0%, transparent 35%, transparent 55%, rgba(3, 8, 20, 0.94) 100%);
+    }
+
+    .ca-card-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 18px 0 22px;
+    }
+
+    .ca-chip-cat {
+      background: #16cffb;
+      color: #030e26;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 3px 12px;
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    }
+
+    .ca-chip-year {
+      background: #f4f9ff;
+      color: #030e26;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 14px;
+      padding: 2px 10px;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    }
+
+    .ca-play-slash {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      background: #f4f9ff;
+      color: #030e26;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      padding: 8px 22px;
+      clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+      box-shadow: 4px -4px 0 #ff143c;
+      transform: rotate(-2.5deg);
+    }
+
+    .ca-card-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px 16px 22px;
+    }
+
+    .ca-card-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 32px;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .ca-card-role {
+      font-size: 12.5px;
+      color: #9edbff;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Twin Aquatic Ribbon Tether connecting Card -> Right Witness Dock */
+    .ca-tether-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    /* Right Persistent Witness Sub-HUD styled as P3R MsgWindowSimple */
+    .ca-witness-dock {
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(28vw, 400px);
+      z-index: 25;
+    }
+
+    .ca-dock-back-shard {
+      position: absolute;
+      inset: -8px 8px 8px -10px;
+      background: linear-gradient(160deg, rgba(22, 207, 251, 0.42), rgba(1, 95, 204, 0.22));
+      clip-path: polygon(3% 2%, 100% 0, 97% 98%, 0 100%);
+      transform: rotate(-2.2deg);
+    }
+
+    .ca-dock-chassis {
+      position: relative;
+      background: rgba(4, 13, 34, 0.95);
+      border-left: 6px solid #f4f9ff;
+      clip-path: polygon(0 1.5%, 100% 0, 98.5% 100%, 1% 98.5%);
+      padding: 26px 22px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ca-speaker-crest {
+      position: absolute;
+      top: -13px;
+      left: 18px;
+      background: #f4f9ff;
+      color: #030e26;
+      padding: 3px 20px 3px 12px;
+      clip-path: polygon(0 0, 100% 0, 90% 100%, 4% 100%);
+      box-shadow: 4px -4px 0 #ff143c;
+      transform: rotate(-2deg);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+    }
+
+    .ca-dialogue-bubble {
+      font-size: 14px;
+      line-height: 1.62;
+      color: #eef6ff;
+      padding: 12px 14px;
+      background: rgba(1, 95, 204, 0.18);
+      border-left: 3px solid #16cffb;
+    }
+
+    .ca-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ca-choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 2% 100%);
+      font-size: 13px;
+      font-weight: 700;
+      color: #cfeaff;
+    }
+
+    .ca-choice.is-highlighted {
+      background: #f4f9ff;
+      color: #030e26;
+      box-shadow: 4px -3px 0 #ff143c;
+      transform: translateX(6px) skewX(-3deg);
+    }
+
+    .ca-choice i {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 15px;
+      color: #16cffb;
+    }
+
+    .ca-choice.is-highlighted i {
+      color: #ff143c;
+    }
+
+    .ca-nav-strip {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(119, 254, 252, 0.25);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: #77fefc;
+    }
+
+    /* =========================================================================
+       CONCEPT B — "SUBMERGED SEA OF SOULS" (100% Signature P3R Royal Cobalt)
+       Full saturated P3R Camp/Pause Menu aesthetic: Deep Abyssal Left Slash,
+       Diagonal Spear Split-Text Menu, UAgePanel Lunar Water HUD, Shattered
+       Glass Hero Stage, and JRPG Bottom Cut-In Witness Box.
+       ========================================================================= */
+    .cb-left-abyss {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(166deg, #020a22 0%, #04194d 68%, rgba(1, 95, 204, 0.2) 100%);
+      clip-path: polygon(0 0, 38% 0, 24% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .cb-left-cyan-blade {
+      position: absolute;
+      inset: 0;
+      background: #77fefc;
+      clip-path: polygon(37.8% 0, 38.3% 0, 24.3% 100%, 23.8% 100%);
+      pointer-events: none;
+    }
+
+    .cb-revolver-graphic {
+      position: absolute;
+      left: 21%;
+      bottom: -14vh;
+      width: 56vh;
+      height: 56vh;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .cb-giant-num {
+      position: absolute;
+      left: 29%;
+      top: 2vh;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 36vh;
+      line-height: 0.78;
+      color: rgba(255, 255, 255, 0.09);
+      -webkit-text-stroke: 2px rgba(119, 254, 252, 0.25);
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+
+    /* Top-Right P3R UAgePanel Lunar & Water HUD */
+    .cb-age-hud {
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      z-index: 30;
+      background: #021030;
+      padding: 10px 22px 12px 28px;
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 88%);
+      box-shadow: -6px 6px 0 #16cffb;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .cb-age-water {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -6px;
+      height: 45%;
+      background: linear-gradient(180deg, rgba(22, 207, 251, 0.42), rgba(1, 95, 204, 0.78));
+      transform: rotate(-2deg);
+    }
+
+    .cb-age-text {
+      position: relative;
+      z-index: 2;
+      text-align: right;
+    }
+
+    .cb-age-date {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 34px;
+      line-height: 0.88;
+      color: #ffffff;
+    }
+
+    .cb-age-date span {
+      font-size: 14px;
+      background: #16cffb;
+      color: #021030;
+      padding: 1px 7px;
+      margin-left: 6px;
+      clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+    }
+
+    .cb-age-phase {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: #77fefc;
+    }
+
+    /* Left Drifting Skewed Menu Stack with Dual-Layer Spear Split Inversion */
+    .cb-menu-stack {
+      position: absolute;
+      left: 28px;
+      top: 24px;
+      bottom: 84px;
+      width: 34vw;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cb-sees-header {
+      transform: rotate(-2.5deg);
+    }
+
+    .cb-sees-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #021030;
+      padding: 7px 24px 7px 14px;
+      clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+      box-shadow: 5px -5px 0 #ff143c;
+    }
+
+    .cb-sees-box b {
+      background: #ff143c;
+      color: #fff;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13px;
+      padding: 1px 7px;
+      letter-spacing: 0.08em;
+    }
+
+    .cb-sees-box span {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 24px;
+      text-transform: uppercase;
+    }
+
+    .cb-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: auto 0;
+      padding-left: 6px;
+    }
+
+    .cb-opt {
+      position: relative;
+      width: fit-content;
+      padding: 4px 20px 4px 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(26px, 2.7vw, 38px);
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: #7de6fd;
+      transform: rotate(var(--r, -4deg)) translateX(var(--x, 0px));
+    }
+
+    .cb-opt:nth-child(odd) { color: #ffffff; }
+
+    .cb-opt .cb-code {
+      font-size: 0.62em;
+      color: #16cffb;
+      margin-right: 8px;
+    }
+
+    /* Active Spear-Sliced Option (Exact P3R Signature!) */
+    .cb-opt.is-active {
+      transform: rotate(-2.5deg) translateX(22px) scale(1.12);
+      z-index: 10;
+    }
+
+    .cb-opt.is-active .spear-red {
+      position: absolute;
+      inset: -6px -14px -6px -12px;
+      background: #ff143c;
+      clip-path: polygon(0% 70%, 100% 4%, 89% 98%, 4% 96%);
+      transform: translate(7px, -6px);
+      z-index: 1;
+    }
+
+    .cb-opt.is-active .spear-white {
+      position: absolute;
+      inset: -4px -6px -4px -12px;
+      background: #ffffff;
+      clip-path: polygon(0% 52%, 98% 0%, 88% 100%, 2% 94%);
+      z-index: 2;
+    }
+
+    .cb-opt-dual {
+      position: relative;
+      z-index: 3;
+      display: grid;
+    }
+
+    .cb-opt-dual > span {
+      grid-area: 1 / 1;
+    }
+
+    .cb-opt-dual .txt-inv {
+      color: #021030;
+      clip-path: polygon(0% 48%, 96% 0%, 86% 100%, 1% 94%);
+    }
+
+    .cb-opt-dual .txt-inv .cb-code {
+      color: #ff143c;
+    }
+
+    /* Right Shattered Water-Shard Stage + Bottom P3R MsgWindowSimple */
+    .cb-shard-hero {
+      position: absolute;
+      right: 4vw;
+      top: max(94px, 12.5vh);
+      width: min(52vw, 760px);
+      height: min(44vh, 365px);
+      z-index: 20;
+      transform: rotate(-1.6deg);
+    }
+
+    .cb-shard-crimson {
+      position: absolute;
+      inset: 8px -12px -10px 16px;
+      background: #ff143c;
+      clip-path: polygon(5% 3%, 100% 0, 96% 97%, 0 100%);
+    }
+
+    .cb-shard-white {
+      position: absolute;
+      inset: -6px 6px 6px -8px;
+      background: #ffffff;
+      clip-path: polygon(3% 0, 99% 2%, 97% 99%, 0 96%);
+    }
+
+    .cb-shard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #031542;
+      clip-path: polygon(3.2% 1.2%, 98.8% 2.6%, 96.8% 98%, 0.5% 95.5%);
+      overflow: hidden;
+    }
+
+    .cb-halftone-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(119, 254, 252, 0.32) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+      mask-image: linear-gradient(135deg, black 0%, transparent 45%);
+      -webkit-mask-image: linear-gradient(135deg, black 0%, transparent 45%);
+    }
+
+    .cb-shard-title-banner {
+      position: absolute;
+      left: -6px;
+      bottom: 18px;
+      background: #ffffff;
+      color: #021030;
+      padding: 8px 34px 8px 26px;
+      clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+      box-shadow: 6px -5px 0 #ff143c;
+    }
+
+    .cb-shard-title-banner h2 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 34px;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .cb-shard-title-banner p {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #015fcc;
+    }
+
+    .cb-dialogue-wrap {
+      position: absolute;
+      right: 4vw;
+      bottom: 22px;
+      width: min(53vw, 780px);
+      z-index: 25;
+    }
+
+    .cb-msg-back {
+      position: absolute;
+      inset: 4px 8px -5px -8px;
+      background: rgba(22, 207, 251, 0.52);
+      clip-path: polygon(1.5% 12%, 98.5% 0, 100% 88%, 0 100%);
+      transform: rotate(-2.2deg);
+    }
+
+    .cb-msg-front {
+      position: relative;
+      background: rgba(2, 12, 38, 0.96);
+      border-left: 7px solid #ffffff;
+      clip-path: polygon(0 5%, 99.5% 0, 98.5% 100%, 1% 96%);
+      padding: 20px 24px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cb-msg-name {
+      position: absolute;
+      top: -12px;
+      left: 22px;
+      background: #ffffff;
+      color: #021030;
+      padding: 2px 20px 2px 12px;
+      clip-path: polygon(0 0, 100% 0, 90% 100%, 4% 100%);
+      box-shadow: 4px -4px 0 #ff143c;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      transform: rotate(-2deg);
+    }
+
+    .cb-msg-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f4f9ff;
+    }
+
+    .cb-msg-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cb-chip {
+      padding: 4px 14px;
+      background: rgba(1, 95, 204, 0.45);
+      color: #77fefc;
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cb-chip.hot {
+      background: #ffffff;
+      color: #021030;
+      box-shadow: 3px -3px 0 #ff143c;
+    }
+
+    /* =========================================================================
+       CONCEPT C — "IWATODAI DAYLIGHT / EDITORIAL SPLIT" (Stark Paper × Cobalt)
+       High-fashion Japanese Artbook & P3R Status Screen fusion:
+       Diagonal 58% Cobalt Spatial Stage / 42% Stark Paper Editorial Witness Deck,
+       oversized ink typography crossing the seam, halftone print texture.
+       ========================================================================= */
+    .cc-paper-wing {
+      position: absolute;
+      inset: 0;
+      background: #f3f8ff;
+      clip-path: polygon(58% 0, 100% 0, 100% 100%, 45.5% 100%);
+      z-index: 5;
+    }
+
+    .cc-paper-halftone {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(1, 95, 204, 0.14) 1.5px, transparent 1.5px);
+      background-size: 13px 13px;
+      clip-path: polygon(58% 0, 100% 0, 100% 100%, 45.5% 100%);
+      mask-image: linear-gradient(180deg, black 0%, transparent 55%);
+      -webkit-mask-image: linear-gradient(180deg, black 0%, transparent 55%);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .cc-seam-crimson {
+      position: absolute;
+      inset: 0;
+      background: #ff143c;
+      clip-path: polygon(57.4% 0, 58.2% 0, 45.7% 100%, 44.9% 100%);
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .cc-seam-cyan {
+      position: absolute;
+      inset: 0;
+      background: #16cffb;
+      clip-path: polygon(56.7% 0, 57.4% 0, 44.9% 100%, 44.2% 100%);
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    /* Left Cobalt Spatial Constellation Zone */
+    .cc-left-stage {
+      position: absolute;
+      left: 32px;
+      top: 26px;
+      bottom: 88px;
+      width: 52vw;
+      z-index: 15;
+    }
+
+    .cc-editorial-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cc-seal {
+      width: 42px;
+      height: 42px;
+      background: #ffffff;
+      color: #015fcc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+      box-shadow: 3px -3px 0 #ff143c;
+    }
+
+    .cc-brand-copy b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      color: #ffffff;
+    }
+
+    .cc-brand-copy span {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #77fefc;
+      font-weight: 700;
+    }
+
+    /* Floating Spatial Cards crossing toward the Diagonal Seam */
+    .cc-card-back-1 {
+      position: absolute;
+      left: 3%;
+      top: 19%;
+      width: 250px;
+      height: 155px;
+      background: #04194a;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+      transform: rotate(-4deg);
+      opacity: 0.65;
+      overflow: hidden;
+    }
+
+    .cc-card-back-2 {
+      position: absolute;
+      left: 8%;
+      bottom: 8%;
+      width: 260px;
+      height: 160px;
+      background: #04194a;
+      border: 3px solid rgba(22, 207, 251, 0.65);
+      clip-path: polygon(0 0, 97% 0, 100% 100%, 3% 100%);
+      transform: rotate(3deg);
+      opacity: 0.68;
+      overflow: hidden;
+    }
+
+    .cc-hero-card {
+      position: absolute;
+      left: 11%;
+      top: 50%;
+      width: min(39vw, 540px);
+      height: min(45vh, 350px);
+      transform: translateY(-50%) rotate(-2deg);
+      z-index: 20;
+    }
+
+    .cc-hero-shadow {
+      position: absolute;
+      inset: 12px -12px -12px 12px;
+      background: #031338;
+      clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+    }
+
+    .cc-hero-border {
+      position: absolute;
+      inset: -6px;
+      background: #ffffff;
+      clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+    }
+
+    .cc-hero-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+      overflow: hidden;
+    }
+
+    .cc-index-badge {
+      position: absolute;
+      top: -22px;
+      right: 18px;
+      z-index: 25;
+      background: #ff143c;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 38px;
+      line-height: 0.9;
+      padding: 6px 18px;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+      box-shadow: 4px 4px 0 #031338;
+    }
+
+    /* Right Stark-Paper Editorial & Inverted Dark Witness Panel */
+    .cc-right-editorial {
+      position: absolute;
+      right: 3vw;
+      top: 28px;
+      bottom: 26px;
+      width: min(36vw, 500px);
+      z-index: 25;
+      color: #031338;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cc-kicker {
+      display: inline-block;
+      background: #015fcc;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 3px 12px;
+      clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+      margin-bottom: 8px;
+    }
+
+    .cc-display-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(38px, 3.8vw, 58px);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #031338;
+    }
+
+    .cc-display-sub {
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #015fcc;
+      border-bottom: 2px solid #031338;
+      padding-bottom: 10px;
+    }
+
+    /* Compact Tracklist on Paper */
+    .cc-paper-index {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      margin: 8px 0;
+    }
+
+    .cc-p-item {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 16px;
+      color: #496592;
+      padding: 3px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cc-p-item.active {
+      background: #031338;
+      color: #ffffff;
+      clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%);
+      box-shadow: 3px -3px 0 #ff143c;
+    }
+
+    .cc-p-item b {
+      color: #015fcc;
+      margin-right: 5px;
+    }
+
+    .cc-p-item.active b {
+      color: #16cffb;
+    }
+
+    /* High-Contrast Dark Witness Box on Stark White Paper */
+    .cc-witness-card {
+      position: relative;
+      background: #031338;
+      color: #f4f9ff;
+      padding: 22px 22px 16px 22px;
+      clip-path: polygon(0 4%, 100% 0, 98% 100%, 2% 97%);
+      box-shadow: 8px 8px 0 #16cffb;
+    }
+
+    .cc-witness-tag {
+      position: absolute;
+      top: -11px;
+      left: 18px;
+      background: #ff143c;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      padding: 2px 16px;
+      clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+    }
+
+    .cc-witness-card p {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: #e4f2ff;
+      margin-bottom: 12px;
+    }
+
+    .cc-witness-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cc-w-btn {
+      padding: 5px 13px;
+      background: #f4f9ff;
+      color: #031338;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    }
+
+    .cc-w-btn.primary {
+      background: #16cffb;
+      color: #031338;
+    }
+  </style>
+</head>
+<body data-concept="a">
+  <!-- Ambient P3R Cel-Caustics Shader Background -->
+  <canvas id="caustic-bg" aria-hidden="true"></canvas>
+
+  <!-- Dedicated Top Showcase Bar to Compare the 3 Theme Integration Concepts -->
+  <nav class="concept-switcher" aria-label="Chuyển đổi 3 phương án thiết kế Persona 3 Reload">
+    <span class="switcher-label">P3R THEME STUDY // MINATO MAKOTO</span>
+    <div class="switcher-tabs">
+      <button type="button" class="concept-tab is-active" data-target="a">01 · DARK HOUR CINEMA</button>
+      <button type="button" class="concept-tab" data-target="b">02 · SUBMERGED SEA OF SOULS</button>
+      <button type="button" class="concept-tab" data-target="c">03 · IWATODAI EDITORIAL SPLIT</button>
+    </div>
+    <span class="switcher-hint">PHÍM 1 · 2 · 3 ĐỂ ĐỔI PHƯƠNG ÁN</span>
+  </nav>
+
+  <!-- =======================================================================
+       PHƯƠNG ÁN 01: DARK HOUR CINEMA
+       (Giữ nguyên kiến trúc 3D Z-Corridor + Left Index + Tether + Right Witness
+       hiện tại của site, thay lớp áo AI FUI bằng P3R Midnight/Cyan/Crimson)
+       ======================================================================= -->
+  <section class="concept-stage is-visible" id="stage-a">
+    <div class="ca-backdrop-slashes">
+      <div class="ca-slash-left"></div>
+      <div class="ca-slash-hairline"></div>
+    </div>
+    <div class="ca-watermark-num">03</div>
+
+    <header class="ca-header">
+      <div class="ca-brand">
+        <span class="ca-brand-tag">S.E.E.S</span>
+        <span class="ca-brand-name">Minato Makoto · Lương Bảo Huy</span>
+      </div>
+      <div class="ca-roles-pill">
+        <span>Senior Designer</span><i>/</i>
+        <span>Video Editor</span><i>/</i>
+        <span>Photographer</span><i>/</i>
+        <span>Video Producer</span>
+      </div>
+    </header>
+
+    <aside class="ca-scrubber">
+      <div class="ca-scrub-head">TARTARUS ARCHIVE // 13</div>
+      <div class="ca-stop"><span class="s-code">00</span><span>Lương Bảo Huy</span></div>
+      <div class="ca-stop"><span class="s-code">01</span><span>Harmony 2025</span></div>
+      <div class="ca-stop"><span class="s-code">02</span><span>Day Dreams 2024</span></div>
+      <div class="ca-stop is-current"><span class="s-code">03</span><span>BLACKA – Hi Thế Giới</span></div>
+      <div class="ca-stop"><span class="s-code">04</span><span>VIB “It’s Her”</span></div>
+      <div class="ca-stop"><span class="s-code">05</span><span>Motor Fest 2023</span></div>
+      <div class="ca-stop"><span class="s-code">06</span><span>Doraemon × LipIce</span></div>
+      <div class="ca-stop"><span class="s-code">07</span><span>MV Lé — Dr Roc</span></div>
+      <div class="ca-stop"><span class="s-code">08</span><span>Đồng Cỏ Lau</span></div>
+    </aside>
+
+    <!-- 3D Z-Corridor Cards -->
+    <div class="ca-corridor-stage">
+      <div class="ca-card-distant">
+        <div class="film-still-frame">
+          <img src="https://i.ytimg.com/vi/7w3royxjrtw/hqdefault.jpg" alt="" onerror="this.style.display='none'" />
+        </div>
+      </div>
+
+      <div class="ca-card-hero-wrap">
+        <div class="ca-card-crimson-plate"></div>
+        <div class="ca-card-white-plate"></div>
+        <div class="ca-card-core">
+          <div class="film-still-frame" style="position:absolute;inset:0">
+            <img src="https://i.ytimg.com/vi/wBWQsfxG4eE/hqdefault.jpg" alt="BLACKA – Hi Thế Giới" onerror="this.style.display='none'" />
+          </div>
+          <div class="ca-card-scrim"></div>
+
+          <div class="ca-card-top">
+            <span class="ca-chip-cat">MUSIC VIDEO · HẬU KỲ ĐỘC LẬP</span>
+            <span class="ca-chip-year">2023</span>
+          </div>
+
+          <div class="ca-play-slash">▶ XEM PHIM TRONG THẺ</div>
+
+          <div class="ca-card-bottom">
+            <h2 class="ca-card-title">BLACKA – Hi Thế Giới ft. ARTHUR</h2>
+            <p class="ca-card-role">Post-Production Supervisor · BLACKA × VieNETWORK</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Twin P3R Aquatic Ribbon Tether -->
+    <svg class="ca-tether-svg" id="ca-tether-svg">
+      <path id="ca-tether-cyan" fill="none" stroke="#16cffb" stroke-width="5" opacity="0.45" />
+      <path id="ca-tether-white" fill="none" stroke="#f4f9ff" stroke-width="2.5" />
+      <polygon id="ca-pin-start" fill="#ff143c" />
+      <polygon id="ca-pin-end" fill="#16cffb" />
+    </svg>
+
+    <!-- Right Witness Dock -->
+    <aside class="ca-witness-dock">
+      <div class="ca-dock-back-shard"></div>
+      <div class="ca-dock-chassis">
+        <div class="ca-speaker-crest">WITNESS // π.3.14</div>
+        <div class="ca-dialogue-bubble">
+          Sản phẩm âm nhạc của BLACKA ft. ARTHUR là minh chứng rõ nhất cho năng lực hậu kỳ độc lập trọn gói: nhận source raw, dựng offline/online, chỉnh màu và xử lý VFX. <strong style="color:#16cffb">(ノ°▽°)ノ</strong>
+        </div>
+        <div class="ca-choices">
+          <div class="ca-choice is-highlighted"><i>01</i><span>Vai trò của Huy trong dự án</span></div>
+          <div class="ca-choice"><i>02</i><span>Quy trình dựng, Color &amp; VFX</span></div>
+          <div class="ca-choice"><i>03</i><span>Phát video ngay trên sân khấu</span></div>
+          <div class="ca-choice"><i>04</i><span>Liên hệ hợp tác sản xuất</span></div>
+        </div>
+        <div class="ca-nav-strip">
+          <span>▲ TRƯỚC</span>
+          <span>❖ BẢN ĐỒ 3D</span>
+          <span>▼ TIẾP THEO</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="concept-caption-pill">
+      <b>Phương án 01 · Dark Hour Cinema (70% Cinema Dark / 30% P3R)</b>
+      Giữ nguyên 100% bố cục 3D hiện có của site và nền tối chuẩn phòng dựng để <strong>không làm lệch màu phim</strong>, nhưng thay sạch các khung bo/tâm ngắm AI bằng đa giác trắng-đỏ P3R, dây lụa đôi và hộp thoại <code>MsgWindowSimple</code>.
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       PHƯƠNG ÁN 02: SUBMERGED SEA OF SOULS
+       (Đậm chất gốc Persona 3 Reload nhất: nền Royal Cobalt #015FCC + vân nước
+       Cel-Caustics rực rỡ, menu nghiêng chém mũi giáo đảo màu chữ, lịch Mặt Trăng
+       nước dập dềnh và khung kính vỡ bất đối xứng)
+       ======================================================================= -->
+  <section class="concept-stage" id="stage-b">
+    <div class="cb-left-abyss"></div>
+    <div class="cb-left-cyan-blade"></div>
+
+    <svg class="cb-revolver-graphic" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#77fefc" stroke-width="4" />
+      <circle cx="200" cy="200" r="142" fill="#020c28" stroke="#ffffff" stroke-width="8" />
+      <circle cx="200" cy="108" r="25" fill="#16cffb" />
+      <circle cx="280" cy="154" r="25" fill="#ffffff" />
+      <circle cx="280" cy="246" r="25" fill="#16cffb" />
+      <circle cx="200" cy="292" r="25" fill="#ff143c" />
+      <circle cx="120" cy="246" r="25" fill="#ffffff" />
+      <circle cx="120" cy="154" r="25" fill="#16cffb" />
+      <circle cx="200" cy="200" r="28" fill="#ffffff" />
+    </svg>
+    <div class="cb-giant-num">06</div>
+
+    <!-- Top-Right UAgePanel Moon & Sloshing Water HUD -->
+    <div class="cb-age-hud">
+      <div class="cb-age-water"></div>
+      <div class="cb-age-text">
+        <div class="cb-age-date">29 / 03<span>PRODUCER</span></div>
+        <div class="cb-age-phase">FULL MOON · PORTFOLIO</div>
+      </div>
+      <svg width="44" height="44" viewBox="0 0 48 48" style="position:relative;z-index:2">
+        <circle cx="24" cy="24" r="20" fill="#ffe45e" />
+        <circle cx="17" cy="19" r="3" fill="rgba(2,16,48,0.18)" />
+        <circle cx="26" cy="30" r="4.2" fill="rgba(2,16,48,0.14)" />
+      </svg>
+    </div>
+
+    <!-- Left Drifting Skewed Menu with Authentic Spear Color-Split -->
+    <div class="cb-menu-stack">
+      <div class="cb-sees-header">
+        <div class="cb-sees-box">
+          <b>S.E.E.S</b>
+          <span>Minato Makoto</span>
+        </div>
+      </div>
+
+      <div class="cb-options">
+        <div class="cb-opt" style="--r:-4.8deg;--x:0px"><span class="cb-code">01</span>Harmony 2025</div>
+        <div class="cb-opt" style="--r:-2.6deg;--x:16px"><span class="cb-code">03</span>BLACKA · Hi Thế Giới</div>
+        <div class="cb-opt" style="--r:-4.2deg;--x:6px"><span class="cb-code">05</span>Motor Fest 2023</div>
+
+        <div class="cb-opt is-active">
+          <span class="spear-red"></span>
+          <span class="spear-white"></span>
+          <span class="cb-opt-dual">
+            <span class="txt-base"><span class="cb-code">06</span>Doraemon × LipIce</span>
+            <span class="txt-inv"><span class="cb-code">06</span>Doraemon × LipIce</span>
+          </span>
+        </div>
+
+        <div class="cb-opt" style="--r:-2.2deg;--x:18px"><span class="cb-code">08</span>Đồng Cỏ Lau</div>
+        <div class="cb-opt" style="--r:-3.8deg;--x:8px"><span class="cb-code">09</span>Thái Long Yến Tiệc</div>
+        <div class="cb-opt" style="--r:-1.8deg;--x:22px"><span class="cb-code">00</span>Hồ Sơ &amp; Liên Hệ</div>
+      </div>
+    </div>
+
+    <!-- Right Shattered Water-Shard Film Stage -->
+    <div class="cb-shard-hero">
+      <div class="cb-shard-crimson"></div>
+      <div class="cb-shard-white"></div>
+      <div class="cb-shard-inner">
+        <div class="film-still-frame">
+          <img src="https://i.ytimg.com/vi/7w3royxjrtw/hqdefault.jpg" alt="Doraemon LipIce TVC" onerror="this.style.display='none'" />
+        </div>
+        <div class="cb-halftone-overlay"></div>
+        <div class="cb-shard-title-banner">
+          <h2>Doraemon × LipIce Sheer Color</h2>
+          <p>TVC Kỷ Niệm 50 Năm · Producer Assistant &amp; VFX Editor (ROHTO)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom JRPG Cut-In Witness Dialogue Box -->
+    <div class="cb-dialogue-wrap">
+      <div class="cb-msg-back"></div>
+      <div class="cb-msg-front">
+        <div class="cb-msg-name">WITNESS · STAGE π.3.14</div>
+        <p class="cb-msg-text">
+          Một TVC thương mại kỷ niệm 50 năm Doraemon với quy chuẩn duyệt hình ảnh bản quyền quốc tế khắt khe — Huy vừa điều phối sản xuất vừa trực tiếp xử lý VFX từng khung hình. <strong style="color:#77fefc">(✿◠‿◠)</strong>
+        </p>
+        <div class="cb-msg-chips">
+          <span class="cb-chip hot">01 · Phát TVC Cut-In</span>
+          <span class="cb-chip">02 · Vai trò VFX &amp; Producer</span>
+          <span class="cb-chip">03 · Quy chuẩn bản quyền</span>
+          <span class="cb-chip">04 · Mở Bản đồ 13 Trạm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-caption-pill">
+      <b>Phương án 02 · Submerged Sea of Souls (100% P3R Signature)</b>
+      Mang trọn vẹn linh hồn Pause/Camp Menu của <em>Persona 3 Reload</em>: đại dương xanh <code>#015FCC</code> ngập vân nước Cel-Caustics, mũi giáo trắng chém đứt đôi màu chữ, cụm trăng <code>UAgePanel</code> và khung phim mảnh kính vỡ.
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       PHƯƠNG ÁN 03: IWATODAI DAYLIGHT / EDITORIAL SPLIT
+       (Phá cách cao cấp kiểu Artbook Nhật + màn Status P3R: chém chéo giữa
+       Không gian 3D Cobalt bên trái và Bàn biên tập Trắng Giấy Tinh bên phải)
+       ======================================================================= -->
+  <section class="concept-stage" id="stage-c">
+    <div class="cc-paper-wing"></div>
+    <div class="cc-paper-halftone"></div>
+    <div class="cc-seam-cyan"></div>
+    <div class="cc-seam-crimson"></div>
+
+    <!-- Left Spatial 3D Constellation on Cobalt Water -->
+    <div class="cc-left-stage">
+      <div class="cc-editorial-brand">
+        <div class="cc-seal">⧙</div>
+        <div class="cc-brand-copy">
+          <b>MINATO MAKOTO</b>
+          <span>Lương Bảo Huy · Film &amp; Visual Archive</span>
+        </div>
+      </div>
+
+      <div class="cc-card-back-1">
+        <div class="film-still-frame">
+          <img src="https://i.ytimg.com/vi/_V3pAcQBhPo/hqdefault.jpg" alt="" onerror="this.style.display='none'" />
+        </div>
+      </div>
+      <div class="cc-card-back-2">
+        <div class="film-still-frame">
+          <img src="https://i.ytimg.com/vi/5RVfxLfCHwg/hqdefault.jpg" alt="" onerror="this.style.display='none'" />
+        </div>
+      </div>
+
+      <div class="cc-hero-card">
+        <div class="cc-hero-shadow"></div>
+        <div class="cc-hero-border"></div>
+        <div class="cc-index-badge">03 / 12</div>
+        <div class="cc-hero-frame">
+          <div class="film-still-frame">
+            <img src="https://i.ytimg.com/vi/wBWQsfxG4eE/hqdefault.jpg" alt="BLACKA Hi Thế Giới" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Stark-Paper Editorial & High-Contrast Dark Witness Box -->
+    <aside class="cc-right-editorial">
+      <div>
+        <span class="cc-kicker">OFFICIAL MUSIC VIDEO · 2023</span>
+        <h1 class="cc-display-title">BLACKA — HI THẾ GIỚI FT. ARTHUR</h1>
+        <p class="cc-display-sub">Post-Production Supervisor · Offline/Online Edit · Color Grading · VFX</p>
+      </div>
+
+      <div class="cc-paper-index">
+        <div class="cc-p-item"><b>00</b>Hồ sơ Bảo Huy</div>
+        <div class="cc-p-item"><b>01</b>Harmony 2025</div>
+        <div class="cc-p-item"><b>02</b>Day Dreams 2024</div>
+        <div class="cc-p-item active"><b>03</b>BLACKA · Hi Thế Giới</div>
+        <div class="cc-p-item"><b>04</b>VIB “It’s Her”</div>
+        <div class="cc-p-item"><b>05</b>Motor Fest 2023</div>
+        <div class="cc-p-item"><b>06</b>Doraemon × LipIce</div>
+        <div class="cc-p-item"><b>08</b>Đồng Cỏ Lau</div>
+      </div>
+
+      <div class="cc-witness-card">
+        <span class="cc-witness-tag">WITNESS // STAGE π.3.14</span>
+        <p>
+          Trên nền giấy sáng kiểu ấn phẩm Artbook của Atlus, phần chữ biên tập và danh mục đọc cực nhanh như một hồ sơ đạo diễn chuyên nghiệp, trong khi sân khấu 3D bên trái vẫn giữ trọn chiều sâu mặt nước P3R. <strong style="color:#16cffb">( •̀_•́ )✧</strong>
+        </p>
+        <div class="cc-witness-actions">
+          <span class="cc-w-btn primary">▶ XEM PHIM</span>
+          <span class="cc-w-btn">VAI TRÒ CỦA HUY</span>
+          <span class="cc-w-btn">HẬU KỲ &amp; VFX</span>
+          <span class="cc-w-btn">LIÊN HỆ</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="concept-caption-pill">
+      <b>Phương án 03 · Iwatodai Editorial Split (Cobalt × Stark Paper)</b>
+      Chém đôi màn hình theo góc nghiêng P3R: bên trái là không gian thẻ 3D trên nền nước xanh, bên phải là <strong>mảng Trắng Giấy in chấm tram Halftone</strong> như tạp chí/artbook của Atlus — sang trọng, sắc sảo và khác biệt tuyệt đối.
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Minimal Concept Switcher (Click or Press 1, 2, 3)
+      const tabs = Array.from(document.querySelectorAll('.concept-tab'));
+      const stages = {
+        a: document.getElementById('stage-a'),
+        b: document.getElementById('stage-b'),
+        c: document.getElementById('stage-c')
+      };
+
+      const PALETTES = {
+        a: { deep: [0.012, 0.031, 0.075], mid: [0.024, 0.095, 0.220], caus: [0.086, 0.812, 0.984], str: 0.42 },
+        b: { deep: [0.008, 0.055, 0.190], mid: [0.004, 0.373, 0.800], caus: [0.280, 0.960, 1.000], str: 1.00 },
+        c: { deep: [0.012, 0.085, 0.260], mid: [0.016, 0.390, 0.830], caus: [0.220, 0.920, 1.000], str: 0.92 }
+      };
+
+      let activeKey = 'a';
+
+      // Keep Concept 01's twin ribbon tether pixel-locked between Hero Card & Witness Dock
+      const tetherSvg = document.getElementById('ca-tether-svg');
+      const pathCyan = document.getElementById('ca-tether-cyan');
+      const pathWhite = document.getElementById('ca-tether-white');
+      const pinStart = document.getElementById('ca-pin-start');
+      const pinEnd = document.getElementById('ca-pin-end');
+      const heroCardEl = document.querySelector('.ca-card-hero-wrap');
+      const witnessDockEl = document.querySelector('.ca-dock-chassis');
+
+      function updateConceptATether() {
+        if (activeKey !== 'a' || !tetherSvg || !heroCardEl || !witnessDockEl) return;
+        const stageRect = stages.a.getBoundingClientRect();
+        const cRect = heroCardEl.getBoundingClientRect();
+        const dRect = witnessDockEl.getBoundingClientRect();
+        if (stageRect.width <= 0) return;
+
+        tetherSvg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+        const x1 = cRect.right - stageRect.left - 6;
+        const y1 = cRect.top - stageRect.top + cRect.height * 0.48;
+        const x2 = dRect.left - stageRect.left;
+        const y2 = dRect.top - stageRect.top + dRect.height * 0.44;
+        const mx = (x1 + x2) * 0.5;
+
+        pathCyan.setAttribute('d', `M ${x1},${y1 + 6} C ${mx},${y1 + 6} ${mx},${y2 + 6} ${x2},${y2 + 6}`);
+        pathWhite.setAttribute('d', `M ${x1},${y1} C ${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+        pinStart.setAttribute('points', `${x1 - 7},${y1} ${x1 + 5},${y1 - 7} ${x1 + 9},${y1 + 7}`);
+        pinEnd.setAttribute('points', `${x2 - 9},${y2} ${x2 + 3},${y2 - 7} ${x2 + 3},${y2 + 7}`);
+      }
+
+      function setConcept(key) {
+        if (!stages[key]) return;
+        activeKey = key;
+        document.body.setAttribute('data-concept', key);
+        tabs.forEach((t) => t.classList.toggle('is-active', t.dataset.target === key));
+        Object.keys(stages).forEach((k) => {
+          stages[k].classList.toggle('is-visible', k === key);
+        });
+        requestAnimationFrame(updateConceptATether);
+      }
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => setConcept(t.dataset.target));
+      });
+
+      window.addEventListener('keydown', (ev) => {
+        if (ev.key === '1') setConcept('a');
+        else if (ev.key === '2') setConcept('b');
+        else if (ev.key === '3') setConcept('c');
+      });
+
+      // 2. Ambient P3R Cel-Caustics Shader Background (Pure visual atmosphere)
+      const canvas = document.getElementById('caustic-bg');
+      const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+      if (!gl) return;
+
+      const vs = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fs = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform float uTime;
+        uniform vec2 uRes;
+        uniform vec3 uDeep;
+        uniform vec3 uMid;
+        uniform vec3 uCaus;
+        uniform float uStr;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(234.34, 435.345));
+          p += dot(p, p + 34.23);
+          return fract(p.x * p.y);
+        }
+
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        float fbm(vec2 p) {
+          return 0.55 * vnoise(p) + 0.30 * vnoise(p * 2.05 + 1.9) + 0.15 * vnoise(p * 4.1 - 1.4);
+        }
+
+        void main() {
+          vec2 aspect = vec2(uRes.x / max(uRes.y, 1.0), 1.0);
+          float diag = clamp(vUv.x * 0.55 + vUv.y * 0.65, 0.0, 1.0);
+          vec3 col = mix(uDeep, uMid, smoothstep(0.05, 0.95, diag));
+
+          vec2 pUv = vUv * aspect * 4.0;
+          float p1 = fbm(pUv + vec2(uTime * 0.06, uTime * 0.09));
+          float p2 = fbm(pUv * 1.16 + vec2(2.8, 1.4) + vec2(-uTime * 0.05, uTime * 0.07));
+          float ridge = 1.0 - abs(p1 - p2) * 3.5;
+
+          float band1 = smoothstep(0.77, 0.795, ridge);
+          float band2 = smoothstep(0.87, 0.895, ridge);
+          col = mix(col, mix(uMid, uCaus, 0.58), band1 * 0.30 * uStr);
+          col += uCaus * band2 * 0.34 * uStr;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function mkShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, mkShader(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, mkShader(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uDeep = gl.getUniformLocation(prog, 'uDeep');
+      const uMid = gl.getUniformLocation(prog, 'uMid');
+      const uCaus = gl.getUniformLocation(prog, 'uCaus');
+      const uStr = gl.getUniformLocation(prog, 'uStr');
+
+      const curDeep = PALETTES.a.deep.slice();
+      const curMid = PALETTES.a.mid.slice();
+      const curCaus = PALETTES.a.caus.slice();
+      let curStr = PALETTES.a.str;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        const w = canvas.clientWidth || window.innerWidth;
+        const h = canvas.clientHeight || Math.max(window.innerHeight - 48, 1);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        updateConceptATether();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function frame(ms) {
+        requestAnimationFrame(frame);
+        if (document.hidden) return;
+        const tgt = PALETTES[activeKey];
+        for (let i = 0; i < 3; i++) {
+          curDeep[i] += (tgt.deep[i] - curDeep[i]) * 0.08;
+          curMid[i] += (tgt.mid[i] - curMid[i]) * 0.08;
+          curCaus[i] += (tgt.caus[i] - curCaus[i]) * 0.08;
+        }
+        curStr += (tgt.str - curStr) * 0.08;
+
+        gl.uniform1f(uTime, ms * 0.001);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform3fv(uDeep, curDeep);
+        gl.uniform3fv(uMid, curMid);
+        gl.uniform3fv(uCaus, curCaus);
+        gl.uniform1f(uStr, curStr);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
