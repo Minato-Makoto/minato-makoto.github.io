@@ -1,290 +1,251 @@
 /* =========================================================================
-   MINATO MAKOTO — PERSISTENT WITNESS SUB-HUD & DIALOGUE CONTROLLER
+   MINATO MAKOTO — WITNESS π.3.14 RIGHT 2.5D SUB-HUD CONTROLLER
+   Features:
+   - Compact 2x2 Tactical Choice Matrix (#chat-prompts.choices-grid-2x2)
+   - Grapheme-safe Vietnamese Typewriter Stream (#chat-stream)
+   - Atomic aria-hidden Kaomoji & Direct Contact Pills
+   Exports: window.SubHudController
    ========================================================================= */
 (function (global) {
   'use strict';
 
-  const { AUTHOR, WITNESS, getNodeById, splitGraphemes, escapeHtml } = global.PortfolioData;
+  const { AUTHOR, WITNESS, splitGraphemes, escapeHtml } = global.PortfolioData;
 
-  let chatRunId = 0;
+  const streamEl = document.getElementById('chat-stream');
+  const promptsEl = document.getElementById('chat-prompts');
 
-  function getDialogueKaomoji(slotKey, nodeId) {
-    const exprs = WITNESS && WITNESS.dialogueExpressions;
-    if (!exprs) return '';
-    if (nodeId) {
-      const nodeMap = exprs.byNodeId && exprs.byNodeId[nodeId];
-      return (nodeMap && typeof nodeMap[slotKey] === 'string') ? nodeMap[slotKey] : '';
-    }
-    return typeof exprs[slotKey] === 'string' ? exprs[slotKey] : '';
+  let currentNode = null;
+  let mediaIsOpen = false;
+  let streamTimer = 0;
+  let finishActiveStream = null;
+  let onToggleMediaCb = null;
+  let onPromptGlintCb = null;
+
+  function isReducedMotion() {
+    return document.body.dataset.motion === 'reduced';
   }
 
-  function getMediaLabel(node, isOpen) {
-    if (!node) return '';
-    if (node.mediaType === 'sheet') {
+  function bindCallbacks(cbs = {}) {
+    if (typeof cbs.onToggleMedia === 'function') onToggleMediaCb = cbs.onToggleMedia;
+    if (typeof cbs.onPromptGlint === 'function') onPromptGlintCb = cbs.onPromptGlint;
+  }
+
+  function getMediaPromptLabel(node, isOpen) {
+    if (!node) return 'Mở trạm';
+    if (node.dossier) {
       return isOpen ? 'Đóng hồ sơ' : 'Mở hồ sơ';
     }
-    return isOpen ? 'Đóng video' : 'Xem video';
+    return isOpen ? 'Đóng video' : 'Xem phim';
   }
 
-  function syncMediaButtons(node, isOpen) {
-    const headerBtn = document.getElementById('chat-action-btn');
-    const promptBtn = document.querySelector('#chat-prompts [data-choice-role="media"]');
-
-    if (!node) {
-      if (headerBtn) {
-        headerBtn.style.display = 'none';
-        headerBtn.setAttribute('aria-pressed', 'false');
-        headerBtn.classList.remove('is-active-media');
-      }
-      return;
+  function cancelActiveStream(complete = false) {
+    if (streamTimer) {
+      clearTimeout(streamTimer);
+      streamTimer = 0;
     }
-
-    const label = getMediaLabel(node, Boolean(isOpen));
-    const pressed = Boolean(isOpen) ? 'true' : 'false';
-
-    if (headerBtn) {
-      headerBtn.style.display = 'inline-flex';
-      headerBtn.textContent = label;
-      headerBtn.setAttribute('aria-pressed', pressed);
-      headerBtn.classList.toggle('is-active-media', Boolean(isOpen));
-    }
-
-    if (promptBtn) {
-      const labelEl = promptBtn.querySelector('.prompt-chip-label');
-      if (labelEl) labelEl.textContent = label;
-      promptBtn.setAttribute('aria-pressed', pressed);
-      promptBtn.classList.toggle('is-active-media', Boolean(isOpen));
+    if (complete && typeof finishActiveStream === 'function') {
+      const fn = finishActiveStream;
+      finishActiveStream = null;
+      fn();
+    } else {
+      finishActiveStream = null;
     }
   }
 
-  function appendChatMessage(type, text) {
-    const streamEl = document.getElementById('chat-stream');
-    if (!streamEl) return null;
-    const wrap = document.createElement('div');
-    wrap.className = `chat-msg is-${type}`;
+  function renderPrompts2x2(node, isOpen) {
+    if (!promptsEl || !node) return;
+    const mediaLabel = getMediaPromptLabel(node, isOpen);
+    const items = [
+      { idx: '01', slot: 'roleDetail', label: 'Vai trò của Huy' },
+      { idx: '02', slot: 'techDetail', label: 'Quy trình & hậu kỳ' },
+      { idx: '03', slot: 'media', label: mediaLabel, activeMedia: isOpen },
+      { idx: '04', slot: 'contact', label: 'Liên hệ hợp tác' }
+    ];
+
+    promptsEl.innerHTML = items
+      .map(
+        (it) => `
+          <button type="button"
+                  class="prompt-chip${it.activeMedia ? ' is-active-media' : ''}"
+                  data-slot="${it.slot}">
+            <span class="prompt-chip-idx">${it.idx}</span>
+            <span class="prompt-chip-label">${escapeHtml(it.label)}</span>
+          </button>`
+      )
+      .join('');
+  }
+
+  function syncMediaState(isOpen, node) {
+    mediaIsOpen = Boolean(isOpen);
+    if (node) currentNode = node;
+    if (!promptsEl || !currentNode) return;
+    const mediaBtn = promptsEl.querySelector('[data-slot="media"]');
+    if (!mediaBtn) return;
+    const labelEl = mediaBtn.querySelector('.prompt-chip-label');
+    if (labelEl) {
+      labelEl.textContent = getMediaPromptLabel(currentNode, mediaIsOpen);
+    }
+    mediaBtn.classList.toggle('is-active-media', mediaIsOpen);
+  }
+
+  function appendUserBubble(questionText) {
+    if (!streamEl || !questionText) return;
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg is-user';
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble';
-    bubble.textContent = text;
-    wrap.appendChild(bubble);
-    streamEl.appendChild(wrap);
+    bubble.textContent = questionText;
+    msg.appendChild(bubble);
+    streamEl.appendChild(msg);
     streamEl.scrollTop = streamEl.scrollHeight;
-    return bubble;
   }
 
-  function streamWitnessBubble(text, runId, options) {
-    const opts = typeof options === 'function' ? { onDone: options } : (options || {});
-    const extraLinks = opts.links || null;
-    const kaomoji = typeof opts.kaomoji === 'string' ? opts.kaomoji.trim() : '';
-    const onDone = opts.onDone;
-
-    const bubble = appendChatMessage('witness', '');
-    if (!bubble) return;
-
-    const textSpan = document.createElement('span');
-    const kaomojiSpan = kaomoji ? document.createElement('span') : null;
-    if (kaomojiSpan) {
-      kaomojiSpan.className = 'witness-kaomoji';
-      kaomojiSpan.setAttribute('aria-hidden', 'true');
-      kaomojiSpan.hidden = true;
+  function resolveSlotReply(node, slot) {
+    const exprs = WITNESS.dialogueExpressions || {};
+    if (slot === 'contact') {
+      return {
+        text: WITNESS.contactPromptReply,
+        kaomoji: exprs.contact || '',
+        isContact: true
+      };
     }
-    const caretSpan = document.createElement('span');
-    caretSpan.className = 'vn-stream-caret';
-    caretSpan.textContent = '▾';
-    bubble.textContent = '';
-    bubble.appendChild(textSpan);
-    if (kaomojiSpan) bubble.appendChild(kaomojiSpan);
-    bubble.appendChild(caretSpan);
+    const byNode = (exprs.byNodeId && node && exprs.byNodeId[node.id]) || {};
+    return {
+      text: (node && node[slot]) || '',
+      kaomoji: byNode[slot] || '',
+      isContact: false
+    };
+  }
 
-    if (Array.isArray(extraLinks) && extraLinks.length > 0) {
-      const linksRow = document.createElement('div');
-      linksRow.className = 'chat-contact-links';
-      extraLinks.forEach((item) => {
-        const a = document.createElement('a');
-        a.className = 'chat-inline-link';
-        a.href = item.href;
-        a.textContent = item.label;
-        a.addEventListener('click', (ev) => ev.stopPropagation());
-        linksRow.appendChild(a);
-      });
-      bubble.appendChild(linksRow);
+  function streamWitnessReply(slot, opts = {}) {
+    if (!streamEl || !currentNode) return;
+    cancelActiveStream(true);
+
+    if (opts.question) {
+      appendUserBubble(opts.question);
     }
 
-    const graphemes = splitGraphemes(text);
-    const fullText = graphemes.join('');
-    let idx = 0;
-    let finished = false;
-    let timerId = null;
+    const { text, kaomoji, isContact } = resolveSlotReply(currentNode, slot);
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg is-witness';
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    const bodySpan = document.createElement('span');
+    bubble.appendChild(bodySpan);
+    msg.appendChild(bubble);
+    streamEl.appendChild(msg);
 
-    function finishImmediately() {
-      if (finished) return;
-      finished = true;
-      if (timerId) clearTimeout(timerId);
-      textSpan.textContent = fullText;
-      if (kaomojiSpan) {
-        kaomojiSpan.textContent = kaomoji;
-        kaomojiSpan.hidden = false;
+    const chars = splitGraphemes(text);
+    const immediate = Boolean(opts.immediate) || isReducedMotion();
+    const startedAt = performance.now();
+
+    const caret = document.createElement('span');
+    caret.className = 'vn-stream-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    caret.textContent = '▍';
+
+    function finalize() {
+      if (streamTimer) {
+        clearTimeout(streamTimer);
+        streamTimer = 0;
       }
-      caretSpan.style.display = 'none';
-      const streamEl = document.getElementById('chat-stream');
-      if (streamEl) streamEl.scrollTop = streamEl.scrollHeight;
-      if (onDone) onDone();
+      finishActiveStream = null;
+      bubble.onclick = null;
+      caret.remove();
+      bodySpan.textContent = chars.join('');
+
+      if (kaomoji) {
+        const kSpan = document.createElement('span');
+        kSpan.className = 'witness-kaomoji';
+        kSpan.setAttribute('aria-hidden', 'true');
+        kSpan.textContent = kaomoji;
+        bubble.appendChild(kSpan);
+      }
+
+      if (isContact) {
+        const linksDiv = document.createElement('div');
+        linksDiv.className = 'chat-contact-links';
+        linksDiv.innerHTML =
+          `<a class="chat-inline-link" href="mailto:${escapeHtml(AUTHOR.email)}">✉ ${escapeHtml(AUTHOR.email)}</a>` +
+          `<a class="chat-inline-link" href="tel:${escapeHtml(AUTHOR.phoneE164)}">☎ ${escapeHtml(AUTHOR.phoneDisplay)}</a>`;
+        bubble.appendChild(linksDiv);
+      }
+
+      streamEl.scrollTop = streamEl.scrollHeight;
     }
 
-    bubble.addEventListener('click', (ev) => {
-      if (ev.target && ev.target.closest('a')) return;
-      finishImmediately();
-    });
-
-    if (document.body.dataset.motion === 'reduced') {
-      finishImmediately();
+    if (immediate || chars.length === 0) {
+      finalize();
       return;
     }
 
-    function stepChar() {
-      if (finished || runId !== chatRunId) {
-        return;
+    bubble.appendChild(caret);
+    finishActiveStream = finalize;
+    bubble.onclick = finalize;
+
+    function tickStream() {
+      const elapsed = performance.now() - startedAt;
+      const count = Math.min(chars.length, 4 + Math.floor(elapsed / 8));
+      bodySpan.textContent = chars.slice(0, count).join('');
+      streamEl.scrollTop = streamEl.scrollHeight;
+      if (count < chars.length) {
+        streamTimer = setTimeout(tickStream, 22);
+      } else {
+        finalize();
       }
-      const ch = graphemes[idx] || '';
-      const stepSize = (ch === '.' || ch === ',' || ch === '—' || ch === '!' || ch === ':' || ch === '?') ? 1 : 2;
-      idx = Math.min(graphemes.length, idx + stepSize);
-      textSpan.textContent = graphemes.slice(0, idx).join('');
-
-      const streamEl = document.getElementById('chat-stream');
-      if (streamEl) streamEl.scrollTop = streamEl.scrollHeight;
-
-      if (idx >= graphemes.length) {
-        finishImmediately();
-        return;
-      }
-
-      const lastChar = graphemes[idx - 1];
-      let delay = 24;
-      if (lastChar === '.' || lastChar === '!' || lastChar === '?' || lastChar === '—') delay = 135;
-      else if (lastChar === ',' || lastChar === ';' || lastChar === ':') delay = 70;
-
-      timerId = setTimeout(stepChar, delay);
     }
 
-    timerId = setTimeout(stepChar, 20);
+    tickStream();
   }
 
-  function renderChoiceButtons(choices) {
-    const promptsEl = document.getElementById('chat-prompts');
-    if (!promptsEl) return;
-    promptsEl.innerHTML = '';
-
-    choices.forEach((choice, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'prompt-chip';
-      if (choice.role) btn.dataset.choiceRole = choice.role;
-      if (choice.nodeId) btn.dataset.targetNodeId = choice.nodeId;
-      const idxStr = String(i + 1).padStart(2, '0');
-      btn.innerHTML = `<span class="prompt-chip-idx">${idxStr}</span><span class="prompt-chip-label">${escapeHtml(choice.label)}</span>`;
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        choice.action();
-      });
-      promptsEl.appendChild(btn);
-    });
-  }
-
-  function populateOverviewContent(actions) {
-    const runId = ++chatRunId;
-    const titleEl = document.getElementById('chat-channel-title');
-    if (titleEl) titleEl.textContent = WITNESS.channelTitle;
-
-    syncMediaButtons(null, false);
-
-    const streamEl = document.getElementById('chat-stream');
-    if (streamEl) streamEl.innerHTML = '';
-
-    streamWitnessBubble(WITNESS.overviewGreeting, runId, {
-      kaomoji: getDialogueKaomoji('overview')
-    });
-
-    const choices = (WITNESS.overviewChoices || []).map((choice) => ({
-      label: choice.label,
-      nodeId: choice.nodeId,
-      action: () => actions.onSelectNodeById(choice.nodeId)
-    }));
-
-    renderChoiceButtons(choices);
-  }
-
-  function populateNodeContent(nodeId, playingNodeId, actions) {
-    const node = getNodeById(nodeId);
+  function announceStation(node, opts = {}) {
     if (!node) return;
+    cancelActiveStream(false);
+    currentNode = node;
+    mediaIsOpen = Boolean(opts.mediaIsOpen);
+    renderPrompts2x2(node, mediaIsOpen);
 
-    const runId = ++chatRunId;
-    const isOpen = playingNodeId === node.id;
+    if (!streamEl) return;
+    if (opts.preserveSSR && streamEl.children.length > 0) {
+      return;
+    }
 
-    const titleEl = document.getElementById('chat-channel-title');
-    if (titleEl) titleEl.textContent = WITNESS.channelTitle;
+    streamEl.replaceChildren();
+    streamWitnessReply('greeting', { immediate: opts.immediate });
+  }
 
-    const streamEl = document.getElementById('chat-stream');
-    if (streamEl) streamEl.innerHTML = '';
+  if (promptsEl) {
+    promptsEl.addEventListener('click', (ev) => {
+      const btn = ev.target instanceof Element ? ev.target.closest('.prompt-chip') : null;
+      if (!btn || !currentNode) return;
 
-    streamWitnessBubble(node.greeting, runId, {
-      kaomoji: getDialogueKaomoji('greeting', node.id)
-    });
-
-    renderChoiceButtons([
-      {
-        label: 'Vai trò của Huy',
-        action: () => {
-          appendChatMessage('user', 'Huy đảm nhận phần nào trong dự án này?');
-          streamWitnessBubble(node.roleDetail, chatRunId, {
-            kaomoji: getDialogueKaomoji('roleDetail', node.id)
-          });
-        }
-      },
-      {
-        label: 'Quy trình & Hậu kỳ',
-        action: () => {
-          appendChatMessage('user', 'Quá trình sản xuất và hậu kỳ có gì đáng chú ý?');
-          streamWitnessBubble(node.techDetail, chatRunId, {
-            kaomoji: getDialogueKaomoji('techDetail', node.id)
-          });
-        }
-      },
-      {
-        label: getMediaLabel(node, isOpen),
-        role: 'media',
-        action: () => actions.onTriggerPrimaryById(node.id)
-      },
-      {
-        label: 'Liên hệ hợp tác',
-        action: () => {
-          appendChatMessage('user', 'Mình muốn liên hệ làm việc với Huy.');
-          streamWitnessBubble(
-            WITNESS.contactPromptReply,
-            chatRunId,
-            {
-              kaomoji: getDialogueKaomoji('contact'),
-              links: [
-                {
-                  href: `mailto:${AUTHOR.email}`,
-                  label: 'Gửi email'
-                },
-                {
-                  href: `tel:${AUTHOR.phoneE164}`,
-                  label: 'Gọi điện'
-                }
-              ]
-            }
-          );
-        }
+      const slot = btn.getAttribute('data-slot');
+      if (onPromptGlintCb && !isReducedMotion()) {
+        const r = btn.getBoundingClientRect();
+        onPromptGlintCb(r.left + r.width * 0.5, r.top + r.height * 0.5);
       }
-    ]);
 
-    syncMediaButtons(node, isOpen);
+      if (slot === 'media') {
+        if (onToggleMediaCb) onToggleMediaCb(btn);
+        return;
+      }
+
+      promptsEl.querySelectorAll('.prompt-chip').forEach((chip) => {
+        if (chip.getAttribute('data-slot') !== 'media') {
+          chip.classList.toggle('is-picked', chip === btn);
+        }
+      });
+
+      const labelEl = btn.querySelector('.prompt-chip-label');
+      const question = labelEl ? labelEl.textContent : btn.textContent.trim();
+      streamWitnessReply(slot, { question });
+    });
   }
 
   global.SubHudController = {
-    populateOverviewContent,
-    populateNodeContent,
-    syncMediaButtons,
-    getMediaLabel
+    bindCallbacks,
+    announceStation,
+    syncMediaState,
+    cancelActiveStream
   };
 })(window);

@@ -5,3 +5,4 @@ eleventyExcludeFromCollections: true
 ---
 /* Generated from _data/catalog.json during Eleventy build */
 window.PortfolioCatalog = {{ catalog | safeJson(2) | safe }};
+window.PortfolioRoutes = {{ catalog | portfolioRoutes | safeJson | safe }};

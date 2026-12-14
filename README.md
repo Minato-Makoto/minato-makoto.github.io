@@ -1,6 +1,6 @@
 # Minato Makoto (Lương Bảo Huy) — Spatial 3D Portfolio
 
-Website portfolio tĩnh của **Lương Bảo Huy (Minato Makoto)** — *Senior Designer · Video Editor · Photographer · Video Producer*, kết hợp sân khấu không gian 3D (`Three.js r128 WebGL + CSS3DRenderer`), bảng dẫn đường cố định của **Witness** và hệ thống xuất bản tĩnh chuẩn Google SEO trên **Eleventy 3**.
+Website portfolio tĩnh của **Lương Bảo Huy (Minato Makoto)** — *Senior Designer · Video Editor · Photographer · Video Producer*, dùng bản đồ Arkshift bằng CSS 3D, hiệu ứng WebGL và Canvas 2D, cùng bảng hội thoại **Witness** ở mỗi trạm. **Eleventy 3** sinh HTML và metadata cho từng đường dẫn.
 
 ## 1. Lệnh chạy & kiểm tra cục bộ
 
@@ -20,19 +20,20 @@ npm run build
 npm run verify
 ```
 
-Sau khi build, chạy `python scripts/check-portfolio-browser.py` để kiểm tra con lăn, giảm chuyển động, URL canonical khi chuyển trạm và số lần tải player trong Chromium. Phép thử cần Python Playwright và Chromium (`python -m pip install playwright`, `python -m playwright install chromium`). Nội dung player được mô phỏng cục bộ.
+Sau khi build, chạy `python scripts/check-portfolio-browser.py` để kiểm tra con lăn, bàn phím, giảm chuyển động, vị trí player trên màn hình cảm ứng, số lần tải player và độ khớp metadata giữa điều hướng nội bộ với HTML tĩnh trong Chromium. Phép thử cần Python Playwright và Chromium (`python -m pip install playwright`, `python -m playwright install chromium`). Nội dung player được mô phỏng cục bộ.
 
-Trong vùng sân khấu 3D, một nấc cuộn ngắn chọn trạm liền kề theo hướng lăn. Khi ngừng cuộn, URL và HUD chuyển sang tác phẩm đã chọn rồi camera hoàn tất đường bay. Cuộn liên tục có thể đi qua nhiều trạm. Khung chat, hồ sơ và player giữ thao tác cuộn riêng.
+Trên màn hình rộng hơn 960 px, cuộn để thu phóng bản đồ và kéo để di chuyển. Khi đã vào trạm, cuộn để chuyển tác phẩm. Cuộn ngược từ trạm 00 để về bản đồ. Khung chat, hồ sơ và player giữ thao tác cuộn riêng. Trên màn hình hẹp, cuộn dọc để xem các bảng và dùng thanh điều hướng để chuyển trạm.
 
 ## 2. Bản đồ kiến trúc & nơi chỉnh sửa
 
 | Tác vụ | Nơi sửa chính | Ghi chú |
 | :--- | :--- | :--- |
 | **Biên tập tác phẩm, hồ sơ, liên hệ, SEO & lời thoại Witness** | `_data/catalog.json` | Nguồn dữ liệu duy nhất cho cả cảnh 3D, 13 trang `/work/<slug>/`, JSON-LD và `sitemap.xml`. Biểu cảm kaomoji nằm riêng trong `witness.dialogueExpressions` để không trộn vào văn bản biên tập/SEO. |
-| **Đổi bảng màu, font chữ, kích thước thẻ 3D** | `assets/css/tokens.css` | Chứa biến màu, typography (`Be Vietnam Pro`, `Newsreader`, `IBM Plex Mono`), kích thước thẻ `--node-w` / `--node-h` và shell đọc bài chung (`.page-shell`, `.seo-fallback-shell`). |
-| **Sân khấu không gian HUD, dây nối Bezier & thẻ dự án** | `assets/css/stage-nodes.css`, `assets/js/nodes-data.js`, `assets/js/scene-engine.js` | Sân khấu FUI quang học 2.5D nhất quán (trường sao tất định, hành lang Z tinh gọn, poster SVG 5 chuyên ngành, giải khung pinhole tự thích ứng Desktop/Tablet/Mobile không che khuất trạm, chế độ phòng chiếu tĩnh khi xem phim, đường bay khóa đích `C1` và tham số `?t=<giây>` / `?motion=reduced`). |
-| **Thanh định danh, danh sách trạm & Sub-HUD Witness** | `assets/css/chrome-hud.css`, `assets/js/subhud-controller.js`, `_includes/layouts/portfolio.njk` | Bố cục khung hội thoại cố định bên phải, 4 nút lựa chọn nhánh và thanh điều hướng `Trước / Bản đồ / Tiếp`. |
-| **Mở rộng trang mới (Intro, Blog/News, bài viết)** | `_includes/layouts/base.njk`, `content/` | Tạo file `.njk` hoặc `.md` trong `content/` dùng `layout: layouts/base.njk` (hỗ trợ frontmatter `title`, `description`, `ogType`, `ogImage`, `schema`, `stylesheets`, `scripts`). Trang công khai tự động đi vào `sitemap.xml` mà không nạp Three.js hay khóa cuộn. |
+| **Bảng màu, kiểu chữ và trang đọc** | `assets/css/tokens.css` | Barlow Condensed, Be Vietnam Pro, Newsreader, IBM Plex Mono và giao diện đọc tĩnh. |
+| **Bản đồ, HUD, chuyển cảnh và hiệu ứng** | `assets/css/stage-nodes.css`, `assets/js/nodes-data.js`, `assets/js/scene-engine.js`, `assets/js/arkshift-fx.js` | Bố cục gốc 2552×1320. Dùng `?motion=reduced` để tắt chuyển động. Mở trực tiếp trang phim sẽ nạp player. Dùng `?poster=1` để xem ảnh trước. |
+| **Thanh điều hướng và Witness** | `assets/css/chrome-hud.css`, `assets/js/subhud-controller.js`, `_includes/layouts/portfolio.njk` | Bốn nút 2×2 cho mỗi trạm. Ở trạm 00, bảng trái hiển thị kỹ năng và nút Mở hồ sơ hiển thị lịch sử làm việc trên khung chính. |
+| **Metadata và JSON-LD** | `eleventy.config.mjs`, `_includes/layouts/base.njk`, `content/catalog-data.js.njk` | Hàm `portfolioHead` cấp dữ liệu cho cả HTML tĩnh và điều hướng nội bộ. |
+| **Mở rộng trang mới (Intro, Blog/News, bài viết)** | `_includes/layouts/base.njk`, `content/` | Tạo file `.njk` hoặc `.md` trong `content/` dùng `layout: layouts/base.njk` (hỗ trợ frontmatter `title`, `description`, `ogType`, `ogImage`, `schema`, `stylesheets`, `scripts`). Trang công khai tự động đi vào `sitemap.xml` mà không nạp mã sân khấu hay khóa cuộn. |
 | **Tệp hạ tầng gốc của domain** | `public/` | Chứa `google96fbb76f00681fc4.html` (xác minh Search Console) và `.nojekyll`, được đối chiếu byte/SHA-256 trong `npm run verify`. |
 | **Lời nhắc hạng mục kế tiếp** | `legacy/` | Lưu `legacy/mobile.html` và `legacy/blog/` làm mốc tham chiếu cho bước adapt Mobile và dựng mới Blog (không xuất vào `_site/`). |
 

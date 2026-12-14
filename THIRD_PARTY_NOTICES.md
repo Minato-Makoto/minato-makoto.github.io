@@ -1,16 +1,37 @@
 # Third-Party Notices & Reused Source Attribution
 
-## 1. Three.js & CSS3DRenderer (r128)
-- **Repository:** https://github.com/mrdoob/three.js
-- **Commit:** `d4aa9e00ea29808534a3e082f602c544e5f2419c` (tag `r128`)
-- **Files vendored in `assets/vendor/three-r128/`:**
-  - `build/three.min.js` → `assets/vendor/three-r128/three.min.js`
-  - `examples/js/renderers/CSS3DRenderer.js` → `assets/vendor/three-r128/CSS3DRenderer.js`
-  - `LICENSE` → `assets/vendor/three-r128/LICENSE`
-- **License:** MIT License (preserved verbatim in `assets/vendor/three-r128/LICENSE`).
-- **Modifications:** None to the vendored Three.js library files; customized scene integration resides in `assets/js/scene-engine.js`.
-- **Referenced upstream examples (r128, MIT):**
-  - `examples/css2d_label.html` & `examples/js/renderers/CSS2DRenderer.js` (tag `r128`, commit `d4aa9e00ea29808534a3e082f602c544e5f2419c`): referenced the 3D-to-2D camera NDC projection pattern (`vector.applyMatrix4(matrixWorld).project(camera)` + frustum `z > 1` check) and adapted it directly into `projectCardLocalPoint` / `updateOverviewLabels` in `assets/js/scene-engine.js` with 2D AABB overlap avoidance instead of vendoring a third renderer.
+## 1. Aura Clash UI & Sakuga VFX (Shader, Spring & 2D Sakuga Primitives)
+- **Repositories:**
+  - https://github.com/finktheartist/aura-clash-ui
+  - https://github.com/finktheartist/sakuga-vfx
+- **Author:** Justin Finkelman
+- **License:** MIT License (reproduced below)
+- **Adapted & customized implementation:**
+  - Stepped 3-band WebGL cel-fire perimeter shader (`AuraGL`), damped harmonic `Spring` integrator, and High-DPI Canvas2D anime impact primitives (`slash`, `bolt`, `sparks`, `glint`, `ring`) adapted and customized for the Arkshift × P3R palette and proportional HUD geometry in `assets/js/arkshift-fx.js` and `assets/js/scene-engine.js`.
+
+```text
+MIT License
+
+Copyright (c) 2026 Justin Finkelman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## 2. Eleventy Base Blog (Template Patterns)
 - **Repository:** https://github.com/11ty/eleventy-base-blog
@@ -51,5 +72,5 @@ SOFTWARE.
   - `index.html` (L70–134 JSON-LD `Person`, `sameAs`, `VideoObject` / `MusicVideoObject` seed metadata).
   - Site-root hosting/verification files preserved verbatim in `public/`: `google96fbb76f00681fc4.html`, `.nojekyll`.
   - Non-published legacy reference archive kept in `legacy/` (excluded from `_site/` build): `mobile.html`, `blog/`.
-- **Commit `b6ece6c802575b44eef9383d46dc6628fe1f389c` (`servant-circuit-production.html`):**
-  - `goToStation` destination-commit vs flight separation adapted into `assets/js/scene-engine.js`.
+- **Commits `3fe814a` & `144d66f` (`codex/portfolio-rebuild` demo checkpoints):**
+  - Approved Arkshift × P3R × 2.5D HUD design system, project film stills (`assets/images/arkshift/`), and `2552×1320` calibrated Layout Studio coordinates adapted into the Eleventy production templates, stylesheets, and modular JS controllers.

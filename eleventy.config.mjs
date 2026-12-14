@@ -37,10 +37,20 @@ export default function (eleventyConfig) {
     return Array.from(entries.values());
   });
 
-  eleventyConfig.addFilter("nodeSchema", (node, catalog) => {
+  function nodeSchema(node, catalog) {
     const siteUrl = catalog.site.url;
     const author = catalog.author;
     const pageUrl = `${siteUrl}${node.permalink}`;
+    const knowsAbout = [
+      "Video Production",
+      "Post-Production Supervision",
+      "Video Editing",
+      "Color Grading",
+      "Visual Effects (VFX)",
+      "Key Visual Manipulation",
+      "Photography",
+      "Full-Stack Design"
+    ];
 
     if (node.id === "genesis-node") {
       return {
@@ -49,13 +59,18 @@ export default function (eleventyConfig) {
         "url": pageUrl,
         "name": node.seoTitle || node.title,
         "description": node.seoDescription,
+        "image": catalog.site.ogImage,
         "mainEntity": {
           "@type": "Person",
           "name": author.name,
           "alternateName": author.alternateName,
           "birthDate": author.birthDateIso,
           "jobTitle": author.jobTitle,
+          "description": node.seoDescription,
+          "image": catalog.site.ogImage,
+          "knowsAbout": knowsAbout,
           "url": `${siteUrl}/`,
+          "mainEntityOfPage": pageUrl,
           "email": `mailto:${author.email}`,
           "telephone": author.phoneE164,
           "sameAs": author.sameAs
@@ -83,12 +98,17 @@ export default function (eleventyConfig) {
       };
     }
 
+    const workImage = node.posterImage
+      ? `${siteUrl}${node.posterImage}`
+      : catalog.site.ogImage;
+
     return {
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       "name": node.title,
       "description": node.seoDescription || node.greeting,
       "url": pageUrl,
+      "image": workImage,
       "about": node.category,
       "temporalCoverage": node.year,
       "creator": {
@@ -98,9 +118,9 @@ export default function (eleventyConfig) {
         "url": `${siteUrl}/`
       }
     };
-  });
+  }
 
-  eleventyConfig.addFilter("homeSchema", (catalog) => {
+  function homeSchema(catalog) {
     const siteUrl = catalog.site.url;
     const author = catalog.author;
     return [
@@ -111,7 +131,20 @@ export default function (eleventyConfig) {
         "alternateName": author.alternateName,
         "birthDate": author.birthDateIso,
         "jobTitle": author.jobTitle,
+        "description": catalog.site.description,
+        "image": catalog.site.ogImage,
+        "knowsAbout": [
+          "Video Production",
+          "Post-Production Supervision",
+          "Video Editing",
+          "Color Grading",
+          "Visual Effects (VFX)",
+          "Key Visual Manipulation",
+          "Photography",
+          "Full-Stack Design"
+        ],
         "url": `${siteUrl}/`,
+        "mainEntityOfPage": `${siteUrl}/work/genesis-luong-bao-huy/`,
         "email": `mailto:${author.email}`,
         "telephone": author.phoneE164,
         "sameAs": author.sameAs
@@ -133,7 +166,25 @@ export default function (eleventyConfig) {
         }
       }
     ];
-  });
+  }
+
+  // Direct HTML and History API navigation share the same metadata.
+  function portfolioHead(catalog, node) {
+    const { site } = catalog;
+    const image = node?.video?.thumbnailUrl || node?.posterImage || site.ogImage;
+    return {
+      title: node?.seoTitle || site.title,
+      description: node?.seoDescription || site.description,
+      type: !node ? "website" : node.id === "genesis-node" ? "profile"
+        : node.video?.exportVideoObject ? "video.other" : "article",
+      image: new URL(image, site.url).href,
+      schema: node ? nodeSchema(node, catalog) : homeSchema(catalog)
+    };
+  }
+  eleventyConfig.addFilter("portfolioHead", portfolioHead);
+  eleventyConfig.addFilter("portfolioRoutes", (catalog) => Object.fromEntries(
+    [null, ...catalog.nodes].map(node => [node?.permalink || "/", portfolioHead(catalog, node)])
+  ));
 
   return {
     dir: {

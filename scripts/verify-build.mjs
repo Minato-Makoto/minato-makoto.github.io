@@ -90,6 +90,7 @@ function checkSyntaxAndBuild() {
     'scripts/verify-build.mjs',
     'assets/js/nodes-data.js',
     'assets/js/text-fx.js',
+    'assets/js/arkshift-fx.js',
     'assets/js/subhud-controller.js',
     'assets/js/scene-engine.js',
     '_site/assets/js/catalog-data.js'
@@ -133,14 +134,22 @@ function checkDataAndLayoutSeparation() {
     assert.equal(node.link, undefined, `Duplicate link field should not exist on ${node.id}`);
     assert.equal(node.kaomoji, undefined, `Separate node.kaomoji field should not exist on ${node.id}`);
 
+    if (node.mediaType === 'sheet') {
+      assert.ok(node.stageArt && node.stageArt.startsWith('/assets/images/arkshift/'), `Missing stageArt on ${node.id}`);
+      assert.ok(fs.existsSync(path.join(SITE_DIR, node.stageArt.replace(/^\//, ''))), `Missing built stageArt for ${node.id}`);
+      sheets += 1;
+    } else if (node.mediaType === 'drive' || node.mediaType === 'youtube') {
+      assert.ok(node.posterImage && node.posterImage.startsWith('/assets/images/arkshift/stills/'), `Missing posterImage on ${node.id}`);
+      assert.ok(fs.existsSync(path.join(SITE_DIR, node.posterImage.replace(/^\//, ''))), `Missing built posterImage for ${node.id}`);
+      if (node.mediaType === 'drive') drives += 1;
+      else youtubes += 1;
+    } else {
+      assert.fail(`Unexpected mediaType ${node.mediaType} on ${node.id}`);
+    }
+
     ids.add(node.id);
     slugs.add(node.slug);
     permalinks.add(node.permalink);
-
-    if (node.mediaType === 'sheet') sheets += 1;
-    else if (node.mediaType === 'drive') drives += 1;
-    else if (node.mediaType === 'youtube') youtubes += 1;
-    else assert.fail(`Unexpected mediaType ${node.mediaType} on ${node.id}`);
   });
 
   assert.equal(sheets, 2, `Expected 2 sheet nodes, got ${sheets}`);
@@ -185,6 +194,7 @@ function checkDataAndLayoutSeparation() {
   const notFoundHtml = readText(path.join(SITE_DIR, '404.html'));
   assert.match(notFoundHtml, /<meta name="robots" content="noindex">/i);
   assert.match(notFoundHtml, /href="\/assets\/css\/tokens\.css"/);
+  assert.match(notFoundHtml, /Barlow\+Condensed/);
   assert.match(notFoundHtml, /Be\+Vietnam\+Pro/);
   assert.match(notFoundHtml, /Newsreader/);
   assert.match(notFoundHtml, /G-7LSEN9HJPK/);
@@ -196,10 +206,13 @@ function checkDataAndLayoutSeparation() {
     'three.min.js',
     'catalog-data.js',
     'nodes-data.js',
+    'arkshift-fx.js',
     'scene-engine.js',
     'id="viewport"',
-    'id="chat-dock"',
-    'id="overview-labels-layer"'
+    'id="detail"',
+    'id="hero"',
+    'id="dossier"',
+    'id="chat-dock"'
   ]) {
     assert.ok(!notFoundHtml.includes(forbidden), `404.html must not contain portfolio asset/markup: ${forbidden}`);
   }
@@ -208,19 +221,26 @@ function checkDataAndLayoutSeparation() {
   for (const required of [
     'rel="canonical"',
     'application/ld+json',
+    'Barlow+Condensed',
     'Be+Vietnam+Pro',
+    'IBM+Plex+Mono',
     'Newsreader',
     'tokens.css',
     'stage-nodes.css',
     'chrome-hud.css',
-    'three.min.js',
+    'arkshift-fx.js',
+    'subhud-controller.js',
     'scene-engine.js',
     'id="viewport"',
+    'id="detail"',
+    'id="hero"',
+    'id="dossier"',
     'id="chat-dock"',
-    'id="overview-labels-layer"'
+    'choices-grid-2x2'
   ]) {
     assert.ok(harmonyHtml.includes(required), `Portfolio work page missing expected asset/markup: ${required}`);
   }
+  assert.ok(!harmonyHtml.includes('three.min.js'), 'Portfolio work page must not load deprecated three.min.js');
 
   const eligibleVideoNodes = nodes.filter((n) => n.id !== 'genesis-node' && n.video && n.video.exportVideoObject === true);
   assert.ok(eligibleVideoNodes.length > 0, 'Expected at least 1 eligible VideoObject record in catalog');
@@ -238,6 +258,7 @@ function checkDataAndLayoutSeparation() {
   const homeLd = JSON.parse(homeLdMatches[0][1]);
   assert.ok(Array.isArray(homeLd) && homeLd[0]['@type'] === 'Person' && homeLd[1]['@type'] === 'CollectionPage');
   assert.equal(homeLd[0].birthDate, catalog.author.birthDateIso, 'Home Person.birthDate mismatch');
+  assert.equal(homeLd[0].mainEntityOfPage, `${catalog.site.url}/work/genesis-luong-bao-huy/`, 'Home Person.mainEntityOfPage mismatch');
   assert.equal(homeLd[1].mainEntity.itemListElement.length, 13);
 
   const homeBubbleMatch = homeHtml.match(/<div class="chat-bubble">([\s\S]*?)<\/div>/);
@@ -262,6 +283,9 @@ function checkDataAndLayoutSeparation() {
     assert.ok(ogUrlMatch && ogUrlMatch[1] === canonicalMatch[1], `og:url mismatch on ${node.permalink}`);
     assert.match(html, /<meta property="og:site_name" content="Minato Makoto Portfolio">/);
     assert.match(html, /<meta property="og:locale" content="vi_VN">/);
+
+    const ogImgMatch = html.match(/<meta property="og:image" content="([^"]+)">/i);
+    assert.ok(ogImgMatch && /^https:\/\//.test(ogImgMatch[1]) && !ogImgMatch[1].endsWith('.svg'), `Invalid og:image on ${node.permalink}`);
 
     const nodeExpr = exprs.byNodeId[node.id];
     const bubbleMatch = html.match(/<div class="chat-bubble">([\s\S]*?)<\/div>/);
@@ -299,6 +323,7 @@ function checkDataAndLayoutSeparation() {
       assert.equal(ld.mainEntity['@type'], 'Person');
       assert.equal(ld.mainEntity.birthDate, catalog.author.birthDateIso);
       assert.equal(ld.mainEntity.sameAs.length, 5);
+      assert.ok(Array.isArray(ld.mainEntity.knowsAbout) && ld.mainEntity.knowsAbout.length >= 6);
     } else if (node.video && node.video.exportVideoObject === true) {
       assert.equal(ld['@type'], 'VideoObject');
       assert.equal(ld.name, node.video.name, `VideoObject.name mismatch on ${node.id}`);
@@ -317,6 +342,7 @@ function checkDataAndLayoutSeparation() {
       videoObjectsCount += 1;
     } else {
       assert.equal(ld['@type'], 'CreativeWork');
+      assert.ok(/^https:\/\//.test(ld.image), `CreativeWork.image must be HTTPS on ${node.id}`);
     }
   }
 
@@ -382,12 +408,13 @@ function checkStaticArtifact(catalog) {
   const notFoundHtml = readText(path.join(SITE_DIR, '404.html'));
   assert.doesNotMatch(notFoundHtml, /http-equiv="refresh"|location\.replace/i);
 
-  // 3. Excluded authoring/source & non-published legacy files must not enter _site
+  // 3. Excluded authoring/source, removed demos & deprecated vendor bundles must not enter _site
   for (const excluded of [
     'README.md',
     'THIRD_PARTY_NOTICES.md',
     'Portfolio_LuongBaoHuy_EN.pdf',
     'portfolio-design-research.md',
+    'demos',
     'docs',
     'legacy',
     'mobile.html',
@@ -397,6 +424,8 @@ function checkStaticArtifact(catalog) {
   ]) {
     assert.ok(!fs.existsSync(path.join(SITE_DIR, excluded)), `Excluded item leaked into _site: ${excluded}`);
   }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'demos')), 'demos/ directory should be removed from production tree');
+  assert.ok(!fs.existsSync(path.join(SITE_DIR, 'assets', 'vendor', 'three-r128')), 'Deprecated three-r128 vendor leaked into _site');
 
   // 3b. Verify site-native favicon SVG & 1200x630 PNG OG cover
   const faviconSvg = readText(path.join(SITE_DIR, 'assets', 'favicon.svg'));
@@ -453,7 +482,6 @@ function checkStaticArtifact(catalog) {
   }
 
   // 5. Byte-exact SHA-256 verification for preserved site-root hosting/verification files in public/ -> _site/
-  //    (works in shallow single-branch CI checkouts; also cross-checks git blob if 63464e5 is present locally)
   const canCrossCheckGit = hasLocalGitCommit(LEGACY_COMMIT);
   for (const entry of ROOT_INFRA_MANIFEST) {
     const sourceBuf = fs.readFileSync(path.join(PUBLIC_DIR, entry.path));
@@ -514,6 +542,7 @@ async function checkHttpServing() {
 
   const probes = [
     { path: '/', expectedStatus: 200 },
+    { path: '/work/genesis-luong-bao-huy/', expectedStatus: 200 },
     { path: '/work/harmony-2025/', expectedStatus: 200 },
     { path: '/work/doraemon-lipice-sheer-color/', expectedStatus: 200 },
     { path: '/assets/css/tokens.css', expectedStatus: 200 },
@@ -521,14 +550,20 @@ async function checkHttpServing() {
     { path: '/assets/css/chrome-hud.css', expectedStatus: 200 },
     { path: '/assets/js/catalog-data.js', expectedStatus: 200 },
     { path: '/assets/js/nodes-data.js', expectedStatus: 200 },
+    { path: '/assets/js/arkshift-fx.js', expectedStatus: 200 },
+    { path: '/assets/js/subhud-controller.js', expectedStatus: 200 },
     { path: '/assets/js/scene-engine.js', expectedStatus: 200 },
-    { path: '/assets/vendor/three-r128/three.min.js', expectedStatus: 200 },
-    { path: '/assets/vendor/three-r128/CSS3DRenderer.js', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/mark.svg', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/roster.svg', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/stills/01.jpg', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/stills/08.jpg', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/stills/12.jpg', expectedStatus: 200 },
     { path: '/assets/favicon.svg', expectedStatus: 200 },
     { path: '/assets/images/og-cover.png', expectedStatus: 200 },
     { path: '/google96fbb76f00681fc4.html', expectedStatus: 200 },
     { path: '/robots.txt', expectedStatus: 200 },
     { path: '/sitemap.xml', expectedStatus: 200 },
+    { path: '/demos/arkshift-round1/', expectedStatus: 404 },
     { path: '/blog/', expectedStatus: 404 },
     { path: '/mobile.html', expectedStatus: 404 },
     { path: '/duong-dan-sai-kiem-tra-404', expectedStatus: 404 }

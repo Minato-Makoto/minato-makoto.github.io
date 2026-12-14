@@ -228,7 +228,8 @@
       },
       "greeting": "Đây là hồ sơ tổng hợp và thông tin liên hệ trực tiếp của Lương Bảo Huy (sinh ngày 29.03.1997). Từ đây bạn có thể mở bảng kinh nghiệm 2015–2026, xem kênh liên hệ hoặc rẽ vào từng dự án theo cột mốc.",
       "roleDetail": "Huy khởi đầu từ nhiếp ảnh gia tại Medihub, Bee Nguyen và The Fool Photography, rồi mở rộng sang Graphic Designer & Talent Manager (Uplive), Video Producer Assistant (Masthead) và Full-Stack Designer (tebi).",
-      "techDetail": "Thế mạnh cốt lõi của Huy là ôm trọn cả tiền kỳ (concept, kịch bản, điều phối đoàn quay & thiết bị) lẫn hậu kỳ (Editing, Color Grading, VFX, Key Visual Manipulation)."
+      "techDetail": "Thế mạnh cốt lõi của Huy là ôm trọn cả tiền kỳ (concept, kịch bản, điều phối đoàn quay & thiết bị) lẫn hậu kỳ (Editing, Color Grading, VFX, Key Visual Manipulation).",
+      "stageArt": "/assets/images/arkshift/mark.svg"
     },
     {
       "id": "harmony-card",
@@ -260,7 +261,8 @@
       },
       "greeting": "Với Harmony 2025, Huy phụ trách trọn vẹn từ trang giấy trắng đến bản phim cuối cùng. Bạn có thể bấm Xem video để đánh giá nhịp dựng tổng thể.",
       "roleDetail": "Huy trực tiếp nắm cả 3 giai đoạn: tiền kỳ (ý tưởng, kịch bản, chuẩn bị sản xuất), on-set (đạo diễn sản xuất, giám sát ghi hình) và hậu kỳ (dựng phim, chỉnh màu, hoàn thiện).",
-      "techDetail": "Vì một người kiểm soát xuyên suốt từ kịch bản đến bàn dựng, bộ phim giữ được nhịp thở và bảng màu thống nhất tuyệt đối với ý đồ ban đầu."
+      "techDetail": "Vì một người kiểm soát xuyên suốt từ kịch bản đến bàn dựng, bộ phim giữ được nhịp thở và bảng màu thống nhất tuyệt đối với ý đồ ban đầu.",
+      "posterImage": "/assets/images/arkshift/stills/01.jpg"
     },
     {
       "id": "daydream-card",
@@ -292,7 +294,8 @@
       },
       "greeting": "Dự án này cho thấy cách Huy thích ứng và tối ưu quy trình sản xuất trong bối cảnh thị trường cuối năm 2024 thắt chặt ngân sách.",
       "roleDetail": "Huy đảm nhận vai trò Producer xuyên suốt từ lên ý tưởng, tổ chức ghi hình trực tiếp tại giải đấu Day Dreams đến hoàn thiện hậu kỳ.",
-      "techDetail": "Quay lại với hệ thiết bị gọn nhẹ để tối ưu chi phí, Huy vẫn giữ được chất lượng hình ảnh và nhịp dựng bùng nổ làm hài lòng khách hàng."
+      "techDetail": "Quay lại với hệ thiết bị gọn nhẹ để tối ưu chi phí, Huy vẫn giữ được chất lượng hình ảnh và nhịp dựng bùng nổ làm hài lòng khách hàng.",
+      "posterImage": "/assets/images/arkshift/stills/02.jpg"
     },
     {
       "id": "hithegioi-card",
@@ -321,7 +324,8 @@
       },
       "greeting": "Sản phẩm âm nhạc của BLACKA ft. ARTHUR là ví dụ rõ nhất cho năng lực hậu kỳ độc lập trọn gói mà Huy từng đảm nhận.",
       "roleDetail": "Toàn bộ khâu hậu kỳ do Huy tự tay thực hiện: nhận toàn bộ source raw sau khi quay, dựng offline/online, chỉnh màu và xử lý VFX.",
-      "techDetail": "Mọi hiệu ứng chuyển cảnh và nhịp cắt đều bám chặt vào flow của nghệ sĩ, hoàn thành đúng hạn 2–4 tuần và nhận đồng thuận tuyệt đối từ creative board."
+      "techDetail": "Mọi hiệu ứng chuyển cảnh và nhịp cắt đều bám chặt vào flow của nghệ sĩ, hoàn thành đúng hạn 2–4 tuần và nhận đồng thuận tuyệt đối từ creative board.",
+      "posterImage": "/assets/images/arkshift/stills/03.jpg"
     },
     {
       "id": "vib-itsher-node",
@@ -364,7 +368,8 @@
       },
       "greeting": "Hồ sơ này gom lại chiến dịch ngân hàng VIB (“It’s Her” & bộ KV “Mở lối cho mọi thành công”) cùng loạt dự án doanh nghiệp và học thuật năm 2024.",
       "roleDetail": "Tại VIB, Huy vừa là Producer Assistant điều phối tiến độ chuỗi 10 sự kiện toàn quốc và phỏng vấn 3 nữ CEO, vừa là Manipulation Designer thực hiện bộ Key Visual chân dung.",
-      "techDetail": "Trong năm 2024, Huy còn phụ trách tiền kỳ & hậu kỳ cho ALPHA (AIA), Metro Group, YBA TP.HCM, Khoa Piano Nhạc Viện TP.HCM (Through The Ages), VIFA Expo và BCVN."
+      "techDetail": "Trong năm 2024, Huy còn phụ trách tiền kỳ & hậu kỳ cho ALPHA (AIA), Metro Group, YBA TP.HCM, Khoa Piano Nhạc Viện TP.HCM (Through The Ages), VIFA Expo và BCVN.",
+      "stageArt": "/assets/images/arkshift/roster.svg"
     },
     {
       "id": "motor-fest-card",
@@ -396,7 +401,8 @@
       },
       "greeting": "Đây là bài kiểm tra khắc nghiệt về tốc độ xử lý hậu kỳ độc lập khi lịch trình công ty và các dự án freelance dồn dập cùng lúc.",
       "roleDetail": "Huy một mình phụ trách toàn bộ dựng phim, hiệu ứng chuyển cảnh và xử lý âm thanh cho recap lễ hội mô-tô này.",
-      "techDetail": "Áp lực deadline được chuyển thành phản xạ dựng kinetic sắc gọn, giữ trọn nhịp độ sôi động của dàn xe phân khối lớn."
+      "techDetail": "Áp lực deadline được chuyển thành phản xạ dựng kinetic sắc gọn, giữ trọn nhịp độ sôi động của dàn xe phân khối lớn.",
+      "posterImage": "/assets/images/arkshift/stills/05.jpg"
     },
     {
       "id": "doraemon-tvc-card",
@@ -425,7 +431,8 @@
       },
       "greeting": "Một TVC thương mại mang tính kỷ niệm 50 năm xuất bản Doraemon, đòi hỏi kỷ luật quy trình bản quyền quốc tế rất khắt khe.",
       "roleDetail": "Huy tham gia với vai trò Producer Assistant kiêm VFX Editor, phối hợp chặt chẽ cùng đơn vị quản lý hình ảnh bản quyền Doraemon và nhãn hàng Rohto.",
-      "techDetail": "Từng khung hình VFX, màu sắc sản phẩm và tạo hình nhân vật đều được kiểm soát sát sao để đạt chuẩn thương mại quốc tế."
+      "techDetail": "Từng khung hình VFX, màu sắc sản phẩm và tạo hình nhân vật đều được kiểm soát sát sao để đạt chuẩn thương mại quốc tế.",
+      "posterImage": "/assets/images/arkshift/stills/06.jpg"
     },
     {
       "id": "mv-le-card",
@@ -457,7 +464,8 @@
       },
       "greeting": "Một tác phẩm âm nhạc khác mà Huy xử lý toàn diện từ raw footage đến bản hoàn thiện cuối cùng không cần chia nhỏ quy trình.",
       "roleDetail": "Huy độc lập đảm nhiệm cả 3 mảng cho MV của Dr Roc: Editing, Color Grading và Visual Effects (VFX).",
-      "techDetail": "Sự liền mạch giữa nhịp cắt, hiệu ứng thị giác và chất màu gai góc tạo nên cá tính thị giác thống nhất cho toàn bộ MV."
+      "techDetail": "Sự liền mạch giữa nhịp cắt, hiệu ứng thị giác và chất màu gai góc tạo nên cá tính thị giác thống nhất cho toàn bộ MV.",
+      "posterImage": "/assets/images/arkshift/stills/07.jpg"
     },
     {
       "id": "dong-co-lau-card",
@@ -489,7 +497,8 @@
       },
       "greeting": "Khác với nhịp dựng nhanh của event hay MV, bộ phim thương hiệu này đi theo mạch kể trầm lắng và giàu chất thơ.",
       "roleDetail": "Huy một mình gánh trọn khâu hậu kỳ: kết nối những thước phim thu hoạch bông lau nơi vách núi Tây Bắc với câu chuyện bàn tay người thợ và tổ ấm.",
-      "techDetail": "Nhịp cắt tiết chế cùng bảng màu ấm áp giúp chạm đúng tinh thần mộc mạc mà thương hiệu Đồng Cỏ Lau hướng tới."
+      "techDetail": "Nhịp cắt tiết chế cùng bảng màu ấm áp giúp chạm đúng tinh thần mộc mạc mà thương hiệu Đồng Cỏ Lau hướng tới.",
+      "posterImage": "/assets/images/arkshift/stills/08.jpg"
     },
     {
       "id": "ThaiLong-card",
@@ -521,7 +530,8 @@
       },
       "greeting": "Một dự án quảng cáo ẩm thực đòi hỏi sự tinh tế trong cả hình ảnh món ăn lẫn âm thanh bàn tiệc để khơi gợi cảm giác sum vầy.",
       "roleDetail": "Huy độc lập đảm trách toàn bộ quá trình hậu kỳ hình ảnh và âm thanh theo sát storyboard đã thống nhất với Nước Mắm Thái Long.",
-      "techDetail": "Từng khung hình món ăn và lớp âm thanh yến tiệc đều được trau chuốt tỉ mỉ để giữ độ hấp dẫn và nhịp điệu ấm cúng."
+      "techDetail": "Từng khung hình món ăn và lớp âm thanh yến tiệc đều được trau chuốt tỉ mỉ để giữ độ hấp dẫn và nhịp điệu ấm cúng.",
+      "posterImage": "/assets/images/arkshift/stills/09.jpg"
     },
     {
       "id": "microlife-bts-card",
@@ -550,7 +560,8 @@
       },
       "greeting": "Thước phim hậu trường này cho thấy rõ cách Huy tổ chức trường quay và giữ nhịp phối hợp cho một buổi ghi hình talkshow nhiều bộ phận.",
       "roleDetail": "Huy hỗ trợ Executive Producer điều phối tiền kỳ, quản lý tiến độ tại trường quay và trực tiếp ghi hình kiêm dựng phim Behind The Scenes.",
-      "techDetail": "Công việc tại hiện trường đòi hỏi xử lý chuẩn xác và linh hoạt khi điều phối song song đội ánh sáng, máy quay và khách mời chuyên gia."
+      "techDetail": "Công việc tại hiện trường đòi hỏi xử lý chuẩn xác và linh hoạt khi điều phối song song đội ánh sáng, máy quay và khách mời chuyên gia.",
+      "posterImage": "/assets/images/arkshift/stills/10.jpg"
     },
     {
       "id": "2ndchance-card",
@@ -579,7 +590,8 @@
       },
       "greeting": "Đây là dự án mở màn cho chuỗi chiến dịch truyền thông y tế của Microlife mà Huy đồng hành từ những bước chuẩn bị đầu tiên.",
       "roleDetail": "Tham gia từ tiền kỳ với vai trò Producer Assistant, Huy hỗ trợ Executive Producer giữ luồng vận hành hiện trường trơn tru và xử lý phát sinh.",
-      "techDetail": "Quy trình phối hợp gọn ghẽ hình thành từ dự án này đã trở thành nền tảng cho hàng loạt TVC và talkshow sức khỏe kế tiếp."
+      "techDetail": "Quy trình phối hợp gọn ghẽ hình thành từ dự án này đã trở thành nền tảng cho hàng loạt TVC và talkshow sức khỏe kế tiếp.",
+      "posterImage": "/assets/images/arkshift/stills/11.jpg"
     },
     {
       "id": "PhongNguaDotQuy-card",
@@ -608,7 +620,8 @@
       },
       "greeting": "Đây là chương trình Microlife Talkshow “Bảo Vệ Gia Đình Phòng Ngừa Đột Quỵ” cùng NSƯT Thành Lộc, MC Thanh Giang và ThS.BS Trần Công Duy — bản phát sóng chính của buổi ghi hình hậu trường ở mục 10.",
       "roleDetail": "Huy đảm nhận vai trò Producer Assistant kiêm ghi hình BTS cho buổi talkshow của Microlife × BIOMEQ, hỗ trợ điều phối tiền kỳ, khách mời nghệ sĩ và bác sĩ chuyên khoa tại trường quay.",
-      "techDetail": "Buổi ghi hình đa máy quay kết hợp dẫn chuyện trực tiếp giữa nghệ sĩ và chuyên gia y tế đòi hỏi kịch bản trường quay chặt chẽ, ánh sáng ổn định và nhịp phối hợp ăn ý xuyên suốt chương trình."
+      "techDetail": "Buổi ghi hình đa máy quay kết hợp dẫn chuyện trực tiếp giữa nghệ sĩ và chuyên gia y tế đòi hỏi kịch bản trường quay chặt chẽ, ánh sáng ổn định và nhịp phối hợp ăn ý xuyên suốt chương trình.",
+      "posterImage": "/assets/images/arkshift/stills/12.jpg"
     }
   ]
 }
