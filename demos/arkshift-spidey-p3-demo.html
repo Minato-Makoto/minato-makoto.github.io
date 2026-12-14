@@ -220,10 +220,11 @@
       pointer-events: none;
     }
 
-    /* Compact Tactical Mini-Nodes for Overall Page (Distinct from Hero Main HUD!) */
+
+    /* Whole-card buttons share the Node HUD's frame, cinema and title styles. */
     .ov-node-btn {
       position: absolute;
-      width: 214px;
+      width: 360px;
       padding: 0;
       border: 0;
       background: transparent;
@@ -232,116 +233,39 @@
       cursor: pointer;
       pointer-events: auto;
       transform: translate(-50%, -50%) scale(var(--ov-node-scale));
-      transition: transform 200ms var(--ease-spring), filter 200ms ease;
+      transition: transform 200ms var(--ease-spring);
       font-family: var(--font-sans);
+      touch-action: none;
     }
 
-    .ov-node-btn.is-hub {
-      width: 248px;
-    }
-
-    .ov-node-btn:hover,
-    .ov-node-btn:focus-visible {
-      transform: translate(-50%, -54%) scale(calc(var(--ov-node-scale) * 1.12));
-      z-index: 12;
-      outline: none;
-    }
-
-    /* Sakuga / Aura-Clash crisp 2-tone capsule + hard ink/crimson shadow */
-    .ov-mini-shell {
-      position: relative;
-      background: var(--c-surface);
-      border: 2.5px solid rgba(244, 239, 230, 0.78);
-      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-      box-shadow: 5px 5px 0 var(--c-crimson);
-      padding: 7px 12px 8px 12px;
-      transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .ov-node-btn.is-hub .ov-mini-shell {
-      background: #1c1222;
-      border-color: var(--c-ivory);
-      border-width: 3px;
-      box-shadow: 6px 6px 0 var(--c-ember);
-    }
-
-    .ov-node-btn:hover .ov-mini-shell {
-      background: var(--c-ivory);
-      border-color: var(--c-ivory);
-      box-shadow: 7px -5px 0 var(--c-ember);
-    }
-
-    .ov-mini-top {
+    .ov-node-btn.is-hub { width: 396px; }
+    .ov-node-btn .hero-main-chassis { display: block; pointer-events: none; }
+    .ov-node-btn .hero-cinema-viewport { display: block; }
+    .ov-node-btn .hero-crown-bar { padding: 5px 9px; }
+    .ov-node-btn .hero-station-pill { font-size: 21px; white-space: nowrap; }
+    .ov-node-btn .hero-cat-label { font-size: 17px; letter-spacing: 0.025em; line-height: 1; }
+    .ov-node-btn .hero-year-badge { padding: 2px 6px; font-size: 15px; white-space: nowrap; }
+    .ov-node-btn .hero-crown-left { gap: 6px; }
+    .ov-node-btn .hero-title-deck {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 3px;
+      padding: 9px 13px;
+      min-height: 70px;
     }
+    .ov-node-btn .hero-full-title { font-size: 25px; text-wrap: balance; }
+    .ov-node-btn .port-left { left: -10px; }
+    .ov-node-btn .port-right { right: -10px; }
 
-    .ov-mini-code {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-style: italic;
-      font-size: 16px;
-      letter-spacing: 0.05em;
-      color: var(--c-ember);
+    .ov-node-btn.is-lit {
+      transform: translate(-50%, -51%) scale(calc(var(--ov-node-scale) * 1.12));
+      z-index: 12;
     }
+    .ov-node-btn:focus-visible { outline: 4px solid var(--c-gold); outline-offset: 6px; }
+    body[data-direct-drag="true"] .ov-node-btn { cursor: move; }
+    .ov-node-btn.is-dragging { cursor: grabbing; z-index: 13; }
+    #plane-viewport { touch-action: none; }
 
-    .ov-mini-code::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--c-ember);
-      transform: rotate(45deg);
-    }
-
-    .ov-mini-year {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--c-silver);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 1px 5px;
-    }
-
-    .ov-mini-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-style: italic;
-      font-size: 15.5px;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      color: var(--c-ivory);
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ov-mini-cat {
-      font-size: 9.8px;
-      font-weight: 600;
-      color: var(--c-silver);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ov-node-btn:hover .ov-mini-title { color: var(--c-ink); }
-    .ov-node-btn:hover .ov-mini-cat { color: #3d3848; }
-    .ov-node-btn:hover .ov-mini-year { background: var(--c-ink); color: var(--c-ivory); }
-    .ov-node-btn:hover .ov-mini-code { color: var(--c-crimson); }
-
-    /* =========================================================================
-       LAYER 2: DEDICATED HERO MAIN STAGE HUD (100% PLUMB / 0° TILT!)
-       - Completely distinct from Overall mini-nodes!
-       - Backed by real-time WebGL2 AuraGL sculpted cel-flame shroud!
-       - Displays FULL UN-TRUNCATED project title + 16:9 Cinema Stage!
-       ========================================================================= */
+    /* LAYER 2: Upright Node HUD and the shared cel-fire canvas. */
     #hero-main-stage-wrap {
       position: fixed;
       left: calc(50% + var(--main-x));
@@ -366,7 +290,7 @@
       outline-offset: 8px;
     }
 
-    /* Real-Time WebGL2 Cel-Fire Aura Canvas behind Hero Main HUD (Aura Clash UI Shader!) */
+    /* These insets match the box in the flame shader. */
     #main-aura-canvas {
       position: absolute;
       left: -120px;
@@ -375,6 +299,28 @@
       height: calc(100% + 236px);
       z-index: 0;
       pointer-events: none;
+    }
+
+    /* Animated silhouette for browsers without WebGL. */
+    .aura-fallback::before {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      inset: calc(-1 * var(--reach)) -4% -2%;
+      background: linear-gradient(var(--c-rift), var(--c-crimson) 13%, var(--c-ivory) 55%, var(--c-crimson));
+      clip-path: polygon(0 94%, 2% 68%, 0 42%, 3% 48%, 0 8%, 6% 14%, 8% 2%, 14% 11%, 22% 0,
+        25% 9%, 31% 4%, 38% 12%, 45% 0, 47% 8%, 52% 3%, 58% 11%, 65% 1%, 69% 9%, 78% 0,
+        83% 12%, 90% 4%, 94% 14%, 100% 6%, 97% 45%, 100% 38%, 98% 82%, 100% 100%, 0 100%);
+      transform-origin: bottom;
+      animation: flicker 240ms steps(3) infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scaleY(0.965) skewX(-1deg); }
+      to { transform: scaleY(1.035) skewX(1deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aura-fallback::before, .circuit-pulse { animation: none; }
+      .ov-node-btn { transition: none; }
     }
 
     /* Hero Main HUD Sculpted Command Vessel (Plumb 0° + Sakuga Hard Shadow + P3R/Aura Framing) */
@@ -456,10 +402,19 @@
     }
 
     .hero-still-layer img {
+      position: relative;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .hero-still-layer .poster-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: screen;
     }
 
     .hero-vector-slate {
@@ -1553,6 +1508,41 @@
       min-height: 15px;
       text-align: center;
     }
+    @media (min-width: 961px) and (max-width: 1240px) {
+      .hud-wing-25d, #hero-main-stage-wrap { zoom: 0.75; }
+    }
+
+    @media (max-width: 960px) {
+      .top-chrome, .bottom-p3-bar { left: 8px; right: 8px; }
+      .p3-brand-name, .p3-command-legend { display: none; }
+      .station-slash-rail { max-width: 100%; }
+      .slash-ticks { overflow-x: auto; scrollbar-width: thin; }
+      .slash-tick { flex-shrink: 0; }
+      .rail-step-arrow { white-space: nowrap; }
+      #studio-drawer { max-width: calc(100vw - 24px); right: 10px; }
+      body[data-mode="node"] {
+        overflow-y: auto;
+        padding: 110px 0 90px;
+      }
+      body[data-mode="node"] :is(#hero-main-stage-wrap, #hud-left, #hud-right) {
+        position: relative;
+        inset: auto;
+        margin: 0 auto 40px;
+        max-width: calc(100vw - 52px);
+        max-height: none;
+        transform: none !important;
+      }
+      #fx-tether-svg { display: none; }
+      .hero-unleash-btn { white-space: nowrap; font-size: 15px; padding: 8px 14px; }
+    }
+
+    @media (max-width: 600px) {
+      .p3-brand-blade { padding: 6px 10px; }
+      .ark-core-diamond { display: none; }
+      .top-actions { gap: 3px; }
+      .chrome-btn { font-size: 12px; padding: 7px 5px; }
+      body[data-mode="node"] #btn-replay-fx { display: none; }
+    }
   </style>
 </head>
 <body data-mode="overall" data-direct-drag="false">
@@ -1577,7 +1567,7 @@
   <div id="node-backdrop-scrim" aria-hidden="true"></div>
 
   <!-- Layer 2: Dedicated PLUMB (0° Tilt!) Hero Main Stage HUD + Real-Time AuraGL Cel-Fire -->
-  <section id="hero-main-stage-wrap" aria-label="Main HUD Tác Phẩm Trung Tâm">
+  <section inert id="hero-main-stage-wrap" aria-label="Main HUD Tác Phẩm Trung Tâm">
     <canvas id="main-aura-canvas" aria-hidden="true"></canvas>
 
     <div class="hero-main-chassis" id="hero-main-chassis">
@@ -1741,7 +1731,7 @@
     </nav>
 
     <div class="p3-command-legend">
-      <small id="status-mode-label">OVERALL COMPACT MAP // CLICK NODE HOẶC CUỘN XUỐNG</small>
+      <small id="status-mode-label">OVERALL // RÊ CHUỘT ĐỂ XEM LỬA · CLICK ĐỂ MỞ NODE HUD</small>
       <div>
         <kbd>CLICK NODE</kbd> Mở trạm
         <kbd>SCROLL</kbd> Qua trạm / Cuộn ngược từ 00 về Overall
@@ -1761,7 +1751,7 @@
     </div>
 
     <div class="st-toolbar">
-      <button type="button" class="st-tool-btn" id="btn-direct-drag" title="Kéo trực tiếp Main HUD và 2 Sub-HUD trên màn hình (hoặc giữ Alt)">
+      <button type="button" class="st-tool-btn" id="btn-direct-drag" title="Kéo từng trạm ở Overall hoặc kéo các HUD trong trang Node. Có thể giữ Alt để kéo.">
         ✋ KÉO HUD (ALT)
       </button>
       <button type="button" class="st-tool-btn" id="btn-studio-replay">
@@ -1797,7 +1787,7 @@
           <input type="range" min="-180" max="180" step="2" data-cfg="mainY" />
         </div>
         <div class="st-field">
-          <label>Cường độ lửa AuraGL quanh Main HUD <output id="out-auraIntensity"></output></label>
+          <label>Cường độ lửa · Overall và Main HUD <output id="out-auraIntensity"></output></label>
           <input type="range" min="0" max="2.2" step="0.05" data-cfg="auraIntensity" />
         </div>
         <div class="st-field">
@@ -1873,7 +1863,7 @@
           <input type="range" min="0.20" max="0.96" step="0.02" data-cfg="bgScrimOpacity" />
         </div>
         <div class="st-field">
-          <label>Kích thước Mini-Node ở Overall <output id="out-ovNodeScale"></output></label>
+          <label>Kích thước HUD ở Overall <output id="out-ovNodeScale"></output></label>
           <input type="range" min="0.62" max="1.15" step="0.02" data-cfg="ovNodeScale" />
         </div>
         <div class="st-field">
@@ -1883,6 +1873,10 @@
         <div class="st-field">
           <label>Thu phóng trang Overall <output id="out-overviewZoom"></output></label>
           <input type="range" min="0.45" max="1.05" step="0.01" data-cfg="overviewZoom" />
+        </div>
+        <div class="st-field highlight">
+          <label>Giữ Alt và kéo từng thẻ · Ctrl+S để lưu</label>
+          <button type="button" class="st-tool-btn" id="btn-reset-map">Đặt lại vị trí 13 trạm</button>
         </div>
       </div>
 
@@ -1961,6 +1955,7 @@
 
   <!-- Canonical Portfolio Data -->
   <script src="../_site/assets/js/catalog-data.js"></script>
+  <script src="../assets/js/nodes-data.js"></script>
 
   <script>
     (function () {
@@ -1980,19 +1975,19 @@
       // 1. DEFAULT CONFIGURATION & DETERMINISTIC COMPACT OVERALL MAP
       // =======================================================================
       const OVERALL_COORDS = [
-        { x: 1300, y:  790 }, // 00 Genesis (Central Hub)
-        { x:  920, y:  530 }, // 01 Harmony 2025
-        { x: 1680, y:  530 }, // 02 Day Dreams
-        { x:  830, y:  835 }, // 03 BLACKA Hi Thế Giới
-        { x: 1770, y:  835 }, // 04 VIB It's Her
+        { x: 1300, y:  776 }, // 00 Genesis (Central Hub)
+        { x:  920, y:  488 }, // 01 Harmony 2025
+        { x: 1680, y:  488 }, // 02 Day Dreams
+        { x:  860, y:  835 }, // 03 BLACKA Hi Thế Giới
+        { x: 1740, y:  835 }, // 04 VIB It's Her
         { x: 1300, y:  375 }, // 05 Motor Fest
-        { x: 1300, y: 1125 }, // 06 Doraemon × LipIce
-        { x:  470, y:  595 }, // 07 MV Lé
-        { x: 2130, y:  595 }, // 08 Đồng Cỏ Lau
+        { x: 1300, y: 1140 }, // 06 Doraemon × LipIce
+        { x:  470, y:  550 }, // 07 MV Lé
+        { x: 2130, y:  550 }, // 08 Đồng Cỏ Lau
         { x:  490, y: 1035 }, // 09 Thái Long
         { x: 2110, y: 1035 }, // 10 Microlife BTS
-        { x:  895, y: 1215 }, // 11 The 2nd Chance
-        { x: 1705, y: 1215 }  // 12 Phòng Ngừa Đột Quỵ
+        { x:  895, y: 1165 }, // 11 The 2nd Chance
+        { x: 1705, y: 1165 }  // 12 Phòng Ngừa Đột Quỵ
       ];
 
       const CIRCUIT_EDGES = [
@@ -2035,6 +2030,7 @@
           bgFocusOpacity: 0.44,
           bgScrimOpacity: 0.50,
           ovNodeScale: 0.82,
+          mapPositions: {},
           planeRx: 18.5,
           overviewZoom: 0.68,
 
@@ -2367,14 +2363,47 @@
       }
 
       // =======================================================================
-      // 3. REAL-TIME WEBGL2 AURAGL STEPPED CEL-FIRE SHADER BEHIND HERO MAIN HUD
+      // 3. Shared AuraGL cel-fire for the hovered card and active Node HUD
       //    (Sculpted 3-band anime cel-aura with dark-ink contour from aura-gl.js)
       // =======================================================================
       const auraCanvas = document.getElementById('main-aura-canvas');
       const glAura = auraCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true })
                   || auraCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: true });
       let auraSurge = 0;
-      let renderMainAura = function () {};
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let auraTarget = null;
+      auraCanvas.hidden = true;
+
+      // Only one station can own the flame. Move its canvas with the card so
+      // the shader follows perspective, hover scaling and Studio adjustments.
+      function setAuraTarget(target) {
+        if (auraTarget === target) return;
+        auraTarget?.classList.remove('is-lit', 'aura-fallback');
+        auraTarget = target;
+        auraCanvas.hidden = true;
+        if (!target) return;
+        if (target !== heroStageWrap) {
+          target.classList.add('is-lit');
+          auraSurge = 0.9;
+        }
+        target.prepend(auraCanvas);
+      }
+
+      let drawAura = null;
+      function renderAura(nowMs) {
+        if (!auraTarget) return;
+        const enabled = cfg.auraIntensity > 0.01;
+        const fallback = !drawAura || glAura.isContextLost();
+        if (auraCanvas.hidden !== (fallback || !enabled)) auraCanvas.hidden = fallback || !enabled;
+        auraTarget.classList.toggle('aura-fallback', enabled && fallback);
+        if (!enabled) return;
+        if (fallback) {
+          auraTarget.style.setProperty('--reach', `${cfg.auraHeight * cfg.auraIntensity}px`);
+          return;
+        }
+        if (reduceMotion.matches) auraSurge = 0;
+        drawAura(reduceMotion.matches ? 0 : nowMs);
+      }
 
       if (glAura) {
         const vs = `
@@ -2506,12 +2535,7 @@
         const uMid = glAura.getUniformLocation(prog, 'uMid');
         const uCore = glAura.getUniformLocation(prog, 'uCore');
 
-        renderMainAura = (nowMs) => {
-          if (app.mode !== 'node' || cfg.auraIntensity <= 0.01) {
-            glAura.clearColor(0, 0, 0, 0);
-            glAura.clear(glAura.COLOR_BUFFER_BIT);
-            return;
-          }
+        if (glAura.getProgramParameter(prog, glAura.LINK_STATUS)) drawAura = (nowMs) => {
           const cw = auraCanvas.clientWidth || 700;
           const ch = auraCanvas.clientHeight || 520;
           const dpr = Math.min(1.75, window.devicePixelRatio || 1);
@@ -2562,6 +2586,25 @@
         return `M ${ax},${ay} L ${ax},${y1.toFixed(1)} L ${bx},${y2.toFixed(1)} L ${bx},${by}`;
       }
 
+      function mapPoint(idx) {
+        return cfg.mapPositions[NODES[idx].id] || OVERALL_COORDS[idx];
+      }
+
+      function positionMap() {
+        ovNodeBtns.forEach((btn, idx) => {
+          const pt = mapPoint(idx);
+          btn.style.left = `${pt.x}px`;
+          btn.style.top = `${pt.y}px`;
+        });
+        const routes = CIRCUIT_EDGES.map(([a, b], idx) => {
+          const pa = mapPoint(a), pb = mapPoint(b);
+          const d = buildCircuitRoute(pa.x, pa.y, pb.x, pb.y);
+          pulsesLayer.children[idx].setAttribute('d', d);
+          return d;
+        });
+        circuitsLayer.firstElementChild.setAttribute('d', routes.join(' '));
+      }
+
       function buildCompactOverallMap() {
         let gD = '', cD = '';
         for (let x = 200; x <= 2400; x += 360) gD += `M ${x},140 L ${x},1460 `;
@@ -2578,48 +2621,64 @@
                 fill="none" stroke="var(--c-crimson)" stroke-width="1.8" stroke-opacity="0.32" stroke-dasharray="22 10"/>
         `;
 
-        let allRoutes = '', pulsesHTML = '';
-        CIRCUIT_EDGES.forEach(([a, b], idx) => {
-          const pa = OVERALL_COORDS[a], pb = OVERALL_COORDS[b];
-          const d = buildCircuitRoute(pa.x, pa.y, pb.x, pb.y);
-          allRoutes += d + ' ';
+        circuitsLayer.innerHTML = `<path fill="none" stroke="var(--c-crimson)" stroke-width="2.2" stroke-opacity="0.62"/>`;
+        pulsesLayer.innerHTML = CIRCUIT_EDGES.map((_, idx) => {
           const col = idx % 3 === 0 ? 'var(--c-ivory)' : (idx % 3 === 1 ? 'var(--c-ember)' : 'var(--c-rift)');
           const dur = (2.2 + (idx % 5) * 0.38).toFixed(2);
-          pulsesHTML += `<path class="circuit-pulse" d="${d}" fill="none" stroke="${col}" stroke-width="2.6" style="--p-dur:${dur}s;animation-delay:-${(idx * 0.31).toFixed(2)}s" opacity="0.82"/>`;
-        });
-        circuitsLayer.innerHTML = `<path d="${allRoutes}" fill="none" stroke="var(--c-crimson)" stroke-width="2.2" stroke-opacity="0.62"/>`;
-        pulsesLayer.innerHTML = pulsesHTML;
+          return `<path class="circuit-pulse" fill="none" stroke="${col}" stroke-width="2.6" style="--p-dur:${dur}s;animation-delay:-${(idx * 0.31).toFixed(2)}s" opacity="0.82"/>`;
+        }).join('');
 
         ovNodesHost.innerHTML = '';
         ovNodeBtns.length = 0;
 
         NODES.forEach((node, idx) => {
-          const pt = OVERALL_COORDS[idx];
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'ov-node-btn' + (idx === 0 ? ' is-hub' : '');
           btn.dataset.index = String(idx);
-          btn.style.left = `${pt.x}px`;
-          btn.style.top = `${pt.y}px`;
           const shortCat = node.category.split('·')[0].trim();
+          btn.setAttribute('aria-label', `Mở Node HUD ${node.code} · ${node.title}`);
           btn.innerHTML = `
-            <div class="ov-mini-shell">
-              <div class="ov-mini-top">
-                <span class="ov-mini-code">${esc(node.code)}</span>
-                <span class="ov-mini-year">${esc(node.year)}</span>
-              </div>
-              <div class="ov-mini-title">${esc(node.title)}</div>
-              <div class="ov-mini-cat">${esc(shortCat)}</div>
-            </div>
+            <span class="hero-main-chassis">
+              <span class="hero-port-pin port-left"></span>
+              <span class="hero-port-pin port-right"></span>
+              <span class="hero-crown-bar">
+                <span class="hero-crown-left">
+                  <span class="hero-station-pill">STATION ${esc(node.code)}</span>
+                  <span class="hero-cat-label">${esc(shortCat)}</span>
+                </span>
+                <span class="hero-year-badge">${esc(node.year)}</span>
+              </span>
+              <span class="hero-cinema-viewport">
+                <span class="hero-still-layer">${buildStill(node, 'map')}</span>
+                <span class="hero-viewport-scrim"></span>
+              </span>
+              <span class="hero-title-deck">
+                <span class="hero-full-title">${esc(node.title)}</span>
+              </span>
+            </span>
           `;
+          btn.addEventListener('pointerenter', () => {
+            if (app.mode === 'overall' && !dragCtx) setAuraTarget(btn);
+          });
+          btn.addEventListener('pointerleave', () => {
+            if (auraTarget === btn) setAuraTarget(null);
+          });
+          btn.addEventListener('focus', () => {
+            if (btn.matches(':focus-visible')) setAuraTarget(btn);
+          });
+          btn.addEventListener('blur', () => {
+            if (auraTarget === btn) setAuraTarget(null);
+          });
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            if (suppressClickAfterPan) return;
+            if (suppressClickAfterDrag) return;
             openNodePage(idx);
           });
           ovNodesHost.appendChild(btn);
           ovNodeBtns.push(btn);
         });
+        positionMap();
       }
 
       // =======================================================================
@@ -2677,28 +2736,39 @@
         rightSocketEl.style.setProperty('--socket-y', `${cfg.socketPct}%`);
       }
 
-      function buildWidescreenSlateSVG(node) {
+      function buildStill(node, context) {
+        const thumb = node.video?.thumbnailUrl;
+        const image = thumb
+          ? `<img src="${esc(thumb)}" alt="" draggable="false" onerror="this.remove()" />`
+          : '';
+        const gradientId = `sl-bg-${context}-${node.code}`;
+        // Layer the existing portfolio motif into the slate when no still is supplied.
+        const data = window.PortfolioData;
+        const project = data?.getNodeById(node.id);
+        const poster = !thumb && project
+          ? data.buildPosterSVG(project, project.index).replaceAll('glow-', `glow-${context}-`)
+          : '';
         const cat = esc(node.category.split('·')[0].trim());
         const sub = esc(node.client);
         return `
           <svg class="hero-vector-slate" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <linearGradient id="sl-bg" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#181226"/>
                 <stop offset="55%" stop-color="#0a0912"/>
                 <stop offset="100%" stop-color="#260915"/>
               </linearGradient>
             </defs>
-            <rect width="640" height="360" fill="url(#sl-bg)"/>
+            <rect width="640" height="360" fill="url(#${gradientId})"/>
             <polygon points="-40,255 680,95 680,155 -40,315" fill="rgba(230,25,46,0.26)"/>
             <line x1="48" y1="44" x2="592" y2="44" stroke="rgba(244,239,230,0.18)" stroke-width="1"/>
             <line x1="48" y1="316" x2="592" y2="316" stroke="rgba(244,239,230,0.18)" stroke-width="1"/>
             <circle cx="320" cy="180" r="88" fill="none" stroke="rgba(244,239,230,0.16)" stroke-width="1.5" stroke-dasharray="18 8"/>
             <polygon points="320,118 382,180 320,242 258,180" fill="rgba(230,25,46,0.15)" stroke="rgba(244,239,230,0.38)" stroke-width="1.8"/>
-            <text x="582" y="302" text-anchor="end" fill="rgba(244,239,230,0.12)" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="180">${esc(node.code)}</text>
+            <text x="582" y="302" text-anchor="end" fill="rgba(244,239,230,0.44)" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="180">${esc(node.code)}</text>
             <text x="56" y="84" fill="#ffbe2e" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="20" letter-spacing="2.5">ARKSHIFT MASTER // ${cat}</text>
             <text x="56" y="298" fill="rgba(244,239,230,0.72)" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12.5">${sub}</text>
-          </svg>
+          </svg>${poster}${image}
         `;
       }
 
@@ -2755,10 +2825,7 @@
         document.getElementById('hero-client-text').textContent = node.client;
 
         const stillLayer = document.getElementById('hero-still-layer');
-        const ytThumb = node.video && node.video.thumbnailUrl ? node.video.thumbnailUrl : '';
-        stillLayer.innerHTML = ytThumb
-          ? `${buildWidescreenSlateSVG(node)}<img src="${esc(ytThumb)}" alt="${esc(node.title)}" style="position:relative;z-index:2" onerror="this.style.display='none'" />`
-          : buildWidescreenSlateSVG(node);
+        stillLayer.innerHTML = buildStill(node, 'hero');
 
         const isSheet = node.mediaType === 'sheet';
         document.getElementById('btn-hero-play').textContent = isSheet ? '❖ MỞ HỒ SƠ CHI TIẾT' : '▶ PHÁT TÁC PHẨM';
@@ -3065,12 +3132,14 @@
       function syncCameraTargets() {
         const fit = Math.min(window.innerWidth / 1560, window.innerHeight / 940);
         if (app.mode === 'overall') {
-          app.tgtZoom = cfg.overviewZoom * Math.max(0.75, Math.min(1.18, fit * 1.06));
+          // Leave room for the card decks and bottom rail at laptop heights.
+          const mapFit = Math.min((innerWidth - 40) / 2110, (innerHeight - 130) / 1180);
+          app.tgtZoom = Math.max(0.38, Math.min(0.86, mapFit)) * cfg.overviewZoom / 0.68;
           app.tgtX = app.panX;
           app.tgtY = app.panY;
           app.tgtRx = cfg.planeRx;
         } else if (app.focusedIndex >= 0) {
-          const pt = OVERALL_COORDS[app.focusedIndex];
+          const pt = mapPoint(app.focusedIndex);
           app.tgtZoom = 1.15 * Math.max(0.78, Math.min(1.18, fit));
           app.tgtX = 1300 - pt.x;
           app.tgtY = 800 - pt.y;
@@ -3130,6 +3199,10 @@
         app.mode = 'node';
         app.focusedIndex = idx;
         document.body.dataset.mode = 'node';
+        document.body.scrollTop = 0;
+        viewportEl.inert = true;
+        heroStageWrap.inert = false;
+        setAuraTarget(heroStageWrap);
 
         tickEls.forEach((b, i) => b.classList.toggle('is-active', i === idx));
 
@@ -3154,11 +3227,14 @@
         app.mode = 'overall';
         app.focusedIndex = -1;
         document.body.dataset.mode = 'overall';
+        setAuraTarget(null);
+        viewportEl.inert = false;
+        heroStageWrap.inert = true;
 
         tickEls.forEach((b) => b.classList.remove('is-active'));
         document.getElementById('bleed-word').textContent = 'ARKSHIFT // INDEX';
         document.getElementById('bleed-num').textContent = '13';
-        document.getElementById('status-mode-label').textContent = 'OVERALL COMPACT MAP // CLICK NODE HOẶC CUỘN XUỐNG';
+        document.getElementById('status-mode-label').textContent = 'OVERALL // RÊ CHUỘT ĐỂ XEM LỬA · CLICK ĐỂ MỞ NODE HUD';
 
         hideNodeFX();
         syncCameraTargets();
@@ -3186,7 +3262,7 @@
       const viewportEl = document.getElementById('plane-viewport');
       const cameraRigEl = document.getElementById('plane-camera-rig');
       let dragCtx = null;
-      let suppressClickAfterPan = false;
+      let suppressClickAfterDrag = false;
 
       function isHudDragEnabled(ev) {
         return app.directDrag || Boolean(ev && ev.altKey);
@@ -3219,8 +3295,20 @@
           }
         }
 
-        // Pan Overall Plane ONLY when dragging empty plane background (never blocks node clicks!)
-        if (app.mode === 'overall' && ev.target.closest('#plane-viewport') && !ev.target.closest('.ov-node-btn')) {
+        // Capture on the button so pointer offsets stay in the tilted card's
+        // own coordinates even when the pointer runs outside it.
+        const card = ev.target.closest('.ov-node-btn');
+        if (app.mode === 'overall' && card && isHudDragEnabled(ev)) {
+          card.setPointerCapture(ev.pointerId);
+          dragCtx = {
+            kind: 'card', card, idx: Number(card.dataset.index),
+            sx: ev.clientX, sy: ev.clientY, grabX: ev.offsetX, grabY: ev.offsetY, moved: false
+          };
+          return;
+        }
+
+        // Pan only on the empty plane.
+        if (app.mode === 'overall' && ev.target.closest('#plane-viewport') && !card) {
           dragCtx = { kind: 'pan', sx: ev.clientX, sy: ev.clientY, ox: app.panX, oy: app.panY, moved: false };
         }
       });
@@ -3235,10 +3323,22 @@
         if (Math.hypot(dx, dy) > 6) dragCtx.moved = true;
         if (!dragCtx.moved) return;
 
-        if (dragCtx.kind === 'pan') {
+        if (dragCtx.kind === 'card') {
+          const { card, idx, grabX, grabY } = dragCtx;
+          card.classList.add('is-dragging');
+          const pt = mapPoint(idx);
+          const scale = new DOMMatrix(getComputedStyle(card).transform).a;
+          cfg.mapPositions[NODES[idx].id] = {
+            x: Math.round(clamp(pt.x + (ev.offsetX - grabX) * scale, 180, 2420)),
+            y: Math.round(clamp(pt.y + (ev.offsetY - grabY) * scale, 160, 1440))
+          };
+          positionMap();
+        } else if (dragCtx.kind === 'pan') {
           viewportEl.classList.add('is-panning');
-          app.panX = Math.max(-420, Math.min(420, dragCtx.ox + dx / Math.max(0.4, app.curZoom)));
-          app.panY = Math.max(-280, Math.min(280, dragCtx.oy + dy / Math.max(0.4, app.curZoom)));
+          const limitX = Math.max(420, 1150 - innerWidth / (2 * app.curZoom));
+          app.panX = clamp(dragCtx.ox + dx / app.curZoom, -limitX, limitX);
+          const limitY = Math.max(280, 840 - innerHeight / (2 * app.curZoom));
+          app.panY = clamp(dragCtx.oy + dy / app.curZoom, -limitY, limitY);
           syncCameraTargets();
         } else if (dragCtx.kind === 'main-hud') {
           cfg.mainX = Math.round(Math.max(-340, Math.min(340, dragCtx.ox + dx)));
@@ -3258,18 +3358,21 @@
         }
       }, { passive: true });
 
-      window.addEventListener('pointerup', () => {
-        if (dragCtx && dragCtx.kind === 'pan' && dragCtx.moved) {
-          suppressClickAfterPan = true;
-          setTimeout(() => { suppressClickAfterPan = false; }, 80);
+      function finishDrag() {
+        dragCtx?.card?.classList.remove('is-dragging');
+        if (dragCtx?.moved && (dragCtx.kind === 'pan' || dragCtx.kind === 'card')) {
+          suppressClickAfterDrag = true;
+          setTimeout(() => { suppressClickAfterDrag = false; }, 80);
         }
         dragCtx = null;
         viewportEl.classList.remove('is-panning');
-      });
+      }
+      window.addEventListener('pointerup', finishDrag);
+      window.addEventListener('pointercancel', finishDrag);
 
       // Mouse Wheel: Overall -> 00 -> 01..12, and scrolling UP from 00 returns to Overall!
       window.addEventListener('wheel', (ev) => {
-        if (ev.ctrlKey) return;
+        if (ev.ctrlKey || (app.mode === 'node' && matchMedia('(max-width: 960px)').matches)) return;
         const t = ev.target instanceof Element ? ev.target : null;
         if (t && t.closest('[data-hud-scroll], #studio-drawer')) return;
         ev.preventDefault();
@@ -3402,9 +3505,7 @@
         app.directDrag = !app.directDrag;
         document.body.dataset.directDrag = String(app.directDrag);
         btnDirectDrag.classList.toggle('is-on', app.directDrag);
-        if (app.directDrag && app.mode !== 'node') {
-          openNodePage(3);
-        }
+        stStatusLine.textContent = app.directDrag ? 'Kéo thẻ để đặt vị trí · Ctrl+S để lưu' : 'Giữ Alt để kéo · Ctrl+S để lưu';
       });
 
       document.querySelectorAll('[data-st-tab]').forEach((tab) => {
@@ -3521,8 +3622,14 @@
       }
 
       document.getElementById('btn-save-state').addEventListener('click', saveStateToWorkspace);
+      document.getElementById('btn-reset-map').addEventListener('click', () => {
+        cfg.mapPositions = {};
+        positionMap();
+        syncCameraTargets();
+      });
       document.getElementById('btn-reset-defaults').addEventListener('click', () => {
         cfg = createDefaultState();
+        positionMap();
         applyStyleTokens();
         syncCameraTargets();
         syncStudioUI();
@@ -3615,14 +3722,14 @@
             `translate3d(-50%, calc(-50% + ${spY.toFixed(2)}px), 0px) scale(${(cfg.mainScale * spSc).toFixed(4)})`;
         }
 
-        renderMainAura(nowMs);
+        renderAura(nowMs);
         updateTethersAndWipe(nowMs);
         renderSakugaVfxFrame(nowMs);
       }
 
       (async function init() {
-        buildCompactOverallMap();
         await loadInitialSavedState();
+        buildCompactOverallMap();
         applyStyleTokens();
         syncCameraTargets();
 

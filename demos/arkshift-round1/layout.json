@@ -1,0 +1,160 @@
+{
+  "schema": "arkshift.layout.v1",
+  "cards": {
+    "genesis-node": {
+      "x": 800,
+      "y": 450,
+      "width": 272,
+      "scale": 1
+    },
+    "harmony-card": {
+      "x": 493,
+      "y": 211,
+      "width": 192,
+      "scale": 1
+    },
+    "daydream-card": {
+      "x": 1107,
+      "y": 211,
+      "width": 192,
+      "scale": 1
+    },
+    "hithegioi-card": {
+      "x": 380,
+      "y": 450,
+      "width": 200,
+      "scale": 1
+    },
+    "vib-itsher-node": {
+      "x": 1220,
+      "y": 450,
+      "width": 200,
+      "scale": 1
+    },
+    "motor-fest-card": {
+      "x": 800,
+      "y": 122,
+      "width": 186,
+      "scale": 1
+    },
+    "doraemon-tvc-card": {
+      "x": 800,
+      "y": 766,
+      "width": 186,
+      "scale": 1
+    },
+    "mv-le-card": {
+      "x": 151,
+      "y": 255,
+      "width": 180,
+      "scale": 1
+    },
+    "dong-co-lau-card": {
+      "x": 1449,
+      "y": 255,
+      "width": 180,
+      "scale": 1
+    },
+    "ThaiLong-card": {
+      "x": 151,
+      "y": 645,
+      "width": 180,
+      "scale": 1
+    },
+    "microlife-bts-card": {
+      "x": 1449,
+      "y": 645,
+      "width": 180,
+      "scale": 1
+    },
+    "2ndchance-card": {
+      "x": 493,
+      "y": 689,
+      "width": 192,
+      "scale": 1
+    },
+    "PhongNguaDotQuy-card": {
+      "x": 1107,
+      "y": 689,
+      "width": 192,
+      "scale": 1
+    }
+  },
+  "scene": {
+    "zoom": 0.61,
+    "size": 1,
+    "pitch": 9,
+    "roll": -2.5,
+    "x": -71.2508022886515,
+    "y": -2.0657198236147853,
+    "blur": 10,
+    "dim": 0.5,
+    "parallax": 1,
+    "auraHeight": 43,
+    "auraIntensity": 1.12,
+    "cCrimson": "#ec1237",
+    "cEmber": "#ff3557",
+    "cIvory": "#f8f1e6",
+    "cRift": "#9848ea",
+    "flight": 510,
+    "tether": 320,
+    "wipe": 300,
+    "slash": true,
+    "bolt": true,
+    "onTwos": false,
+    "reduced": false
+  },
+  "hud": {
+    "mainWidth": 666,
+    "mainScale": 1.1,
+    "mainX": 0,
+    "mainY": -45,
+    "hudWidth": 378,
+    "hudScale": 1.2,
+    "leftScale": 1,
+    "leftX": 120,
+    "leftY": 185,
+    "leftRy": 17.5,
+    "leftRz": -3,
+    "rightScale": 1.05,
+    "rightX": 90,
+    "rightY": -90,
+    "rightRy": -17,
+    "rightRz": 3,
+    "socketY": 50
+  },
+  "note": "",
+  "viewport": {
+    "width": 2552,
+    "height": 1320,
+    "dpr": 1,
+    "mode": "plane",
+    "fit": 1.3131749460043196,
+    "ui": 1.35
+  },
+  "focus": "PhongNguaDotQuy-card",
+  "measured": {
+    "cards": null,
+    "hud": {
+      "main": {
+        "x": 781.4949951171875,
+        "y": 227.5194091796875,
+        "width": 989.010009765625,
+        "height": 774.961181640625
+      },
+      "left": {
+        "x": 102.90646362304688,
+        "y": 503.0073547363281,
+        "width": 554.557861328125,
+        "height": 681.724853515625
+      },
+      "right": {
+        "x": 1893.023681640625,
+        "y": 174.5048370361328,
+        "width": 588.797607421875,
+        "height": 788.1922607421875
+      }
+    }
+  },
+  "savedAt": "2026-12-13T13:50:14+00:00"
+}

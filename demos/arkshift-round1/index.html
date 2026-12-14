@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Arkshift • Lương Bảo Huy</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,800;1,900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="stage.css" rel="stylesheet">
+  <link href="studio.css" rel="stylesheet">
+</head>
+<body data-mode="map">
+  <div class="void" aria-hidden="true"><div class="print"></div><div class="speed"></div>
+    <b id="bleed">ARKSHIFT</b><i></i>
+  </div>
+  <header class="bar">
+    <button id="brand" aria-label="Về bản đồ"><img src="mark.svg" alt=""><span>MINATO <i>MAKOTO</i><small>LƯƠNG BẢO HUY</small></span></button>
+    <div id="page-id"><span class="stripes"></span><b id="level">BẢN ĐỒ</b> <span id="counter"></span></div>
+    <button id="back" class="in-node">↙ Bản đồ <kbd>ESC</kbd></button>
+    <button id="studio-toggle" aria-controls="studio" aria-expanded="false"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 4H5M10 4H20M0 14H11M16 14H20"/><circle cx="7.5" cy="4" r="2.5"/><circle cx="13.5" cy="14" r="2.5"/></svg>Studio <kbd>Tab</kbd></button>
+  </header>
+  <main id="field" aria-label="Bản đồ tác phẩm">
+    <div id="plane"><svg id="routes" viewBox="0 0 1600 900" aria-hidden="true"></svg><div id="cards"></div></div>
+  </main>
+  <div id="scrim"></div>
+  <div id="detail" inert>
+    <svg id="tethers" aria-hidden="true"></svg>
+    <section id="hero" class="panel" data-part="main">
+      <article class="chassis">
+        <div class="crown"><span id="code"></span><b id="category"></b><time id="year"></time></div>
+        <div id="cinema"><div id="poster"></div><button id="play"></button><div id="media" hidden></div></div>
+        <div class="deck"><h1 id="title"></h1><div id="credit"></div></div>
+        <i class="socket left"></i><i class="socket right"></i>
+      </article>
+    </section>
+    <aside id="dossier" class="panel wing" data-part="left">
+      <div class="wing-shell"><h2><span class="stripes"></span><span id="file-heading"></span><small id="file-no"></small></h2>
+        <div id="description" class="scroll"></div><div id="actions"></div></div>
+      <i class="socket right"></i>
+    </aside>
+    <aside id="witness" class="panel wing" data-part="right">
+      <div class="wing-shell"><h2><span class="stripes"></span>Witness <small>π.3.14</small></h2>
+        <div id="log" class="scroll" aria-live="polite"></div>
+        <div id="choices"><button data-act="roleDetail">Vai trò của Huy</button><button data-act="techDetail">Quy trình & kỹ thuật</button><button data-act="media"></button><button data-act="contact">Liên hệ với Huy</button></div>
+      </div><i class="socket left"></i>
+    </aside>
+  </div>
+  <canvas id="main-aura-canvas" hidden aria-hidden="true"></canvas>
+  <canvas id="sakuga-vfx-canvas" aria-hidden="true"></canvas>
+  <footer class="bar">
+    <nav><button id="prev" aria-label="Trạm trước">◀</button><div id="rail"></div><button id="next" aria-label="Trạm tiếp">▶</button></nav>
+    <div id="zoom-tools" role="group" aria-label="Thu phóng bản đồ">
+      <button id="zoom-out" aria-label="Thu nhỏ">−</button><button id="fit" title="Vừa màn hình (0)" aria-label="Xem toàn bản đồ"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg><span id="magnification">100%</span></button><button id="zoom-in" aria-label="Phóng to">+</button>
+    </div>
+    <div id="caption"><strong>CHỌN TÁC PHẨM</strong><span>Cuộn để zoom · Kéo để di chuyển</span></div>
+  </footer>
+  <aside id="studio" hidden aria-label="Layout Studio">
+    <div id="handle"><b>Layout Studio</b><button id="dock" title="Đổi cạnh">⇄</button><button id="hide" aria-label="Đóng">×</button></div>
+    <div class="tools"><button id="move">Kéo HUD</button><button id="grid">Lưới</button><button id="replay">Phát lại FX</button></div>
+    <div id="tabs"><button data-tab="map">Bản đồ</button><button data-tab="main">Main</button><button data-tab="wings">2 cánh</button><button data-tab="effects">FX</button></div>
+    <div id="inspector" class="scroll"></div>
+    <div class="save-tools"><input id="note" aria-label="Ghi chú" placeholder="Ghi chú bố cục…" maxlength="500">
+      <div><button id="save">Save <kbd>Ctrl S</kbd></button><button id="load">Load</button><button id="reset">Mặc định</button></div>
+      <output id="status">Alt + kéo để đặt vị trí</output></div>
+  </aside>
+  <div id="notice" role="status"></div>
+  <script src="catalog.js"></script>
+  <script src="effects.js"></script>
+  <script src="stage.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

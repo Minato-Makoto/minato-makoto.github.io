@@ -1,0 +1,63 @@
+#studio{position:fixed;z-index:50;right:12px;top:72px;width:min(336px,calc(100vw - 24px));max-height:calc(100dvh - 88px);display:flex;flex-direction:column;font-size:12px;background:#15131f;color:#f8f2e9;border:2px solid #f8f2e9;box-shadow:-6px 6px #df183d,0 20px 54px #050409b0}
+#handle,#tabs,.tools,.save-tools>div{display:flex;align-items:center;gap:5px}
+#handle{cursor:move;background:#f8f2e9;color:#100c19;padding:4px 7px 5px 14px;touch-action:none;font:italic 900 22px var(--display);text-transform:uppercase}
+#handle b{margin-right:auto}
+#studio button{flex:1;font:italic 800 15px var(--display);text-transform:uppercase;padding:6px 3px;background:#262331;white-space:nowrap}
+#handle button{background:#100c19;flex:0 0 30px;color:white;font:700 17px/1 var(--display)}
+#studio button:hover,#studio button.chosen,#studio #save{background:#ef183c;color:white}
+#studio #save:hover{background:white;color:#111}
+#studio kbd{box-shadow:none}
+.tools{padding:8px}
+#tabs{gap:0}
+#tabs button{background:#0c0a10}
+#inspector{padding:10px 14px}
+#studio h3{margin:10px 0;color:#ff7c93;letter-spacing:.025em;font:italic 800 17px var(--display);text-transform:uppercase}
+#inspector label{display:grid;grid-template-columns:1fr 72px;align-items:center;gap:1px 8px;margin:5px 0}
+#studio input,#studio select{padding:5px 7px;min-width:0;border:1px solid #ffffff2b;background:#0a0812;width:100%;accent-color:#f41a41;color:white}
+#studio input[type=range]{grid-column:1/-1;padding:0;margin:0;cursor:pointer;height:15px}
+#studio input[type=number]{font:500 11px var(--mono);padding:2px 4px;text-align:right}
+#studio input[type=checkbox]{justify-self:end;width:24px}
+#studio input[type=color]{height:26px;padding:0}
+.save-tools{padding:10px 12px;border-top:1px solid #494053;display:grid;gap:7px}
+#studio #save{flex:1.7}
+#status{font:500 11px var(--mono);color:#fbc4cb}
+#notice:not(:empty){position:fixed;bottom:11%;left:50%;transform:translateX(-50%);z-index:80;padding:10px 16px;background:#0c0915;border-left:5px solid var(--red);box-shadow:3px 3px var(--paper)}
+body.grid:after{content:"";position:fixed;pointer-events:none;z-index:14;inset:0;background:linear-gradient(transparent calc(50% - 1px),#ffb12a80 50%,transparent calc(50% + 1px)),linear-gradient(90deg,transparent calc(50% - 1px),#ffb12a80 50%,transparent calc(50% + 1px)),linear-gradient(#fff2 1px,transparent 1px) 50% 50% / 40px 40px,linear-gradient(90deg,#fff2 1px,transparent 1px) 50% 50% / 40px 40px}
+body.moving :is(.panel,.card){cursor:move;outline:1px dashed #ffcf4c;outline-offset:5px}
+.dragging{cursor:grabbing!important}
+#close-media{background:var(--ink);color:var(--paper);font-size:15px;text-transform:uppercase;padding:5px 8px;white-space:nowrap}
+@media(max-width:960px){
+  #field{inset:80px 0 72px;overflow-y:auto;touch-action:pan-y}
+  #plane,#cards{position:static;transform:none!important;margin:0;width:auto;height:auto}
+  #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:35px 30px;padding:25px}
+  .card,.card.is-lit{position:relative;left:auto!important;top:auto!important;transform:none;width:100%}
+  #zoom-tools,#routes,#tethers,#caption,#page-id,#studio-toggle kbd,#back kbd{display:none}
+  #detail{mask-image:linear-gradient(transparent 42px,#000 80px,#000 calc(100% - 80px),transparent calc(100% - 45px));overflow-y:auto;overflow-x:hidden;padding:118px 0 72px;pointer-events:auto}
+  #hero,#dossier,#witness{position:relative;inset:auto;margin:0 auto 52px;width:min(86%,var(--mainWidth));transform:none!important}
+  #play{font-size:17px;padding:6px 11px}
+  #brand{font-size:19px;gap:4px;margin-right:auto}
+  #brand small{font-size:8px;letter-spacing:.23em}
+  #brand img{width:32px}
+  #studio-toggle,#back{font-size:16px;gap:5px}
+  .bar{gap:12px}
+  nav{max-width:100%;margin:auto}
+  #rail{overflow:auto;scrollbar-width:none}
+  nav button{flex-shrink:0}
+  .crown{font-size:14px;gap:6px}
+  h1{font-size:28px}
+  .row{flex-wrap:wrap;gap:5px}
+  #hero .deck{padding:11px}
+  body.moving :is(.panel,.card){outline:0;cursor:auto}
+  .tools #move,.tools #grid{display:none}
+  #detail .socket{display:none}
+  #detail .panel{max-width:86vw}
+}
+@media(max-width:480px){
+  #cards{display:flex;flex-direction:column}
+  #brand small{display:none}
+  #back{font-size:14px}
+  #brand{white-space:nowrap}
+  #hero .crown{flex-wrap:wrap}
+  #brand img{width:24px}
+  .card .name{font-size:20px}
+}
