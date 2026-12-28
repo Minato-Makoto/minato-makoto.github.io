@@ -1,0 +1,92 @@
+{% set bp = catalog.nodes[1].dossier -%}
+{% macro toolbar(label, copyId) %}
+  <div class="bp-tools">
+    <b>{{ label }}</b>
+    <div role="group" aria-label="Ngôn ngữ">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" id="{{ copyId }}" class="bp-copy" aria-label="Sao chép {{ label | lower }}">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="6" y="6" width="10" height="10" rx="1.5"/><path d="M3.5 12H2V2H12V4"/>
+      </svg>
+      <span role="status">Sao chép</span>
+    </button>
+  </div>
+{% endmacro %}
+<template id="bp-author">
+  {% for p in bp.authorNote %}<p>{{ p | hudEmphasis | safe }}</p>{% endfor %}
+  <div class="bp-signature">— Witness</div>
+</template>
+<section id="blueprint" aria-labelledby="bp-title" hidden>
+  <header class="bp-banner">
+    <h2 id="bp-title">Living <i>Prompt</i></h2>
+    <p>{{ bp.heading }} · <em>Gemini</em> × <em>GPT</em></p>
+    <img src="{{ bp.mascot }}" alt="Witness chibi" width="498" height="1040" draggable="false">
+  </header>
+  <div class="bp-body">
+    <div class="bp-gallery">
+      {% for ex in bp.examples %}
+      <button type="button" data-photo="{{ loop.index0 }}" aria-haspopup="dialog" aria-label="Mở khung đối chiếu Gemini và GPT — {{ ex.label }}">
+        <span class="bp-pair-thumb">
+          <span class="bp-thumb-cell is-gemini">
+            <b class="bp-model-tag">Gemini</b>
+            <img src="{{ ex.images.gemini }}" alt="{{ ex.alt }}" width="960" height="1280" loading="lazy" draggable="false">
+          </span>
+          <span class="bp-thumb-cell is-gpt">
+            <b class="bp-model-tag">GPT</b>
+            <img src="{{ ex.images.gpt }}" alt="{{ ex.gptAlt }}" width="960" height="1280" loading="lazy" draggable="false">
+          </span>
+        </span>
+        <span class="bp-card-foot">
+          <span class="bp-card-label">{{ ex.label }}</span>
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m4 0h5v-5"/></svg>
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+    <p class="bp-help">Chọn <strong>một cặp ảnh</strong> để đọc prompt. Sao chép <strong>bản mẫu</strong> để thử với AI của bạn.</p>
+    <div class="bp-block">
+      {{ toolbar("Bản mẫu", "bp-copy") }}
+      <pre tabindex="0" class="scroll" data-hud-scroll aria-label="Hướng dẫn cho AI"><code id="bp-code">{{ bp.instruction.vi }}</code></pre>
+    </div>
+  </div>
+  <dialog id="bp-viewer" aria-labelledby="bp-view-title" data-hud-scroll>
+    <header>
+      <h3 id="bp-view-title">{{ bp.heading }}</h3>
+      <button id="bp-close" type="button" aria-label="Đóng khung đối chiếu" autofocus>✕</button>
+    </header>
+    <div class="bp-view-body">
+      <div class="bp-compare-stage" aria-label="Đối chiếu ảnh từ Gemini và GPT">
+        <figure class="bp-engine-col is-gemini">
+          <figcaption class="bp-engine-bar">Gemini</figcaption>
+          <div class="bp-frame-3x4">
+            <img id="bp-large" src="{{ bp.examples[0].images.gemini }}" alt="{{ bp.examples[0].alt }}" width="960" height="1280">
+          </div>
+        </figure>
+        <figure class="bp-engine-col is-gpt">
+          <figcaption class="bp-engine-bar">GPT</figcaption>
+          <div class="bp-frame-3x4">
+            <img id="bp-large-gpt" src="{{ bp.examples[0].images.gpt }}" alt="{{ bp.examples[0].gptAlt }}" width="960" height="1280">
+          </div>
+        </figure>
+      </div>
+      <div class="bp-inspect">
+        <div class="bp-options" role="group" aria-label="Chọn cách viết">
+          {% for ex in bp.examples %}
+          <button type="button" data-variant="{{ loop.index0 }}">{{ ex.label }}</button>
+          {% endfor %}
+        </div>
+        <p id="bp-note">
+          {% for ex in bp.examples %}
+          <span aria-hidden="true">{{ ex.note | hudEmphasis | safe }}</span>
+          {% endfor %}
+        </p>
+        <div class="bp-block">
+          {{ toolbar("Prompt ảnh", "bp-copy-example") }}
+          <pre tabindex="0" class="scroll" data-hud-scroll aria-label="Prompt ảnh"><code id="bp-example"></code></pre>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

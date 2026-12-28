@@ -1,0 +1,481 @@
+---
+layout: layouts/base.njk
+isPortfolioLayout: true
+---
+{% set currentNode = node if node else null -%}
+{% set shortLabels = ['Hồ sơ', 'Blueprint', 'Phim thương hiệu', 'Sự kiện', 'Music video', 'Recap', 'TVC', 'Music video', 'Phim thương hiệu', 'Quảng cáo', 'Hậu trường', 'TVC', 'Talkshow'] -%}
+{% set nodeGroups = {
+  'genesis-node': 'dossier',
+  'blueprint-node': 'dossier',
+  'harmony-card': 'producer',
+  'daydream-card': 'producer',
+  'microlife-bts-card': 'producer',
+  'hithegioi-card': 'postvfx',
+  'motor-fest-card': 'postvfx',
+  'doraemon-tvc-card': 'postvfx',
+  'mv-le-card': 'postvfx',
+  'dong-co-lau-card': 'brand',
+  'ThaiLong-card': 'brand',
+  '2ndchance-card': 'brand',
+  'PhongNguaDotQuy-card': 'brand'
+} -%}
+  <!-- 0. SVG COLORIST GAMMA FILTER & ARKSHIFT VOID BACKDROP -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="lift-02" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude="1.26" exponent="0.48" offset="-0.018"/>
+          <feFuncG type="gamma" amplitude="1.23" exponent="0.49" offset="-0.018"/>
+          <feFuncB type="gamma" amplitude="1.20" exponent="0.51" offset="-0.014"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="void" aria-hidden="true">
+    <div class="print"></div>
+    <div class="speed"></div>
+    <b id="bleed">{{ currentNode.code if currentNode else 'ARKSHIFT' }}</b>
+    <i></i>
+  </div>
+
+  {% macro corners() %}
+      <i class="intro-corner tl" aria-hidden="true"></i>
+      <i class="intro-corner tr" aria-hidden="true"></i>
+      <i class="intro-corner bl" aria-hidden="true"></i>
+      <i class="intro-corner br" aria-hidden="true"></i>
+  {% endmacro %}
+
+  {% macro crest(icon) %}
+    <div class="intro-crest-rig">
+      <svg class="intro-iris-ring" viewBox="0 0 160 160" aria-hidden="true">
+        <circle cx="80" cy="80" r="72" stroke="rgba(248,241,230,0.18)" stroke-width="1.2" fill="none"/>
+        <circle class="iris-spin-cw" cx="80" cy="80" r="64" stroke="#ec1237" stroke-width="2.2" stroke-dasharray="26 16 8 16" fill="none"/>
+        <circle class="iris-spin-ccw" cx="80" cy="80" r="54" stroke="#f8f1e6" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="10 12 42 12" fill="none"/>
+      </svg>
+      <div class="intro-brand-emblem">
+        <img src="/assets/images/arkshift/{{ icon }}.svg" alt="" width="76" height="76">
+      </div>
+    </div>
+  {% endmacro %}
+
+  <section id="intro-gate" aria-labelledby="intro-headline" lang="en"{% if currentNode %} hidden inert{% endif %}>
+    <div class="intro-shutter intro-shutter-top" aria-hidden="true"></div>
+    <div class="intro-shutter intro-shutter-bottom" aria-hidden="true"></div>
+    <div class="rain-field" aria-hidden="true"></div>
+    <div class="intro-scanlines" aria-hidden="true"></div>
+    <div class="intro-viewfinder" id="intro-viewfinder">
+      {{ corners() }}
+      {{ crest('mark') }}
+      <h2 class="intro-headline" id="intro-headline">
+        <span>Welcome to the</span>
+        Generalist <i>World</i>
+      </h2>
+      <button type="button" id="btn-enter-map" class="intro-btn-primary">
+        <svg width="15" height="18" viewBox="0 0 15 18" fill="currentColor" aria-hidden="true"><path d="M0 0v18l15-9Z"/></svg>
+        Start
+      </button>
+    </div>
+  </section>
+
+  <!-- 1. TOP P3R × ARKSHIFT HEADER BAR -->
+  <header class="bar top-bar">
+    <a id="brand" href="/" aria-label="Về Bản đồ tác phẩm">
+      <img src="/assets/images/arkshift/mark.svg" alt="" width="44" height="44">
+      <span>MINATO <i>MAKOTO</i><small>{{ catalog.author.name | upper }}</small></span>
+    </a>
+    <div id="page-id">
+      <span class="stripes" aria-hidden="true"></span>
+      <b id="level">{{ ('HỒ SƠ' if currentNode.id == 'genesis-node' else 'TÁC PHẨM') if currentNode else 'BẢN ĐỒ' }}</b>
+      <span id="counter">{{ (currentNode.code if currentNode.id == 'genesis-node' else (currentNode.code + ' / ' + catalog.nodes[catalog.nodes.length - 1].code)) if currentNode else (catalog.nodes.length + ' TRẠM') }}</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btn-open-intro" class="top-action-btn" title="Mở lại màn hình giới thiệu">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <polygon points="8,1 15,8 8,15 1,8" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="8" cy="8" r="2.2" fill="currentColor"/>
+        </svg>
+        <span>Intro</span>
+      </button>
+
+      <a id="btn-overview-mode" class="in-node" href="/" title="Về Bản đồ toàn cảnh (ESC)">↙ Bản đồ <kbd>ESC</kbd></a>
+    </div>
+  </header>
+
+  <!-- 1B. TACTICAL MAP CATEGORY FILTER BAR (Visible in Map Mode) -->
+  <div id="map-filter-bar" class="map-filter-bar" role="toolbar" aria-label="Lọc tác phẩm theo nhóm vai trò">
+    <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+      <span>Tất cả</span><b>13</b>
+    </button>
+    <button type="button" class="filter-pill" data-filter="dossier" aria-pressed="false">
+      <img src="/assets/images/arkshift/node-00-icon.svg" alt="" width="15" height="15">
+      <span>Hồ sơ &amp; AI</span><b>2</b>
+    </button>
+    <button type="button" class="filter-pill" data-filter="producer" aria-pressed="false">
+      <span>Producer · Trọn gói</span><b>3</b>
+    </button>
+    <button type="button" class="filter-pill" data-filter="postvfx" aria-pressed="false">
+      <span>MV &amp; Post / VFX</span><b>4</b>
+    </button>
+    <button type="button" class="filter-pill" data-filter="brand" aria-pressed="false">
+      <span>Thương hiệu &amp; Talkshow</span><b>4</b>
+    </button>
+  </div>
+
+  <!-- 2. 3D TACTICAL CIRCUIT MAP (13 Crawlable Station Cards) -->
+  <main id="viewport" class="field" aria-label="Bản đồ tác phẩm">
+    <div id="plane">
+      <svg id="routes" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+      <div id="cards">
+        {% for item in catalog.nodes %}
+        {% set cardCat = shortLabels[loop.index0] if shortLabels[loop.index0] else item.category -%}
+        {% set cardGroup = nodeGroups[item.id] if nodeGroups[item.id] else 'brand' -%}
+        {% set cardMediaLabel = '◆ So sánh' if item.id == 'blueprint-node' else ('◆ Hồ sơ' if item.mediaType == 'sheet' else '▶ Phim') -%}
+        <a class="card{% if loop.index0 == 0 %} hub{% endif %}{% if currentNode and currentNode.id == item.id %} is-active{% endif %}"
+           href="{{ item.permalink }}"
+           data-node-id="{{ item.id }}"
+           data-index="{{ loop.index0 }}"
+           data-group="{{ cardGroup }}"
+           data-media-kind="{{ item.mediaType }}"
+           aria-label="{{ item.code }} {{ item.title }}">
+          <span class="chassis">
+            <span class="strip">
+              <em>{{ item.code }}</em>
+              {% if item.code == '00' %}
+              <img class="hub-strip-icon" src="/assets/images/arkshift/node-00-icon.svg" alt="" width="16" height="16" draggable="false">
+              {% endif %}
+              {{ cardCat }}
+            </span>
+            <span class="still">
+              {% if item.stageArt %}
+              <img src="{{ item.stageArt }}" data-code="{{ item.code }}" alt="" draggable="false">
+              {% elseif item.posterImage %}
+              <img src="{{ item.posterImage }}" data-code="{{ item.code }}" alt="" draggable="false">
+              {% endif %}
+              <span class="card-kind-pill{% if item.mediaType == 'sheet' %} is-sheet{% endif %}">{{ cardMediaLabel }}</span>
+            </span>
+            <span class="date">{{ item.year }}</span>
+            <span class="name">{{ item.title }}</span>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  <div id="scrim" aria-hidden="true"></div>
+
+  <!-- 3. NODE HUD COCKPIT (Plumb 0° Main Stage + 2.5D Left Status/Dossier + 2.5D Right 2×2 Witness Chat) -->
+  <div id="detail"{% if not currentNode %} inert{% endif %}>
+    <svg id="tethers" aria-hidden="true"></svg>
+
+    <!-- 3A. Center Plumb (0° Tilt) Hero Main Stage HUD -->
+    <section id="hero" class="panel" data-part="main" aria-label="Sân khấu tác phẩm chính">
+      <article class="chassis">
+        <div class="crown">
+          <span id="code">{{ currentNode.code if currentNode else '00' }}</span>
+          <img id="crown-node00-icon"
+               class="crown-node00-icon"
+               src="/assets/images/arkshift/node-00-icon.svg"
+               alt=""
+               width="22"
+               height="22"{% if currentNode and currentNode.code != '00' %} hidden{% endif %}>
+          <b id="category">{{ currentNode.category if currentNode else catalog.nodes[0].category }}</b>
+          <time id="year">{{ currentNode.year if currentNode else catalog.nodes[0].year }}</time>
+          <button type="button" id="close-media" hidden>✕ Đóng</button>
+        </div>
+
+        <div id="cinema">
+          <div id="poster">
+            {% if currentNode %}
+              {% if currentNode.stageArt %}
+              <img src="{{ currentNode.stageArt }}" data-code="{{ currentNode.code }}" alt="" draggable="false">
+              {% elseif currentNode.posterImage %}
+              <img src="{{ currentNode.posterImage }}" data-code="{{ currentNode.code }}" alt="" draggable="false">
+              {% endif %}
+            {% else %}
+              <img src="{{ catalog.nodes[0].stageArt }}" data-code="00" alt="" draggable="false">
+            {% endif %}
+          </div>
+
+          <div id="profile-cover">
+            <div class="rain-field" aria-hidden="true"></div>
+            {{ corners() }}
+            {{ crest('node-00-icon') }}
+            <h2>{{ catalog.author.name }}</h2>
+          </div>
+
+          <button type="button" id="play">{% if currentNode and currentNode.mediaType == 'sheet' %}◆  Mở hồ sơ{% else %}▶  Xem phim{% endif %}</button>
+
+          <div id="media" class="node-media-slot" hidden>
+            <div class="shutter-seam" id="media-shutter-seam" aria-hidden="true"></div>
+            <div id="media-body" class="media-body scroll" data-hud-scroll tabindex="0" role="region" aria-labelledby="hero-title"></div>
+          </div>
+        </div>
+
+        {% include "blueprint.njk" %}
+
+        <div class="deck">
+          <h2 id="hero-title" class="hero-title">{{ currentNode.title if currentNode else catalog.nodes[0].title }}</h2>
+          <div id="credit">
+            <span>{{ currentNode.role if currentNode else catalog.nodes[0].role }}</span>
+            <b>{{ currentNode.client if currentNode else catalog.nodes[0].client }}</b>
+          </div>
+        </div>
+
+        <i class="socket left" id="main-socket-left" aria-hidden="true"></i>
+        <i class="socket right" id="main-socket-right" aria-hidden="true"></i>
+      </article>
+    </section>
+
+    <!-- 3B. Left 2.5D Sub-HUD (Node 00: Isekai/P3R Status Bars | Node 01..12: Production Dossier) -->
+    <aside id="dossier" class="panel wing" data-part="left" aria-label="Bảng thông số và năng lực">
+      <div class="wing-wipe-vessel" id="left-wipe-vessel">
+        <div class="hud-laser-edge" id="left-laser-edge" aria-hidden="true"></div>
+        <div class="hud-glitch-slices" id="left-glitch-slices" aria-hidden="true"></div>
+        <div class="wing-shell">
+          <h2>
+            <span class="stripes" aria-hidden="true"></span>
+            <span id="file-heading">{% if currentNode and currentNode.id == 'genesis-node' %}STATUS{% elseif currentNode and currentNode.dossier %}Living Prompt là gì?{% else %}SẢN XUẤT{% endif %}</span>
+          </h2>
+          <div id="description" class="scroll" data-hud-scroll tabindex="0" role="region" aria-labelledby="file-heading"></div>
+          <div id="actions"></div>
+        </div>
+      </div>
+      <i class="socket right" id="left-wing-socket" aria-hidden="true"></i>
+    </aside>
+
+    <!-- 3C. Right 2.5D Sub-HUD (Witness π.3.14 Dialogue + 2×2 Tactical Choice Matrix) -->
+    <aside id="chat-dock" class="panel wing witness-wing" data-part="right" aria-label="Khung thuyết minh của Witness">
+      <div class="wing-wipe-vessel" id="right-wipe-vessel">
+        <div class="hud-laser-edge" id="right-laser-edge" aria-hidden="true"></div>
+        <div class="hud-glitch-slices" id="right-glitch-slices" aria-hidden="true"></div>
+        <div class="wing-shell">
+          <h2>
+            <span class="stripes" aria-hidden="true"></span>
+            <span id="chat-channel-title">{{ catalog.witness.channelTitle }}</span>
+            <small>STAGE π.3.14</small>
+          </h2>
+          <div id="chat-stream" class="scroll chat-stream" data-hud-scroll tabindex="0" role="log" aria-labelledby="chat-channel-title" aria-live="polite">
+            {% set dialogueExprs = catalog.witness.dialogueExpressions if catalog.witness.dialogueExpressions else null -%}
+            {% set nodeExprs = dialogueExprs.byNodeId[currentNode.id] if (currentNode and dialogueExprs and dialogueExprs.byNodeId) else null -%}
+            {% set initialBubbleText = currentNode.greeting if currentNode else catalog.witness.overviewGreeting -%}
+            {% set initialBubbleKaomoji = nodeExprs.greeting if (currentNode and nodeExprs) else (dialogueExprs.overview if (not currentNode and dialogueExprs) else '') -%}
+            <div class="chat-msg is-witness">
+              <div class="chat-bubble">{{ initialBubbleText }}{% if initialBubbleKaomoji %}<span class="witness-kaomoji" aria-hidden="true">{{ initialBubbleKaomoji }}</span>{% endif %}</div>
+            </div>
+          </div>
+          <div id="chat-prompts" class="choices-grid-2x2" aria-label="Lựa chọn tiếp theo"></div>
+        </div>
+      </div>
+      <i class="socket left" id="right-wing-socket" aria-hidden="true"></i>
+    </aside>
+  </div>
+
+  <!-- 4. SHARED WEBGL2 AURAGL CEL-FIRE & FULLSCREEN SAKUGA CANVAS2D VFX -->
+  <canvas id="main-aura-canvas" hidden aria-hidden="true"></canvas>
+  <canvas id="sakuga-vfx-canvas" aria-hidden="true"></canvas>
+
+  <!-- 5. BOTTOM P3R NAVIGATION RAIL, PREVIEW READOUT, ZOOM TOOLS & CAPTION -->
+  <footer class="bar bottom-bar">
+    <div class="rail-dock">
+      <div id="rail-preview" class="rail-preview" hidden aria-hidden="true"></div>
+      <nav aria-label="Điều hướng tác phẩm">
+        <button type="button" id="btn-prev-node" aria-label="Trạm trước"{% if not currentNode %} disabled{% endif %}>◀</button>
+        <div id="rail">
+          {% for item in catalog.nodes %}
+          <a class="rail-tick{% if loop.index0 == 0 %} rail-hub{% endif %}{% if currentNode and currentNode.id == item.id %} active{% endif %}"
+             href="{{ item.permalink }}"
+             data-node-id="{{ item.id }}"
+             data-index="{{ loop.index0 }}"
+             title="{{ item.code }} · {{ item.title }}"
+             aria-label="{{ item.code }} {{ item.title }}">{{ item.code }}</a>
+          {% endfor %}
+        </div>
+        <button type="button" id="btn-next-node" aria-label="Trạm tiếp"{% if currentNode and currentNode.code == '12' %} disabled{% endif %}>▶</button>
+      </nav>
+    </div>
+
+    <div id="zoom-tools" role="group" aria-label="Thu phóng bản đồ">
+      <button type="button" id="zoom-out" aria-label="Thu nhỏ">−</button>
+      <button type="button" id="fit" title="Vừa màn hình (0)" aria-label="Xem toàn bản đồ">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/>
+        </svg>
+        <span id="magnification">61%</span>
+      </button>
+      <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
+      <button type="button" id="btn-focus-hub" class="hub-recenter-btn" title="Đưa tâm bản đồ về Trạm 00 (H)" aria-label="Định tâm Trạm 00">
+        <img src="/assets/images/arkshift/node-00-icon.svg" alt="" width="15" height="15">
+        <span>00</span>
+      </button>
+    </div>
+
+    <div id="caption">
+      <strong>{{ currentNode.title if currentNode else 'CHỌN TÁC PHẨM' }}</strong>
+      <span>{{ 'Cuộn / ← →  Chuyển trạm   ·   Esc  Quay lại' if currentNode else 'Cuộn để zoom · Kéo để di chuyển · Lọc theo vai trò phía trên' }}</span>
+    </div>
+  </footer>
+
+  <!-- 6. SEMANTIC HTML & NO-3D FALLBACK SHELL (Google SEO & Accessible Article View) -->
+  <section class="seo-fallback-shell" id="seo-fallback-shell" aria-label="Nội dung tĩnh và danh mục portfolio">
+    {% if currentNode %}
+    <article class="seo-station-article">
+      <p class="seo-eyebrow">{{ currentNode.category }} · {{ currentNode.year }}</p>
+      <h1 class="seo-h1">{{ currentNode.title }}</h1>
+
+      <ul class="seo-meta-list">
+        <li><strong>Vai trò của Huy</strong>{{ currentNode.role }}</li>
+        <li><strong>{{ "Công cụ" if currentNode.id == "blueprint-node" else "Khách hàng / Đối tác" }}</strong>{{ currentNode.client }}</li>
+        <li><strong>Năm thực hiện</strong>{{ currentNode.year }}</li>
+      </ul>
+
+      {% if currentNode.video %}
+      <div class="seo-player-box">
+        <div class="seo-player-frame">
+          {% set staticPlayer %}<iframe src="{{ currentNode.video.embedUrl }}" title="{{ currentNode.title }}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>{% endset %}
+          <noscript>{{ staticPlayer | safe }}</noscript>
+          <template id="static-player">{{ staticPlayer | safe }}</template>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              if (document.body.dataset.sceneState !== '3d') {
+                const template = document.getElementById('static-player');
+                if (template) template.replaceWith(template.content);
+              }
+            }, { once: true });
+          </script>
+        </div>
+        <div class="seo-player-links">
+          {% set previewImg = currentNode.video.thumbnailUrl if currentNode.video.thumbnailUrl else currentNode.posterImage -%}
+          {% if previewImg %}
+          <img class="seo-thumb-preview" src="{{ previewImg }}" alt="{{ currentNode.title }} — Thumbnail">
+          {% endif %}
+          <a class="seo-cta-link" href="{{ currentNode.video.sourceUrl }}" target="_blank" rel="noopener noreferrer">{% if currentNode.mediaType == 'youtube' %}Xem trên YouTube ↗{% else %}Xem trên Google Drive ↗{% endif %}</a>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if currentNode.dossier %}
+      <div class="seo-dossier-box">
+        <h2>{{ currentNode.dossier.heading }}</h2>
+        {% if currentNode.dossier.kind == 'profile' %}
+        <p>{{ currentNode.dossier.quote }}</p>
+        <ul class="seo-dossier-grid">
+          {% for item in currentNode.dossier.timeline %}
+          <li><strong>{{ item.period }}</strong><br>{{ item.role }}</li>
+          {% endfor %}
+        </ul>
+        <ul class="seo-dossier-grid">
+          {% for skill in currentNode.dossier.skills %}
+          <li><strong>{{ skill.label }}</strong>: {{ skill.pct }}%</li>
+          {% endfor %}
+        </ul>
+        <ul class="seo-dossier-grid">
+          <li><strong>Email trực tiếp</strong><br><a href="mailto:{{ catalog.author.email }}">{{ catalog.author.email }}</a></li>
+          <li><strong>Điện thoại / Zalo</strong><br><a href="tel:{{ catalog.author.phoneE164 }}">{{ catalog.author.phoneDisplay }}</a></li>
+          {% for s in catalog.author.socials %}
+          <li><strong>{{ s.label }}</strong><br><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.handle }}</a></li>
+          {% endfor %}
+        </ul>
+        {% elif currentNode.dossier.kind == 'blueprint' %}
+        {% set bp = currentNode.dossier %}
+        <h3>{{ bp.heading }} · Ba cách viết · Gemini và GPT</h3>
+        {% for example in bp.examples %}
+          <h4>{{ example.label }}</h4>
+          <div class="seo-bp-grid">
+            <figure class="seo-bp-card is-gemini">
+              <figcaption>Gemini</figcaption>
+              <img src="{{ example.images.gemini }}" alt="{{ example.alt }}" width="960" height="1280" loading="lazy">
+            </figure>
+            <figure class="seo-bp-card is-gpt">
+              <figcaption>GPT</figcaption>
+              <img src="{{ example.images.gpt }}" alt="{{ example.gptAlt }}" width="960" height="1280" loading="lazy">
+            </figure>
+          </div>
+          <p>{{ example.note | hudEmphasis | safe }}</p>
+          <p>{{ example.vi }}</p><p lang="en">{{ example.en }}</p>
+        {% endfor %}
+        <h3>Living Prompt là gì?</h3>
+        {% for p in bp.authorNote %}<p>{{ p | hudEmphasis | safe }}</p>{% endfor %}
+        <p>— Witness</p>
+        <h3>Bản mẫu · Dán vào trợ lý AI của bạn</h3>
+        <p style="white-space:pre-line"><code>{{ bp.instruction.vi }}</code></p>
+        <p lang="en" style="white-space:pre-line"><code>{{ bp.instruction.en }}</code></p>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="seo-copy-block">
+        <p>{{ currentNode.greeting }}</p>
+        {% if currentNode.id == 'blueprint-node' %}
+        <p>{{ currentNode.roleDetail }}</p>
+        <p>{{ currentNode.techDetail }}</p>
+        <p>{{ currentNode.makingOf }}</p>
+        <p>{{ currentNode.why }}</p>
+        {% else %}
+        <p><strong>Vai trò của Huy:</strong> {{ currentNode.roleDetail }}</p>
+        <p><strong>Quy trình &amp; hậu kỳ:</strong> {{ currentNode.techDetail }}</p>
+        {% endif %}
+      </div>
+
+      <div class="seo-inline-nav">
+        <a class="seo-cta-link" href="mailto:{{ catalog.author.email }}">Gửi email ({{ catalog.author.email }})</a>
+        <a class="seo-cta-link" href="tel:{{ catalog.author.phoneE164 }}">Gọi điện ({{ catalog.author.phoneDisplay }})</a>
+      </div>
+
+      <nav class="seo-inline-nav" aria-label="Điều hướng giữa các tác phẩm">
+        <a class="seo-cta-link" href="/">← Về Bản đồ tác phẩm</a>
+        {% for item in catalog.nodes %}
+        <a class="seo-cta-link" href="{{ item.permalink }}">{{ item.code }} · {{ item.title }}</a>
+        {% endfor %}
+        {% if archiveVib and archiveVib.permalink %}
+        <a class="seo-cta-link" href="{{ archiveVib.permalink }}">Lưu trữ · {{ archiveVib.title }}</a>
+        {% endif %}
+      </nav>
+    </article>
+    {% else %}
+    <article class="seo-station-article">
+      <p class="seo-eyebrow">Portfolio · Lương Bảo Huy (Minato Makoto)</p>
+      <h1 class="seo-h1">{{ catalog.author.alternateName }} ({{ catalog.author.name }}) — Portfolio</h1>
+      <p class="seo-lead">{{ catalog.site.description }} {{ catalog.witness.overviewGreeting }}</p>
+
+      <div class="seo-inline-nav">
+        <a class="seo-cta-link" href="mailto:{{ catalog.author.email }}">Gửi email ({{ catalog.author.email }})</a>
+        <a class="seo-cta-link" href="tel:{{ catalog.author.phoneE164 }}">Gọi điện ({{ catalog.author.phoneDisplay }})</a>
+        {% for s in catalog.author.socials %}
+        <a class="seo-cta-link" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }}: {{ s.handle }}</a>
+        {% endfor %}
+        {% if archiveVib and archiveVib.permalink %}
+        <a class="seo-cta-link" href="{{ archiveVib.permalink }}">Lưu trữ · {{ archiveVib.title }}</a>
+        {% endif %}
+      </div>
+
+      <ol class="seo-works-list">
+        {% for item in catalog.nodes %}
+        <li class="seo-work-card">
+          <span class="seo-eyebrow">{{ item.code }} · {{ item.year }} · {{ item.category }}</span>
+          <h2><a href="{{ item.permalink }}">{{ item.title }}</a></h2>
+          <p>{{ item.role }}</p>
+          <p>{{ item.client }}</p>
+          <p>{{ item.greeting }}</p>
+          {% if item.video %}
+          <a href="{{ item.video.sourceUrl }}" target="_blank" rel="noopener noreferrer">{% if item.mediaType == 'youtube' %}Xem trên YouTube ↗{% else %}Xem trên Google Drive ↗{% endif %}</a>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+    {% endif %}
+  </section>
+
+  <!-- 7. PRODUCTION MODULAR SCRIPTS (Zero Heavy 3D Vendor Dependency) -->
+  <script defer src="/assets/js/catalog-data.js"></script>
+  <script defer src="/assets/js/nodes-data.js"></script>
+  <script defer src="/assets/js/text-fx.js"></script>
+  <script defer src="/assets/js/arkshift-fx.js"></script>
+  <script defer src="/assets/js/subhud-controller.js"></script>
+  <script defer src="/assets/js/blueprint.js"></script>
+  <script defer src="/assets/js/scene-engine.js"></script>
+  <script defer src="/assets/js/intro-gate.js"></script>
+  <script defer src="/assets/js/code-rain.js"></script>

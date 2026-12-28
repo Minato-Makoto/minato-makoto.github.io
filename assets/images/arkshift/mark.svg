@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none">
+  <defs>
+    <linearGradient id="mm-crimson" x1="8" y1="10" x2="64" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3557"/>
+      <stop offset="0.55" stop-color="#ec1237"/>
+      <stop offset="1" stop-color="#9e0824"/>
+    </linearGradient>
+    <linearGradient id="mm-ivory" x1="18" y1="10" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.72" stop-color="#f8f1e6"/>
+      <stop offset="1" stop-color="#dfd4e6"/>
+    </linearGradient>
+  </defs>
+  <polygon points="8.79,20.50 16.25,14.20 10.89,46.20 3.44,52.50" fill="url(#mm-crimson)"/>
+  <polygon points="63.21,51.50 55.75,57.80 61.11,25.80 68.56,19.50" fill="url(#mm-crimson)"/>
+  <polygon points="35.82,4.20 51.82,4.20 48.67,6.90 32.67,6.90" fill="#9848ea"/>
+  <polygon points="20.63,65.10 36.63,65.10 33.48,67.80 17.48,67.80" fill="#ec1237"/>
+  <polygon points="12.87,59.50 20.28,15.20 25.77,10.50 32.47,10.50 38.31,22.20 46.32,12.60 44.17,25.40 36.27,34.40 28.61,21.60 22.94,55.50 18.27,59.50" fill="url(#mm-ivory)"/>
+  <polygon points="49.47,10.50 54.77,10.50 58.68,15.20 51.27,59.50 45.87,59.50 42.54,55.50 48.14,22.00 47.41,22.80" fill="url(#mm-ivory)"/>
+  <polygon points="35.46,39.20 40.63,47.80 32.59,56.40 27.43,47.80" fill="url(#mm-crimson)"/>
+  <polygon points="34.66,44.00 37.03,47.80 33.39,51.60 31.03,47.80" fill="#ffcb6b"/>
+</svg>

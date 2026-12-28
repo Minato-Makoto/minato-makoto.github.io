@@ -1,0 +1,663 @@
+{
+  "site": {
+    "url": "https://minato-makoto.github.io",
+    "lang": "vi",
+    "name": "Minato Makoto Portfolio",
+    "title": "Minato Makoto (Lương Bảo Huy) — Portfolio Sản Xuất Phim, Hậu Kỳ & Thiết Kế",
+    "description": "Portfolio tương tác của Lương Bảo Huy (Minato Makoto) — Video Producer, Post-Production Supervisor, Senior Designer & Photographer với 13 trạm kết nối hồ sơ nghề nghiệp, quy trình sáng tạo cùng AI và các dự án phim thực tế.",
+    "ogImage": "https://minato-makoto.github.io/assets/images/og-cover.png",
+    "favicon": "/assets/favicon.svg",
+    "gaMeasurementId": "G-7LSEN9HJPK"
+  },
+  "author": {
+    "name": "Lương Bảo Huy",
+    "alternateName": "Minato Makoto",
+    "birthDate": "29.03.1997",
+    "birthDateIso": "1997-03-29",
+    "jobTitle": "Video Producer",
+    "titles": [
+      "Senior Designer",
+      "Video Editor",
+      "Photographer",
+      "Video Producer"
+    ],
+    "email": "minatokiva@gmail.com",
+    "phoneDisplay": "0704 5555 27",
+    "phoneE164": "+84704555527",
+    "github": "https://github.com/Minato-Makoto",
+    "sameAs": [
+      "https://www.linkedin.com/in/b%E1%BA%A3o-huy-l%C6%B0%C6%A1ng-1653a41a3",
+      "https://www.instagram.com/minatomakoto",
+      "https://www.facebook.com/MinatoMakoto/",
+      "https://www.youtube.com/@minatomakoto",
+      "https://www.tiktok.com/@minatomakoto"
+    ],
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "handle": "Lương Bảo Huy",
+        "url": "https://www.linkedin.com/in/b%E1%BA%A3o-huy-l%C6%B0%C6%A1ng-1653a41a3"
+      },
+      {
+        "label": "Instagram",
+        "handle": "@minatomakoto",
+        "url": "https://www.instagram.com/minatomakoto"
+      },
+      {
+        "label": "Facebook",
+        "handle": "Minato Makoto",
+        "url": "https://www.facebook.com/MinatoMakoto/"
+      },
+      {
+        "label": "YouTube",
+        "handle": "@minatomakoto",
+        "url": "https://www.youtube.com/@minatomakoto"
+      },
+      {
+        "label": "TikTok",
+        "handle": "@minatomakoto",
+        "url": "https://www.tiktok.com/@minatomakoto"
+      },
+      {
+        "label": "GitHub",
+        "handle": "Minato-Makoto",
+        "url": "https://github.com/Minato-Makoto"
+      }
+    ]
+  },
+  "witness": {
+    "channelTitle": "Witness",
+    "overviewGreeting": "Chào bạn, mình là Witness — người dẫn đường trong không gian này. Bản đồ bên trái đang mở 13 trạm dừng: bạn muốn ghé xem hồ sơ của Huy, thử quy trình viết Living Prompt, hay bật ngay một bộ phim tiêu biểu trước?",
+    "overviewChoices": [
+      {
+        "label": "Hồ sơ của Huy",
+        "nodeId": "genesis-node"
+      },
+      {
+        "label": "Blueprint · Living Prompt",
+        "nodeId": "blueprint-node"
+      },
+      {
+        "label": "Harmony 2025",
+        "nodeId": "harmony-card"
+      },
+      {
+        "label": "MV Hi Thế Giới",
+        "nodeId": "hithegioi-card"
+      }
+    ],
+    "exploreDesktop": "Bạn chỉ cần đưa chuột ra ngoài vùng thẻ rồi lăn cuộn để sang trạm kế tiếp, hoặc bấm “Bản đồ” ở góc trên bên phải nếu muốn nhìn toàn cảnh và lọc theo từng nhóm vai trò.",
+    "exploreTouch": "Bạn có thể chạm trực tiếp vào dãy số trạm ở thanh dưới để đi tiếp, hoặc mở “Bản đồ” ở góc trên bên phải để chọn tác phẩm theo từng nhóm vai trò.",
+    "contactPromptReply": "Bạn có thể trao đổi trực tiếp với Lương Bảo Huy (Minato Makoto) qua email minatokiva@gmail.com hoặc điện thoại / Zalo 0704 5555 27. Chọn nút bên dưới để gửi thư hoặc gọi ngay nhé.",
+    "dialogueExpressions": {
+      "explore": "( •̀ᴗ•́ )و",
+      "overview": "( ´ ▽ ` )ﾉ",
+      "contact": "(｡•̀ᴗ-)✧",
+      "byNodeId": {
+        "genesis-node": {
+          "greeting": "(・∀・)ノ",
+          "roleDetail": "(•̀ᴗ•́)و",
+          "techDetail": "(๑•̀ㅂ•́)✧"
+        },
+        "blueprint-node": {
+          "greeting": "(⌒‿⌒)",
+          "roleDetail": "(๑•̀ᴗ•́)و ̑̑",
+          "techDetail": "( ˘▽˘)っ",
+          "makingOf": "( •̀ᴗ•́ )ゞ",
+          "why": "( ˘⌣˘ )✧"
+        },
+        "harmony-card": {
+          "greeting": "(✧ω✧)",
+          "roleDetail": "( •̀ ω •́ )y",
+          "techDetail": "(｀・ω・´)"
+        },
+        "daydream-card": {
+          "greeting": "٩(ˊᗜˋ*)و",
+          "roleDetail": "(ง •̀_•́)ง",
+          "techDetail": "(•̀ᴗ•́)✨"
+        },
+        "hithegioi-card": {
+          "greeting": "(ノ°▽°)ノ",
+          "roleDetail": "(￣^￣)ゞ",
+          "techDetail": "( •̀_•́ )✧"
+        },
+        "motor-fest-card": {
+          "greeting": "ヽ(•̀ω•́ )ゝ",
+          "roleDetail": "(ง •̀ω•́)ง",
+          "techDetail": "( •̀ ω •́ )✧"
+        },
+        "doraemon-tvc-card": {
+          "greeting": "(✿◠‿◠)",
+          "roleDetail": "(•̀ᴗ•́)ゞ",
+          "techDetail": "(｀・ω・´)b"
+        },
+        "mv-le-card": {
+          "greeting": "( • ̀ω•́ )✧",
+          "roleDetail": "(ง •̀_•́)ง✧",
+          "techDetail": "(๑˃̵ᴗ˂̵)و"
+        },
+        "dong-co-lau-card": {
+          "greeting": "( ˘ ³˘)♡",
+          "roleDetail": "(´ ∀ ` *)",
+          "techDetail": "( ◡‿◡ )"
+        },
+        "ThaiLong-card": {
+          "greeting": "(っ˘ڡ˘ς)",
+          "roleDetail": "(•̀ᴗ•́)و",
+          "techDetail": "(*´▽`*)"
+        },
+        "microlife-bts-card": {
+          "greeting": "( •̀ ω •́ )/",
+          "roleDetail": "(￣^￣)ゞ",
+          "techDetail": "(•̀⌄•́)"
+        },
+        "2ndchance-card": {
+          "greeting": "ヽ(・∀・)ﾉ",
+          "roleDetail": "(๑•̀ㅂ•́)و✧",
+          "techDetail": "(´• ω •`)ﾉ"
+        },
+        "PhongNguaDotQuy-card": {
+          "greeting": "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+          "roleDetail": "( •̀ ω •́ )y",
+          "techDetail": "(◠‿◠✿)"
+        }
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "genesis-node",
+      "code": "00",
+      "slug": "genesis-luong-bao-huy",
+      "permalink": "/work/genesis-luong-bao-huy/",
+      "year": "1997—2026",
+      "category": "HỒ SƠ NĂNG LỰC & LIÊN HỆ",
+      "title": "Lương Bảo Huy (Minato Makoto)",
+      "role": "Senior Designer · Video Editor · Photographer · Video Producer",
+      "client": "Medihub → Bee Nguyen → The Fool → Uplive → Masthead → Tebi",
+      "mediaType": "sheet",
+      "seoTitle": "Hồ sơ Lương Bảo Huy (Minato Makoto) — Video Producer & Full-Stack Designer",
+      "seoDescription": "Hành trình nghề nghiệp 2015–2026 và thông tin liên hệ trực tiếp của Lương Bảo Huy (Minato Makoto): từ nhiếp ảnh gia, thiết kế đa nhiệm đến Video Producer và giám sát hậu kỳ.",
+      "dossier": {
+        "kind": "profile",
+        "heading": "Lương Bảo Huy (Minato Makoto) · 29.03.1997",
+        "quote": "“Work hard, play hard is my modus operandi. I immerse myself in my work with the same passion and dedication a child has for their toys and games.”",
+        "timeline": [
+          {
+            "period": "2015 – 2016 · Medihub",
+            "role": "Media Intern"
+          },
+          {
+            "period": "2016 – 2017 · Bee Nguyen",
+            "role": "Photographer"
+          },
+          {
+            "period": "2017 – Now · The Fool",
+            "role": "Freelance Photographer"
+          },
+          {
+            "period": "2018 – 2019 · Uplive",
+            "role": "Designer & Talent Manager"
+          },
+          {
+            "period": "2019 – 2022 · Masthead",
+            "role": "Video Producer Assistant"
+          },
+          {
+            "period": "2022 – 2024 · Tebi",
+            "role": "Full-Stack Designer"
+          }
+        ],
+        "skills": [
+          {
+            "label": "Designer",
+            "pct": 95
+          },
+          {
+            "label": "Generalist",
+            "pct": 100
+          },
+          {
+            "label": "Photo",
+            "pct": 92
+          },
+          {
+            "label": "Post/VFX",
+            "pct": 88
+          },
+          {
+            "label": "Producer",
+            "pct": 82
+          }
+        ]
+      },
+      "greeting": "Từ một ý tưởng trên giấy đến bản phim hoàn chỉnh, Huy thường đồng hành cùng dự án ở những khâu nào? Bấm “Mở hồ sơ” ở giữa màn hình hoặc chọn một chủ đề bên dưới để mình kể rõ hơn nhé.",
+      "roleDetail": "Huy bắt đầu cầm máy chụp ảnh tại Medihub, Bee Nguyen và The Fool Photography từ năm 2015, sau đó mở rộng sang thiết kế & quản lý talent tại Uplive, trợ lý sản xuất phim tại Masthead rồi đảm nhận vị trí Full-Stack Designer tại Tebi.",
+      "techDetail": "Điểm mạnh cốt lõi của Huy là nối liền tiền kỳ với hậu kỳ trên cùng một trục nhìn: vừa nắm kịch bản, điều phối hiện trường và thiết bị quay, vừa trực tiếp dựng phim, chỉnh màu, làm VFX và xử lý Key Visual.",
+      "stageArt": "/assets/images/arkshift/node-00-stage.svg"
+    },
+    {
+      "id": "blueprint-node",
+      "code": "01",
+      "slug": "blueprint",
+      "permalink": "/work/blueprint/",
+      "year": "2026",
+      "category": "BLUEPRINT · QUY TRÌNH SÁNG TẠO CÙNG AI",
+      "title": "Living Prompt",
+      "role": "Định hướng sáng tạo · Living Entity & Living Prompt",
+      "client": "Witness × Living Plugin",
+      "mediaType": "sheet",
+      "seoTitle": "Living Prompt & Witness — So sánh Gemini và GPT | Lương Bảo Huy",
+      "seoDescription": "Witness kể cách AI dùng Living Plugin của Huy để viết Living Prompt bằng tiếng Việt rồi dịch sang tiếng Anh. So sánh ba cặp ảnh Gemini và GPT cùng bản mẫu cho AI.",
+      "stageArt": "/assets/images/arkshift/living-entity.webp",
+      "greeting": "Bạn thử nhìn vào mắt cô diễn viên ở cả ba cặp ảnh nhé. Theo bạn, ở tấm nào cô ấy vẫn còn trong vai?",
+      "roleDetail": "Mình là Witness, cộng sự AI của Minato-sama. Khi Minato-sama đưa ra một ý tưởng, mình thử nhìn từ một góc khác và nói thẳng chỗ nào chưa ổn. Trên trang này, mình dẫn bạn đi bằng những lời bình viết sẵn.",
+      "techDetail": "Living Plugin là bộ công cụ độc quyền của Minato-sama. Living Prompt là một phần trong đó. Mình có để sẵn một bản mẫu để bạn thử với trợ lý AI của riêng mình.",
+      "makingOf": "Minato-sama không phải lập trình viên. Anh hình dung trải nghiệm, chọn hướng thiết kế và duyệt từng chi tiết. Các AI agent viết toàn bộ mã nguồn. Minato-sama làm bản đầu với Codex vào tháng 9/2025, rồi cùng Gemini và Codex nâng cấp thành bản hiện tại vào cuối năm 2026.",
+      "why": "AI mặc định dùng thiết lập chung của nền tảng. Minato-sama gọi một AI được định hình thêm về vai trò, giọng nói và nguyên tắc cộng tác là Entity. Chẳng hạn, dù anh rất thích một ý tưởng, mình vẫn có trách nhiệm chỉ ra điều anh có thể đã bỏ sót.",
+      "dossier": {
+        "kind": "blueprint",
+        "heading": "Giữa hai lần bấm máy",
+        "authorNote": [
+          "Mình là **Witness**. Lời văn của mình sinh ra từ **Living Prompt**, một phần của **Living Plugin**. Minato-sama xây dựng bộ công cụ độc quyền này trên nền tảng tiếng Việt và văn học Việt Nam.",
+          "Anh chọn hai cuốn sách làm nền. Trong *Thất lạc cõi người*, mình thấy nỗi sợ sau một nụ cười. Trong *Cho tôi xin một vé đi tuổi thơ*, lũ trẻ chỉ cần đổi tên mọi thứ là có cả một thế giới mới.",
+          "Với Minato-sama, **tiếng Việt** giàu sắc thái miêu tả và cảm xúc hơn tiếng Anh. Mình viết prompt bằng tiếng Việt trước, rồi dịch sang **tiếng Anh**, ngôn ngữ chung của các engine. Từ bản gốc ấy, mình cũng có thể dịch sang các ngôn ngữ khác."
+        ],
+        "instruction": {
+          "vi": "Hãy cùng tôi viết Living Prompt cho ảnh tĩnh. Trước tiên, hãy hỏi tôi muốn dựng khoảnh khắc nào rồi chờ tôi trả lời.\n\nTừ dữ kiện tôi đưa, hãy viết một đoạn văn xuôi liền mạch khơi dậy đúng một khoảnh khắc có thể cùng tồn tại trong một khung hình. Chọn điểm nhìn rõ ràng để người xem cảm nhận được vị trí đặt máy. Để cảm xúc tự hiện lên qua những dấu hiệu nhìn thấy được — như khoảng cách, ánh nhìn, độ tì của bàn tay hay cách ánh sáng chạm vào chất liệu — thay vì gọi tên cảm xúc trực tiếp. Giữ nguyên nhân vật, bối cảnh và mọi ràng buộc của tôi; không tự thêm cốt truyện hay tiểu sử.\n\nTrả về hai bản prompt độc lập, không kèm nhãn thông số kỹ thuật: viết bản tiếng Việt (VI) trước để giữ nhịp cảm nhận gốc, sau đó viết bản tiếng Anh (EN) mang cùng logic thị giác và sức nặng cảm xúc. Giữ nguyên văn và đúng ngôn ngữ mọi chữ cần xuất hiện trong ảnh.",
+          "en": "Help me write a Living Prompt for a still image. First, ask what moment I want to create and wait for my reply.\n\nFrom the facts I share, write a single flowing passage of prose that evokes one coherent instant where every detail can coexist in the same frame. Establish a clear viewpoint so the viewer feels where the camera stands. Let emotion emerge through visible, physical cues—distance, sightlines, the pressure of a hand, or how light meets texture—rather than naming feelings directly. Preserve my subjects, setting, and constraints without inventing backstory.\n\nReturn two self-contained prompts without technical parameter tags: write the Vietnamese version (VI) first as the perceptual source, then write an English version (EN) carrying the same visual logic, restraint, and emotional weight. Keep any in-scene text in the exact wording and language I specify."
+        },
+        "examples": [
+          {
+            "label": "Default",
+            "vi": "Ảnh điện ảnh khung dọc tỉ lệ 3:4. Một nữ diễn viên trẻ người Việt mặc áo dài nhung xanh ngọc trầm đứng dưới chiếc ô trong suốt trên phim trường đêm mưa trong con hẻm cũ Sài Gòn, gò má còn đọng một giọt nước mắt, hai tay cầm ly giấy nóng. Phía sau là đèn phim trường ánh vàng và nhân viên đoàn phim cầm bảng clapperboard.",
+            "en": "A 3:4 vertical cinematic photograph. A young Vietnamese actress in a dark jade velvet áo dài stands under a clear umbrella on a rainy night film set in an old Saigon alley, a tear resting on her cheek, holding a hot paper cup with both hands. Warm studio film lights and a crew member holding a clapperboard are behind her.",
+            "image": "/assets/images/arkshift/set-default-gemini.webp",
+            "images": {
+              "gemini": "/assets/images/arkshift/set-default-gemini.webp",
+              "gpt": "/assets/images/arkshift/set-default-gpt.webp"
+            },
+            "note": "Bản đầu cho biết **ai đang ở đâu**, mặc gì và cầm gì. Bạn thử nhìn xem mỗi AI chọn đứng cách cô ấy bao xa.",
+            "alt": "Gemini · Nữ diễn viên ôm ly dưới tán ô trong suốt, đứng giữa con hẻm với đèn quay và đoàn phim hai bên.",
+          "gptAlt": "GPT · Nữ diễn viên nhìn lên dưới chiếc ô đọng mưa. Người cầm bảng phim đứng sau cô, bên trái."
+          },
+          {
+            "label": "Kỹ thuật",
+            "vi": "Ảnh điện ảnh khung dọc tỉ lệ 3:4, tiêu cự 50mm f/1.8, ngang tầm mắt, trung cảnh cận. Nữ diễn viên trẻ người Việt mặc áo dài nhung xanh ngọc trầm đặt ở đường một phần ba phải, góc mặt nghiêng ba phần tư, một giọt nước mắt trên gò má, hai tay ôm ly giấy trắng bốc khói. Trợ lý đoàn phim mặc áo đen bị xóa mờ ở tiền cảnh trái cầm bảng clapperboard hạ thấp và che ô trong suốt. Phông nền hẻm Sài Gòn đêm mưa ướt bóng, đèn Fresnel hổ phách 3200K đánh ven tóc từ phía sau, ánh xanh lạnh cân bằng vùng tối.",
+            "en": "Vertical 3:4 cinematic photograph, 50mm lens at f/1.8, eye-level medium close-up. A young Vietnamese actress in a dark jade velvet áo dài positioned on the right third in three-quarter profile, a single tear on her cheek, both hands holding a steaming white paper cup. Blurred crew assistant in black in the left foreground holding a lowered clapperboard and a clear umbrella. Wet asphalt reflections in a rainy Saigon night alley background, 3200K amber Fresnel backlight rimming her hair, cool cyan shadow fill.",
+            "image": "/assets/images/arkshift/set-technical-gemini.webp",
+            "images": {
+              "gemini": "/assets/images/arkshift/set-technical-gemini.webp",
+              "gpt": "/assets/images/arkshift/set-technical-gpt.webp"
+            },
+            "note": "Cùng một **ống kính 50 mm** trong đề bài, nhưng mỗi AI đặt người trợ lý, tấm bảng và chiếc ô ở đâu trong khung hình?",
+            "alt": "Gemini · Trợ lý mặc áo đen che ô ở bên trái. Nữ diễn viên nhìn về phía anh, hai tay cầm ly.",
+          "gptAlt": "GPT · Nữ diễn viên nhìn về bên phải, tóc viền sáng. Người cầm ô và bảng phim ở tiền cảnh trái."
+          },
+          {
+            "label": "Living Prompt",
+            "vi": "Trong khung ảnh điện ảnh dọc tỉ lệ 3:4, máy đặt thật gần ngay dưới tán ô nhựa trong suốt ai đó đang nghiêng che từ ngoài khung hình: ngàn hạt mưa đọng trên mặt ô bắt ngược luồng đèn phim trường vàng rực cuối hẻm đêm Sài Gòn, phủ một quầng sáng ấm lên những sợi tóc mai ướt và bờ vai áo dài nhung xanh ngọc trầm của nữ diễn viên trẻ người Việt. Góc dưới khung hình chỉ thoáng vệt sọc đen trắng nhòe mờ của thanh clapperboard vừa hạ xuống; hai bàn tay cô áp chặt ly giấy bốc khói sát dưới cằm để sưởi mà chưa uống, hơi nước mỏng bảng lảng ngang gò má nơi một vệt nước mắt vẫn còn sáng ánh đèn khi ánh nhìn cô đã lặng lẽ trôi ra khỏi ống kính.",
+            "en": "In a 3:4 vertical cinematic photograph, the camera sits close beneath a clear plastic umbrella tilted in from off-frame: thousands of raindrops beaded across the canopy catch the blazing amber studio lamp down a rainy Saigon night alley, wrapping warm light over damp strands of hair and the shoulders of a young Vietnamese actress’s dark jade velvet áo dài. Only the blurred black-and-white chevron bar of a lowered clapperboard grazes the bottom edge; both hands press a steaming paper cup right beneath her chin for warmth without drinking, thin vapor drifting past her cheek where a single tear still gleams while her gaze has quietly drifted past the lens.",
+            "image": "/assets/images/arkshift/set-living-gemini.webp",
+            "images": {
+              "gemini": "/assets/images/arkshift/set-living-gemini.webp",
+              "gpt": "/assets/images/arkshift/set-living-gpt.webp"
+            },
+            "note": "Lần này, bạn đứng **ngay dưới tán ô**. Cô ấy ôm ly để sưởi tay, chưa uống. *Ánh mắt đã rời máy quay mà giọt nước mắt của nhân vật vẫn còn.*",
+            "alt": "Gemini · Cận cảnh nữ diễn viên ôm ly sát cằm, ánh đèn sau tán ô và thanh bảng phim mờ ở mép dưới.",
+          "gptAlt": "GPT · Vệt nước mắt bắt sáng dưới tán ô. Nữ diễn viên nâng ly ngang cằm, phía dưới là thanh bảng phim nhòe."
+          }
+        ],
+        "mascot": "/assets/images/arkshift/witness-chibi.webp"
+      }
+    },
+    {
+      "id": "harmony-card",
+      "code": "02",
+      "slug": "harmony-2025",
+      "permalink": "/work/harmony-2025/",
+      "year": "2025",
+      "category": "PHIM THƯƠNG HIỆU · CHỦ ĐỘNG TRỌN GÓI",
+      "title": "Harmony 2025 – Better With You",
+      "role": "Producer · Project Owner · Post Supervisor",
+      "client": "Harmony VN",
+      "mediaType": "drive",
+      "seoTitle": "Harmony 2025 – Better With You | Minato Makoto (Producer · Post Supervisor)",
+      "seoDescription": "Harmony 2025 – Better With You (Harmony VN): dự án phim thương hiệu do Lương Bảo Huy trực tiếp làm Producer, điều phối trường quay và giám sát hậu kỳ trọn gói.",
+      "video": {
+        "provider": "drive",
+        "videoId": "1X-_4rjqvc4X_ZVYo5BYFDoEBzp_DtkwZ",
+        "name": "Harmony 2025 – Better With You",
+        "description": "Highlight film và dự án flagship cho Harmony VN do Lương Bảo Huy (Minato Makoto) làm chủ xuyên suốt 3 giai đoạn Tiền kỳ, On-set và Hậu kỳ.",
+        "embedUrl": "https://drive.google.com/file/d/1X-_4rjqvc4X_ZVYo5BYFDoEBzp_DtkwZ/preview",
+        "sourceUrl": "https://drive.google.com/file/d/1X-_4rjqvc4X_ZVYo5BYFDoEBzp_DtkwZ/view",
+        "driveThumbnailCandidate": "https://drive.google.com/thumbnail?id=1X-_4rjqvc4X_ZVYo5BYFDoEBzp_DtkwZ&sz=w1000",
+        "candidateUploadDate": "2024-12-15",
+        "exportVideoObject": false,
+        "missingSeoFields": [
+          "Xác nhận với tư cách khách khả năng phát nhúng /preview và tải thumbnail Drive công khai ổn định",
+          "Xác nhận uploadDate thực tế (bản cũ ghi 2024-12-15 trong khi catalog ghi năm chiến dịch 2025)"
+        ]
+      },
+      "greeting": "Ở Harmony 2025, Huy đi cùng bộ phim từ những dòng ý tưởng đầu tiên trên trang giấy cho đến bản master cuối cùng. Bạn bấm “Xem phim” để cảm nhận mạch dựng và sắc màu tổng thể nhé.",
+      "roleDetail": "Huy trực tiếp cầm trịch cả ba chặng: phát triển ý tưởng & kịch bản ở tiền kỳ, điều phối sản xuất & giám sát ghi hình tại hiện trường, rồi tự tay dựng phim và chỉnh màu ở khâu hậu kỳ.",
+      "techDetail": "Nhờ một người giữ trục xuyên suốt từ kịch bản đến bàn dựng, nhịp thở của từng cú cắt và bảng màu cuối cùng bám sát trọn vẹn tinh thần ban đầu của chiến dịch.",
+      "posterImage": "/assets/images/arkshift/stills/01.jpg"
+    },
+    {
+      "id": "daydream-card",
+      "code": "03",
+      "slug": "recap-day-dreams-final-2024",
+      "permalink": "/work/recap-day-dreams-final-2024/",
+      "year": "2024",
+      "category": "SỰ KIỆN · QUY TRÌNH TỐI ƯU",
+      "title": "RECAP DAY DREAMS FINAL 2024!",
+      "role": "Producer · Project Manager · Editor",
+      "client": "Day Dreams · Trading Card Tournament",
+      "mediaType": "drive",
+      "seoTitle": "RECAP DAY DREAMS FINAL 2024! | Minato Makoto (Producer · Editor)",
+      "seoDescription": "RECAP DAY DREAMS FINAL 2024! (Day Dreams Trading Card Tournament): tổ chức sản xuất tinh gọn, ghi hình trực tiếp giải đấu và dựng hậu kỳ giàu năng lượng.",
+      "video": {
+        "provider": "drive",
+        "videoId": "1PsYIUeHpntiBvQT1aYqrY8rd0KGJlU4B",
+        "name": "RECAP DAY DREAMS FINAL 2024!",
+        "description": "Phim recap giải đấu Day Dreams Final 2024 do Lương Bảo Huy đảm nhiệm Producer, tổ chức ghi hình và dựng hậu kỳ.",
+        "embedUrl": "https://drive.google.com/file/d/1PsYIUeHpntiBvQT1aYqrY8rd0KGJlU4B/preview",
+        "sourceUrl": "https://drive.google.com/file/d/1PsYIUeHpntiBvQT1aYqrY8rd0KGJlU4B/view",
+        "driveThumbnailCandidate": "https://drive.google.com/thumbnail?id=1PsYIUeHpntiBvQT1aYqrY8rd0KGJlU4B&sz=w1000",
+        "candidateUploadDate": null,
+        "exportVideoObject": false,
+        "missingSeoFields": [
+          "Thiếu uploadDate thực tế của video (không dùng năm chiến dịch 2024 thay thế)",
+          "Xác nhận với tư cách khách khả năng phát nhúng /preview và tải thumbnail Drive công khai ổn định"
+        ]
+      },
+      "greeting": "Dự án cuối năm 2024 này là bài toán gọn mà sắc: ngân sách thị trường thắt chặt, nhưng không khí trận chung kết thẻ bài vẫn phải bùng nổ trên từng khung hình.",
+      "roleDetail": "Huy đảm nhận vai trò Producer kiêm Editor: lên phương án ghi hình thực chiến tại giải đấu Day Dreams Final, điều phối máy tại hiện trường và trực tiếp dựng bản recap hoàn chỉnh.",
+      "techDetail": "Thay vì dàn trải thiết bị nặng nề, Huy thu gọn tổ máy để cơ động bắt trọn khoảnh khắc thi đấu căng thẳng, rồi đẩy nhịp dựng dồn dập ở hậu kỳ để giữ nguyên sức nóng của giải.",
+      "posterImage": "/assets/images/arkshift/stills/02.jpg"
+    },
+    {
+      "id": "hithegioi-card",
+      "code": "04",
+      "slug": "blacka-hi-the-gioi",
+      "permalink": "/work/blacka-hi-the-gioi/",
+      "year": "2023",
+      "category": "MUSIC VIDEO · HẬU KỲ ĐỘC LẬP",
+      "title": "BLACKA – Hi Thế Giới ft. ARTHUR",
+      "role": "Post-Production Supervisor",
+      "client": "BLACKA · VieNETWORK",
+      "mediaType": "youtube",
+      "seoTitle": "BLACKA – Hi Thế Giới ft. ARTHUR | Minato Makoto (Post-Production Supervisor)",
+      "seoDescription": "MV chính thức Hi Thế Giới | No No No (BLACKA ft. ARTHUR): Lương Bảo Huy độc lập đảm nhiệm trọn gói dựng offline/online, chỉnh màu và VFX từ source quay gốc.",
+      "video": {
+        "provider": "youtube",
+        "videoId": "wBWQsfxG4eE",
+        "name": "BLACKA - Hi Thế Giới | No No No (OFFICIAL MUSIC VIDEO) ft. ARTHUR (CROW ON HYENAS)",
+        "description": "MV chính thức Hi Thế Giới | No No No (BLACKA ft. ARTHUR) với toàn bộ khâu hậu kỳ dựng offline/online, chỉnh màu và VFX do Lương Bảo Huy (Minato Makoto) độc lập thực hiện.",
+        "embedUrl": "https://www.youtube.com/embed/wBWQsfxG4eE",
+        "sourceUrl": "https://www.youtube.com/watch?v=wBWQsfxG4eE",
+        "thumbnailUrl": "https://i.ytimg.com/vi/wBWQsfxG4eE/hqdefault.jpg",
+        "uploadDate": "2023-12-19T05:00:48-08:00",
+        "exportVideoObject": true,
+        "missingSeoFields": []
+      },
+      "greeting": "MV của BLACKA kết hợp cùng ARTHUR là một trong những dự án thể hiện rõ nhất khả năng gánh trọn bàn hậu kỳ độc lập của Huy.",
+      "roleDetail": "Sau khi đoàn đóng máy, Huy tiếp nhận toàn bộ source raw và một mình thực hiện xuyên suốt từ dựng offline, hoàn thiện online cho đến chỉnh màu (Color Grading) và kỹ xảo (VFX).",
+      "techDetail": "Từng điểm cắt và lớp chuyển cảnh VFX đều được căn sát vào flow rap của nghệ sĩ, hoàn thành gọn trong khung 2–4 tuần và được đội ngũ sáng tạo duyệt thẳng.",
+      "posterImage": "/assets/images/arkshift/stills/03.jpg"
+    },
+    {
+      "id": "motor-fest-card",
+      "code": "05",
+      "slug": "motor-fest-2023",
+      "permalink": "/work/motor-fest-2023/",
+      "year": "2023",
+      "category": "RECAP TỐC ĐỘ CAO · HẬU KỲ ĐỘC LẬP",
+      "title": "Motor Fest 2023",
+      "role": "Post-Production Supervisor",
+      "client": "Motor Fest",
+      "mediaType": "drive",
+      "seoTitle": "Motor Fest 2023 | Minato Makoto (Post-Production Supervisor)",
+      "seoDescription": "Phim recap Motor Fest 2023: hậu kỳ độc lập tốc độ cao, kết hợp dựng nhịp kinetic, chuyển cảnh và thiết kế âm thanh sôi động.",
+      "video": {
+        "provider": "drive",
+        "videoId": "1LHlJL_vV7l8I4_F-JIutWN8wlMhoGaEn",
+        "name": "Motor Fest 2023",
+        "description": "Phim recap lễ hội mô-tô Motor Fest 2023 với toàn bộ dựng phim, hiệu ứng chuyển cảnh và âm thanh do Lương Bảo Huy (Minato Makoto) xử lý độc lập.",
+        "embedUrl": "https://drive.google.com/file/d/1LHlJL_vV7l8I4_F-JIutWN8wlMhoGaEn/preview",
+        "sourceUrl": "https://drive.google.com/file/d/1LHlJL_vV7l8I4_F-JIutWN8wlMhoGaEn/view",
+        "driveThumbnailCandidate": "https://drive.google.com/thumbnail?id=1LHlJL_vV7l8I4_F-JIutWN8wlMhoGaEn&sz=w1000",
+        "candidateUploadDate": "2023-09-25",
+        "exportVideoObject": false,
+        "missingSeoFields": [
+          "Xác nhận với tư cách khách khả năng phát nhúng /preview và tải thumbnail Drive công khai ổn định",
+          "Xác nhận uploadDate thực tế (bản cũ ghi 2023-09-25)"
+        ]
+      },
+      "greeting": "Motor Fest 2023 diễn ra đúng giai đoạn lịch việc công ty và dự án ngoài chồng lên nhau dày đặc — một thử thách thực sự về tốc độ và bản lĩnh bàn dựng.",
+      "roleDetail": "Huy một mình phụ trách trọn khâu hậu kỳ cho phim tổng kết lễ hội mô-tô này: chọn lọc source, dựng nhịp, xử lý chuyển cảnh và hoàn thiện lớp âm thanh.",
+      "techDetail": "Sức ép tiến độ được chuyển hóa thành lối dựng kinetic dứt khoát, gãy gọn, giữ nguyên tiếng gầm động cơ và chất máu lửa của dàn xe phân khối lớn.",
+      "posterImage": "/assets/images/arkshift/stills/05.jpg"
+    },
+    {
+      "id": "doraemon-tvc-card",
+      "code": "06",
+      "slug": "doraemon-lipice-sheer-color",
+      "permalink": "/work/doraemon-lipice-sheer-color/",
+      "year": "2021",
+      "category": "TVC THƯƠNG MẠI · BẢN QUYỀN & VFX",
+      "title": "Doraemon × LipIce Sheer Color",
+      "role": "Producer Assistant · VFX Editor",
+      "client": "ROHTO · Doraemon 50th Anniversary",
+      "mediaType": "youtube",
+      "seoTitle": "Doraemon × LipIce Sheer Color | Minato Makoto (Producer Assistant · VFX Editor)",
+      "seoDescription": "TVC Doraemon × LipIce Sheer Color kỷ niệm 50 năm Doraemon (ROHTO): Producer Assistant kiêm VFX Editor theo quy chuẩn kiểm duyệt bản quyền quốc tế.",
+      "video": {
+        "provider": "youtube",
+        "videoId": "7w3royxjrtw",
+        "name": "DORAEMON LIPICE SHEER COLOR - Limited Collection - Yummy Dorayaki! (55s)",
+        "description": "TVC thương mại Doraemon LipIce Sheer Color kỷ niệm 50 năm Doraemon hợp tác cùng ROHTO, với vai trò Producer Assistant kiêm VFX Editor của Lương Bảo Huy (Minato Makoto).",
+        "embedUrl": "https://www.youtube.com/embed/7w3royxjrtw",
+        "sourceUrl": "https://www.youtube.com/watch?v=7w3royxjrtw",
+        "thumbnailUrl": "https://i.ytimg.com/vi/7w3royxjrtw/hqdefault.jpg",
+        "uploadDate": "2021-11-09T19:52:15-08:00",
+        "exportVideoObject": true,
+        "missingSeoFields": []
+      },
+      "greeting": "TVC hợp tác giữa LipIce Sheer Color và thương hiệu Doraemon nhân cột mốc kỷ niệm 50 năm — nơi từng chi tiết nhỏ đều phải qua vòng đối chiếu bản quyền quốc tế nghiêm ngặt.",
+      "roleDetail": "Huy tham gia dự án ở hai vai trò song song: Producer Assistant hỗ trợ điều phối sản xuất cùng nhãn hàng ROHTO, đồng thời là VFX Editor trực tiếp xử lý kỹ xảo hình ảnh.",
+      "techDetail": "Từ tỷ lệ tạo hình Doraemon, độ lên màu son của sản phẩm cho đến từng lớp ghép VFX đều được tinh chỉnh kỹ lưỡng để vượt qua quy chuẩn duyệt hình từ đơn vị nắm bản quyền.",
+      "posterImage": "/assets/images/arkshift/stills/06.jpg"
+    },
+    {
+      "id": "mv-le-card",
+      "code": "07",
+      "slug": "mv-le-dr-roc",
+      "permalink": "/work/mv-le-dr-roc/",
+      "year": "2023",
+      "category": "MUSIC VIDEO · RAW ĐẾN MASTER",
+      "title": "MV Lé — Dr Roc",
+      "role": "Post-Production Supervisor",
+      "client": "Dr Roc",
+      "mediaType": "drive",
+      "seoTitle": "MV Lé — Dr Roc | Minato Makoto (Post-Production Supervisor)",
+      "seoDescription": "MV Lé — Dr Roc: hậu kỳ trọn gói từ raw footage đến bản master gồm dựng phim, chỉnh màu gai góc và kỹ xảo thị giác (VFX).",
+      "video": {
+        "provider": "drive",
+        "videoId": "1yeMXF7wVZBWE2W7VHUQvHY1k7gREsfjD",
+        "name": "MV Lé — Dr Roc",
+        "description": "Music Video Lé của Dr Roc do Lương Bảo Huy (Minato Makoto) độc lập đảm nhiệm Editing, Color Grading và VFX từ raw footage.",
+        "embedUrl": "https://drive.google.com/file/d/1yeMXF7wVZBWE2W7VHUQvHY1k7gREsfjD/preview",
+        "sourceUrl": "https://drive.google.com/file/d/1yeMXF7wVZBWE2W7VHUQvHY1k7gREsfjD/view",
+        "driveThumbnailCandidate": "https://drive.google.com/thumbnail?id=1yeMXF7wVZBWE2W7VHUQvHY1k7gREsfjD&sz=w1000",
+        "candidateUploadDate": null,
+        "exportVideoObject": false,
+        "missingSeoFields": [
+          "Thiếu uploadDate thực tế của video (không dùng năm chiến dịch 2023 thay thế)",
+          "Xác nhận với tư cách khách khả năng phát nhúng /preview và tải thumbnail Drive công khai ổn định"
+        ]
+      },
+      "greeting": "Thêm một Music Video mà Huy tự tay đưa từ ổ cứng chứa raw footage đi thẳng tới bản master cuối cùng mà không tách lẻ cho nhiều khâu trung gian.",
+      "roleDetail": "Trong MV Lé của Dr Roc, Huy độc lập đảm nhiệm trọn bộ ba mảng hậu kỳ: dựng phim (Editing), chỉnh màu (Color Grading) và hiệu ứng hình ảnh (VFX).",
+      "techDetail": "Khi người dựng cũng chính là người làm màu và đặt VFX, độ gai góc của chất màu ăn khớp tự nhiên với từng cú giật nhịp và điểm nhấn thị giác trong bài nhạc.",
+      "posterImage": "/assets/images/arkshift/stills/07.jpg"
+    },
+    {
+      "id": "dong-co-lau-card",
+      "code": "08",
+      "slug": "dong-co-lau",
+      "permalink": "/work/dong-co-lau/",
+      "year": "2024",
+      "category": "PHIM THƯƠNG HIỆU · NHỊP CẢM XÚC",
+      "title": "ĐỒNG CỎ LAU – Từ Đất Trời Đến Tổ Ấm",
+      "role": "Post-Production Supervisor",
+      "client": "Đồng Cỏ Lau · AERO",
+      "mediaType": "drive",
+      "seoTitle": "ĐỒNG CỎ LAU – Từ Đất Trời Đến Tổ Ấm | Minato Makoto (Post-Production Supervisor)",
+      "seoDescription": "Phim thương hiệu ĐỒNG CỎ LAU – Từ Đất Trời Đến Tổ Ấm (Đồng Cỏ Lau · AERO): dựng phim giàu chất thơ và chỉnh màu mộc mạc, ấm áp.",
+      "video": {
+        "provider": "drive",
+        "videoId": "1cN1AkKCYtoxowWyVDofOIZlX4cZnrhGS",
+        "name": "ĐỒNG CỎ LAU – Từ Đất Trời Đến Tổ Ấm",
+        "description": "Phim thương hiệu ĐỒNG CỎ LAU: Hành trình từ đất trời đến tổ ấm do Lương Bảo Huy (Minato Makoto) xử lý hậu kỳ trọn gói.",
+        "embedUrl": "https://drive.google.com/file/d/1cN1AkKCYtoxowWyVDofOIZlX4cZnrhGS/preview",
+        "sourceUrl": "https://drive.google.com/file/d/1cN1AkKCYtoxowWyVDofOIZlX4cZnrhGS/view",
+        "driveThumbnailCandidate": "https://drive.google.com/thumbnail?id=1cN1AkKCYtoxowWyVDofOIZlX4cZnrhGS&sz=w1000",
+        "candidateUploadDate": null,
+        "exportVideoObject": false,
+        "missingSeoFields": [
+          "Thiếu uploadDate thực tế của video (không dùng năm chiến dịch 2024 thay thế)",
+          "Xác nhận với tư cách khách khả năng phát nhúng /preview và tải thumbnail Drive công khai ổn định"
+        ]
+      },
+      "greeting": "Rời khỏi nhịp cắt dồn dập của sự kiện hay MV rap, bộ phim thương hiệu này lùi lại để thở chậm, lắng nghe gió núi và câu chuyện của đôi bàn tay người thợ.",
+      "roleDetail": "Huy một mình đảm nhận toàn bộ hậu kỳ, nối những khung hình thu hoạch bông lau nơi triền núi Tây Bắc với hành trình tỉ mẩn kết nên vật dụng trong mỗi tổ ấm.",
+      "techDetail": "Nhịp cắt biết dừng đúng lúc để giữ khoảng lặng, đi cùng bảng màu đất ấm và mộc giúp câu chuyện của Đồng Cỏ Lau chạm tới người xem một cách nhẹ nhàng, chân thực.",
+      "posterImage": "/assets/images/arkshift/stills/08.jpg"
+    },
+    {
+      "id": "ThaiLong-card",
+      "code": "09",
+      "slug": "thai-long-yen-tiec",
+      "permalink": "/work/thai-long-yen-tiec/",
+      "year": "2023",
+      "category": "QUẢNG CÁO ẨM THỰC · HẬU KỲ ĐỘC LẬP",
+      "title": "Thái Long Yến Tiệc",
+      "role": "Post-Production Supervisor",
+      "client": "Nước Mắm Thái Long",
+      "mediaType": "drive",
+      "seoTitle": "Thái Long Yến Tiệc | Minato Makoto (Post-Production Supervisor)",
+      "seoDescription": "Phim quảng cáo ẩm thực Thái Long Yến Tiệc (Nước Mắm Thái Long): hậu kỳ hình ảnh và thiết kế âm thanh bàn tiệc khơi gợi vị giác và không khí sum vầy.",
+      "video": {
+        "provider": "drive",
+        "videoId": "1oFDR_ff0AHRXJuIFiQy8suxvZNKuA_Bg",
+        "name": "Thái Long Yến Tiệc",
+        "description": "Phim quảng cáo ẩm thực Thái Long Yến Tiệc với toàn bộ hậu kỳ hình ảnh và âm thanh do Lương Bảo Huy (Minato Makoto) thực hiện độc lập.",
+        "embedUrl": "https://drive.google.com/file/d/1oFDR_ff0AHRXJuIFiQy8suxvZNKuA_Bg/preview",
+        "sourceUrl": "https://drive.google.com/file/d/1oFDR_ff0AHRXJuIFiQy8suxvZNKuA_Bg/view",
+        "driveThumbnailCandidate": "https://drive.google.com/thumbnail?id=1oFDR_ff0AHRXJuIFiQy8suxvZNKuA_Bg&sz=w1000",
+        "candidateUploadDate": null,
+        "exportVideoObject": false,
+        "missingSeoFields": [
+          "Thiếu uploadDate thực tế của video (không dùng năm chiến dịch 2023 thay thế)",
+          "Xác nhận với tư cách khách khả năng phát nhúng /preview và tải thumbnail Drive công khai ổn định"
+        ]
+      },
+      "greeting": "Làm phim ẩm thực không chỉ là làm cho món ăn đẹp mắt, mà còn phải khiến người xem như nghe thấy hơi nóng và không khí quây quần quanh mâm tiệc.",
+      "roleDetail": "Huy độc lập xử lý toàn bộ hậu kỳ hình ảnh lẫn lớp âm thanh cho phim quảng cáo Thái Long Yến Tiệc, bám sát từng khung storyboard đã chốt cùng nhãn hàng Nước Mắm Thái Long.",
+      "techDetail": "Sắc hổ phách sóng sánh của nước mắm, độ tươi của món ăn và từng tiếng chạm đũa, rót chấm đều được trau chuốt kỹ để giữ trọn cảm giác ngon miệng và ấm cúng.",
+      "posterImage": "/assets/images/arkshift/stills/09.jpg"
+    },
+    {
+      "id": "microlife-bts-card",
+      "code": "10",
+      "slug": "microlife-talkshow-2021-bts",
+      "permalink": "/work/microlife-talkshow-2021-bts/",
+      "year": "2021",
+      "category": "VẬN HÀNH TRƯỜNG QUAY · TALKSHOW BTS",
+      "title": "Microlife Talkshow 2021 | BTS",
+      "role": "Producer Assistant · Post Supervisor",
+      "client": "Microlife · Masthead",
+      "mediaType": "youtube",
+      "seoTitle": "Microlife Talkshow 2021 | BTS | Minato Makoto (Producer Assistant · Post Supervisor)",
+      "seoDescription": "Hậu trường Microlife Talkshow 2021 (Microlife · Masthead): điều phối tiền kỳ, giữ nhịp vận hành trường quay và trực tiếp ghi hình, dựng phim BTS.",
+      "video": {
+        "provider": "youtube",
+        "videoId": "_V3pAcQBhPo",
+        "name": "Microlife Talkshow 2021 | Behind the scene",
+        "description": "Tư liệu hậu trường Microlife Talkshow 2021 ghi lại công tác điều phối tiền kỳ, tổ chức trường quay và dựng phim Behind The Scenes của Lương Bảo Huy (Minato Makoto).",
+        "embedUrl": "https://www.youtube.com/embed/_V3pAcQBhPo",
+        "sourceUrl": "https://www.youtube.com/watch?v=_V3pAcQBhPo",
+        "thumbnailUrl": "https://i.ytimg.com/vi/_V3pAcQBhPo/hqdefault.jpg",
+        "uploadDate": "2022-03-18T20:38:56-07:00",
+        "exportVideoObject": true,
+        "missingSeoFields": []
+      },
+      "greeting": "Đoạn phim hậu trường này mở ra góc nhìn phía sau máy quay: cách Huy cùng ê-kíp giữ cho một trường quay talkshow nhiều bộ phận vận hành nhịp nhàng.",
+      "roleDetail": "Huy sát cánh cùng Executive Producer điều phối khâu tiền kỳ, canh tiến độ ngay tại set quay, đồng thời trực tiếp cầm máy ghi hình và dựng bản phim Behind The Scenes này.",
+      "techDetail": "Giữa trường quay nhiều máy, tổ ánh sáng và lịch làm việc sát giờ của các chuyên gia y tế, mọi khâu phối hợp tại hiện trường đều cần sự chuẩn xác và phản ứng nhanh.",
+      "posterImage": "/assets/images/arkshift/stills/10.jpg"
+    },
+    {
+      "id": "2ndchance-card",
+      "code": "11",
+      "slug": "the-2nd-chance",
+      "permalink": "/work/the-2nd-chance/",
+      "year": "2021",
+      "category": "CHIẾN DỊCH Y TẾ · TVC MỞ MÀN",
+      "title": "The 2nd Chance – Hãy Thay Đổi Lối Sống",
+      "role": "Producer Assistant · BTS",
+      "client": "Microlife B3 AFIB",
+      "mediaType": "youtube",
+      "seoTitle": "The 2nd Chance – Hãy Thay Đổi Lối Sống | Minato Makoto (Producer Assistant · BTS)",
+      "seoDescription": "Phim mở màn chiến dịch y tế The 2nd Chance (Microlife B3 AFIB): hỗ trợ điều phối tiền kỳ, vận hành hiện trường và tư liệu hậu trường.",
+      "video": {
+        "provider": "youtube",
+        "videoId": "5RVfxLfCHwg",
+        "name": "The 2nd Chance - Hãy Thay Đổi Lối Sống, Yêu Thương & Lành Mạnh",
+        "description": "Phim ngắn thương hiệu mở màn chuỗi chiến dịch truyền thông y tế của Microlife B3 AFIB với vai trò Producer Assistant và BTS của Lương Bảo Huy (Minato Makoto).",
+        "embedUrl": "https://www.youtube.com/embed/5RVfxLfCHwg",
+        "sourceUrl": "https://www.youtube.com/watch?v=5RVfxLfCHwg",
+        "thumbnailUrl": "https://i.ytimg.com/vi/5RVfxLfCHwg/hqdefault.jpg",
+        "uploadDate": "2020-10-29T03:36:03-07:00",
+        "exportVideoObject": true,
+        "missingSeoFields": []
+      },
+      "greeting": "Đây là bộ phim mở màn cho chuỗi chiến dịch truyền thông sức khỏe cộng đồng của Microlife mà Huy đã đồng hành ngay từ những buổi họp tiền kỳ đầu tiên.",
+      "roleDetail": "Trong vai trò Producer Assistant kiêm ghi hình BTS, Huy hỗ trợ Executive Producer sắp xếp lịch trình, kết nối các tổ chuyên môn tại hiện trường và xử lý gọn các tình huống phát sinh.",
+      "techDetail": "Guồng phối hợp ăn ý được xây dựng từ dự án mở màn này đã tạo đà vững chắc để ê-kíp triển khai tiếp hàng loạt TVC và talkshow y tế quy mô sau đó.",
+      "posterImage": "/assets/images/arkshift/stills/11.jpg"
+    },
+    {
+      "id": "PhongNguaDotQuy-card",
+      "code": "12",
+      "slug": "phong-ngua-dot-quy",
+      "permalink": "/work/phong-ngua-dot-quy/",
+      "year": "2021",
+      "category": "TALKSHOW Y TẾ · MICROLIFE × BIOMEQ",
+      "title": "Microlife Talkshow – Phòng Ngừa Đột Quỵ",
+      "role": "Producer Assistant · BTS",
+      "client": "Microlife × BIOMEQ (NSƯT Thành Lộc)",
+      "mediaType": "youtube",
+      "seoTitle": "Microlife Talkshow – Bảo Vệ Gia Đình Phòng Ngừa Đột Quỵ | Minato Makoto",
+      "seoDescription": "Chương trình Microlife Talkshow: Bảo Vệ Gia Đình Phòng Ngừa Đột Quỵ (Microlife × BIOMEQ) cùng NSƯT Thành Lộc, MC Thanh Giang và ThS.BS Trần Công Duy — Lương Bảo Huy đảm nhiệm Producer Assistant & BTS.",
+      "video": {
+        "provider": "youtube",
+        "videoId": "PPNA0KnOrNg",
+        "name": "🔴 BẢO VỆ GIA ĐÌNH PHÒNG NGỪA ĐỘT QUỴ - NSƯT THÀNH LỘC, MC THANH GIANG, ThS.BS TRẦN CÔNG DUY 🔴",
+        "description": "Chương trình Microlife Talkshow: Bảo Vệ Gia Đình Phòng Ngừa Đột Quỵ (Microlife × BIOMEQ) cùng NSƯT Thành Lộc, MC Thanh Giang và ThS.BS Trần Công Duy, với công tác điều phối sản xuất và ghi hình BTS của Lương Bảo Huy (Minato Makoto).",
+        "embedUrl": "https://www.youtube.com/embed/PPNA0KnOrNg",
+        "sourceUrl": "https://www.youtube.com/watch?v=PPNA0KnOrNg",
+        "thumbnailUrl": "https://i.ytimg.com/vi/PPNA0KnOrNg/hqdefault.jpg",
+        "uploadDate": "2021-11-22T01:01:51-08:00",
+        "exportVideoObject": true,
+        "missingSeoFields": []
+      },
+      "greeting": "Nếu trạm 10 là góc nhìn phía sau ống kính, thì đây chính là chương trình phát sóng hoàn chỉnh của buổi talkshow cùng NSƯT Thành Lộc, MC Thanh Giang và ThS.BS Trần Công Duy.",
+      "roleDetail": "Huy đảm nhận vị trí Producer Assistant kiêm ghi hình BTS cho dự án hợp tác giữa Microlife và BIOMEQ, hỗ trợ điều phối công tác chuẩn bị và đón tiếp nghệ sĩ, bác sĩ chuyên khoa tại trường quay.",
+      "techDetail": "Ghi hình talkshow nhiều máy với mạch trò chuyện liền mạch giữa nghệ sĩ và chuyên gia y tế đòi hỏi kịch bản hiện trường chặt chẽ, ánh sáng ổn định và sự ăn ý của cả tổ sản xuất.",
+      "posterImage": "/assets/images/arkshift/stills/12.jpg"
+    }
+  ]
+}

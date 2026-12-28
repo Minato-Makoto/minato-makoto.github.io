@@ -1,0 +1,102 @@
+{% set currentNode = node if node else null -%}
+{% set isPortfolio = isPortfolioLayout if isPortfolioLayout else false -%}
+{% set route = (catalog | portfolioHead(currentNode)) if isPortfolio else null -%}
+{% set resolvedTitle = route.title if route else (seoTitle or title or catalog.site.title) -%}
+{% set resolvedDescription = route.description if route else (seoDescription or description or '') -%}
+{% set resolvedPath = currentNode.permalink if currentNode else page.url -%}
+{% set hasCanonical = (canonical != false) and (not (robots and ('noindex' in robots))) and resolvedPath -%}
+{% set canonicalUrl = (catalog.site.url + resolvedPath) if hasCanonical else '' -%}
+{% set resolvedOgType = route.type if route else (ogType or 'website') -%}
+{% set rawPageOgImage = route.image if route else (ogImage or '') -%}
+{% set resolvedOgImage = ((catalog.site.url + rawPageOgImage) if (rawPageOgImage and rawPageOgImage.startsWith('/')) else rawPageOgImage) if rawPageOgImage else catalog.site.ogImage -%}
+<!DOCTYPE html>
+<html lang="{{ catalog.site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ catalog.site.gaMeasurementId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ catalog.site.gaMeasurementId }}');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090810">
+  <meta name="author" content="{{ catalog.author.name }} ({{ catalog.author.alternateName }})">
+  <title>{{ resolvedTitle }}</title>
+  {% if resolvedDescription %}
+  <meta name="description" content="{{ resolvedDescription }}">
+  {% endif %}
+  {% if robots %}
+  <meta name="robots" content="{{ robots }}">
+  {% endif %}
+  {% if canonicalUrl %}
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  <meta property="og:site_name" content="{{ catalog.site.name }}">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:type" content="{{ resolvedOgType }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  <meta property="og:title" content="{{ resolvedTitle }}">
+  {% if resolvedDescription %}
+  <meta property="og:description" content="{{ resolvedDescription }}">
+  {% endif %}
+  <meta property="og:image" content="{{ resolvedOgImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ resolvedTitle }}">
+  {% if resolvedDescription %}
+  <meta name="twitter:description" content="{{ resolvedDescription }}">
+  {% endif %}
+  <meta name="twitter:image" content="{{ resolvedOgImage }}">
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ catalog.site.favicon }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  {% if isPortfolio %}
+  <link rel="preload" href="/assets/fonts/barlow-condensed-vietnamese-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/display.css">
+  <link rel="stylesheet" href="/assets/css/stage-nodes.css">
+  <link rel="stylesheet" href="/assets/css/chrome-hud.css">
+  <link rel="stylesheet" href="/assets/css/blueprint.css">
+  <script type="application/ld+json">{{ route.schema | safeJson(2) | safe }}</script>
+  {% elseif schema %}
+  <script type="application/ld+json">{{ schema | safeJson(2) | safe }}</script>
+  {% endif %}
+  {% if not isPortfolio and stylesheets %}
+  {% for href in stylesheets %}
+  <link rel="stylesheet" href="{{ href }}">
+  {% endfor %}
+  {% endif %}
+</head>
+{% if isPortfolio %}
+<body data-mode="{{ 'node' if currentNode else 'map' }}" data-intro="{{ 'closed' if currentNode else 'open' }}" data-scene-state="static"{% if currentNode %} data-initial-node-id="{{ currentNode.id }}"{% endif %}>
+  <script>
+    (function () {
+      var qs = new URLSearchParams(location.search);
+      if (document.body.dataset.initialNodeId || location.hash || qs.get('intro') === '0') {
+        document.body.dataset.intro = 'closed';
+      } else if (qs.get('intro') === '1') {
+        document.body.dataset.intro = 'open';
+      }
+    })();
+  </script>
+  {{ content | safe }}
+</body>
+{% else %}
+<body>
+  <main class="page-shell">
+    {{ content | safe }}
+  </main>
+  {% if scripts %}
+  {% for src in scripts %}
+  <script defer src="{{ src }}"></script>
+  {% endfor %}
+  {% endif %}
+</body>
+{% endif %}
+</html>

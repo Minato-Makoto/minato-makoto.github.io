@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+ <defs>
+ <linearGradient id="sky" x2=".9" y2="1"><stop stop-color="#321548"/><stop offset=".46" stop-color="#cb418d"/><stop offset="1" stop-color="#ffbe79"/></linearGradient>
+ <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#310630"/></pattern>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h640v360H0z"/>
+ <circle cx="523" cy="50" r="185" fill="#ffbbb1"/><path fill="url(#h)" d="M100 360 640 140V0H540L0 264Z"/>
+ <g transform="rotate(-9 320 180)" fill="#fff6ec" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+ <text x="320" y="227" font-size="155" letter-spacing="-9">It’s Her</text>
+ <path d="M60 256 609 234 288 253Z"/>
+ <text x="320" y="95" font-size="18" font-family="Arial" letter-spacing="7">VIB • 2024</text>
+ </g>
+</svg>
