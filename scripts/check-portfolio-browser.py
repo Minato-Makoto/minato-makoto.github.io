@@ -57,6 +57,11 @@ def check_journey(browser, base, width, height):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base)
+    expect(page.locator("body")).to_have_attribute("data-motion", "reduced")
+    expect(page.locator("#intro-gate button")).to_have_count(1)
+    expect(page.locator("#intro-gate button")).to_have_text("Start")
+    expect(page.locator("#intro-gate .rain-field canvas")).to_be_visible()
+    page.goto(base + "/?motion=full")
     page.wait_for_function("window.SceneEngine && window.IntroGate && document.body.dataset.sceneState === '3d'")
     expect(page.locator("#intro-gate")).to_be_visible()
     page.locator("#btn-enter-map").click()
@@ -75,11 +80,21 @@ def check_journey(browser, base, width, height):
     page.locator("#btn-enter-map").click()
     assert page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
     assert_route(page, base, "/")
+    wing_positions = []
     for station in STATIONS[:2]:
         page.locator("#btn-next-node").click()
         assert_route(page, base, station["permalink"])
+        if width > 960:
+            # Compare tether anchors, since the left panel's content varies in height.
+            wing_positions.append(page.evaluate("""() =>
+                ['#left-wing-socket', '#right-wing-socket'].flatMap(selector => {
+                    const r = document.querySelector(selector).getBoundingClientRect();
+                    return [r.x + r.width / 2, r.y + r.height / 2];
+                })"""))
         animations = page.evaluate("document.getAnimations().map(a => a.animationName).filter(Boolean)")
         assert not animations, animations
+    if width > 960:
+        assert all(abs(a - b) < 1 for a, b in zip(*wing_positions)), wing_positions
     page.go_back()
     assert_route(page, base, STATIONS[0]["permalink"])
     page.go_forward()
@@ -94,6 +109,23 @@ def check_journey(browser, base, width, height):
     print(f"{width}x{height}: motion, navigation, canonical and history passed", flush=True)
 
 
+def check_contact_rows(page):
+    links = page.locator("#media .sheet-links a")
+    expect(links).to_have_count(8)
+    author = CATALOG["author"]
+    assert links.evaluate_all("els => els.map(el => el.getAttribute('href'))") == [
+        "mailto:" + author["email"], "tel:" + author["phoneE164"],
+        *(s["url"] for s in author["socials"]),
+    ]
+    assert links.evaluate_all("""els => {
+        const rects = els.map(el => el.getBoundingClientRect());
+        const [email, phone, firstSocial] = rects;
+        return email.top === phone.top && email.bottom < firstSocial.top &&
+            rects.slice(2).every(r => r.top === firstSocial.top) &&
+            els.every(el => el.scrollWidth <= el.clientWidth);
+    }"""), "Node 00 contacts must fit two rows"
+
+
 def check_node00_dossier_and_witness(browser, base):
     page = browser.new_page(viewport={"width": 1600, "height": 900})
     isolate_providers(page)
@@ -103,15 +135,25 @@ def check_node00_dossier_and_witness(browser, base):
     expect(page.locator("body")).to_have_attribute("data-scene-state", "3d")
     expect(page.locator("body")).to_have_attribute("data-mode", "node")
     expect(page.locator("#dossier .status-meter")).to_have_count(5)
-    expect(page.locator("#crown-node00-icon")).to_be_visible()
-    expect(page.locator("#poster img")).to_have_attribute("src", "/assets/images/arkshift/node-00-stage.svg")
+    expect(page.locator("#profile-cover .rain-field canvas")).to_be_visible()
+    expect(page.locator("#btn-toggle-directory, #directory-drawer")).to_have_count(0)
+    page.keyboard.press("g")
+    page.locator('#chat-prompts [data-slot="explore"]').click()
+    expect(page.locator("#chat-stream")).to_contain_text(CATALOG["witness"]["exploreDesktop"])
+    assert_route(page, base, STATIONS[0]["permalink"])
+    expect(page.locator("#profile-cover h2")).to_have_text(CATALOG["author"]["name"])
+    expect(page.locator("#detail button:visible").filter(has_text="Mở hồ sơ")).to_have_count(1)
+    expect(page.locator("#hero .deck")).to_be_hidden()
+    expect(page.locator("#actions")).to_be_hidden()
     expect(page.locator("#chat-prompts.choices-grid-2x2 .prompt-chip")).to_have_count(4)
     expect(page.locator("#media")).to_be_hidden()
 
     page.locator("#play").click()
     expect(page.locator("#media")).to_be_visible()
     expect(page.locator('#media .sheet[data-sheet-kind="profile"]')).to_be_visible()
+    expect(page.locator("#crown-node00-icon")).to_be_visible()
     expect(page.locator("#media .timeline-card")).to_have_count(6)
+    check_contact_rows(page)
     for card in page.locator("#media .timeline-card").all():
         expect(card).to_have_css("opacity", "1")
     expect(page.locator("#media")).to_contain_text("29.03.1997")
@@ -133,6 +175,89 @@ def check_node00_dossier_and_witness(browser, base):
     print("Node 00: 5 status bars, Witness grid, reduced-motion timeline and keyboard passed", flush=True)
 
 
+def check_blueprint(browser, base, width):
+    station = STATIONS[1]
+    data = station["dossier"]
+    page = browser.new_page(viewport={"width": width, "height": 640 if width == 320 else 844}, reduced_motion="reduce")
+    page.set_default_timeout(6000)
+    isolate_providers(page)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    # Exercise the clipboard integration without touching the user's clipboard.
+    page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+        value: {writeText: async text => {window.copied = text;}}
+    });""")
+    url = base + station["permalink"] + "?motion=reduced"
+    page.goto(url)
+    expect(page.locator("#blueprint")).to_be_visible()
+    expect(page.locator("#description")).to_contain_text(data["authorNote"][0])
+    expect(page.locator("#blueprint textarea, #blueprint [data-medium]")).to_have_count(0)
+    photos = page.locator(".bp-gallery button")
+    expect(photos).to_have_count(3)
+    assert photos.evaluate_all("""buttons => {
+        const [a,b,c] = buttons.map(el => el.getBoundingClientRect());
+        return a.y === b.y && b.y === c.y && a.right <= b.left && b.right <= c.left;
+    }""")
+    code = page.locator("#bp-code")
+    copy = page.locator("#bp-copy")
+    for lang in ("en", "vi"):
+        page.locator(f'.bp-body [data-lang="{lang}"]').click()
+        copy.click()
+        assert page.evaluate("window.copied") == code.text_content() == data["instruction"][lang]
+    viewer = page.locator("#bp-viewer")
+    def viewer_positions():
+        return viewer.evaluate("""el => ['#bp-large', '.bp-options', '#bp-note', '.bp-tools'].map(selector =>
+            el.querySelector(selector).getBoundingClientRect().top)""")
+
+    for i, ex in enumerate(data["examples"]):
+        photos.nth(i).click()
+        expect(viewer).to_be_visible()
+        expect(viewer.locator("#bp-large")).to_have_attribute("src", ex["image"])
+        assert viewer.locator("#bp-large").evaluate("async el => {await el.decode();return el.naturalWidth >= 900}")
+        expect(viewer.locator("#bp-note span:visible")).to_have_text(ex["note"])
+        before = viewer_positions()
+        for tab in viewer.locator("[data-variant]").all():
+            tab.click()
+            assert viewer_positions() == before, "Changing image shifted the viewer"
+        viewer.locator(f'[data-variant="{i}"]').click()
+        for lang in ("vi", "en"):
+            viewer.locator(f'[data-lang="{lang}"]').click()
+            assert viewer_positions() == before, "Changing language shifted the viewer"
+            viewer.locator("#bp-copy-example").click()
+            assert page.evaluate("window.copied") == ex[lang]
+        page.keyboard.press("ArrowRight")
+        expect(page.locator("#bp-example")).to_have_text(data["examples"][(i + 1) % 3]["en"])
+        viewer.locator('[data-variant="2"]').click()
+        expect(page.locator("#bp-example")).to_have_text(data["examples"][2]["en"])
+        if i == 0:
+            viewer.locator("#bp-close").click()
+        else:
+            page.keyboard.press("Escape")
+        expect(viewer).to_be_hidden()
+        expect(photos.nth(i)).to_be_focused()
+        expect(page).to_have_url(url)
+    page.evaluate("() => { navigator.clipboard.writeText = async () => {throw Error('denied')}; }")
+    copy.click()
+    expect(copy).to_contain_text("Chép thủ công")
+    assert page.evaluate("getSelection().toString()") == code.text_content()
+    for slot in ("roleDetail", "techDetail", "makingOf", "why"):
+        page.locator(f'#chat-prompts [data-slot="{slot}"]').click()
+        expect(page.locator("#chat-stream")).to_contain_text(station[slot])
+    page.locator("#btn-next-node").click()
+    expect(page.locator("#blueprint")).to_be_hidden()
+    page.go_back()
+    expect(code).to_have_text(data["instruction"]["vi"])
+    page.locator("#btn-overview-mode").click()
+    if width > 960:
+        page.wait_for_function("""() => {
+            const [a,b] = [...document.querySelectorAll('#cards .card')].map(el => el.getBoundingClientRect());
+            return a.right < b.left && Math.abs(a.y + a.height/2 - b.y - b.height/2) < 40;
+        }""")
+    assert not errors, errors
+    page.close()
+    print(f"{width}px: Blueprint images, viewer, guide, clipboard and Witness passed", flush=True)
+
+
 def check_stacked_media(browser, base, width, reduced):
     page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=True)
     isolate_providers(page)
@@ -146,15 +271,17 @@ def check_stacked_media(browser, base, width, reduced):
             return a.y === b.y && c.y === d.y && a.bottom <= c.y && a.right <= b.x &&
                    buttons.every(el => el.scrollWidth <= el.clientWidth);
         }"""), f"Witness must fit in two rows at {width}px"
-        opener = page.locator('#chat-prompts [data-slot="media"]')
+        opener = page.locator("#play" if index == 0 else '#chat-prompts [data-slot="media"]')
         opener.tap()
         expect(page.locator("#media")).to_be_in_viewport(ratio=0.99)
         expect(page.locator("#close-media")).to_be_in_viewport(ratio=0.99)
-        if index == 12:
+        if index == 0:
+            check_contact_rows(page)
+        if index in (4, 12):
             expect(page.locator("#media iframe")).to_be_in_viewport(ratio=0.99)
         else:
-            cards = page.locator("#media .timeline-card, #media .roster-card")
-            expect(cards).to_have_count(6 if index == 0 else 4)
+            cards = page.locator("#media .timeline-card")
+            expect(cards).to_have_count(6)
             for card in cards.all():
                 expect(card).to_have_css("opacity", "1")
         page.locator("#close-media").tap()
@@ -162,11 +289,10 @@ def check_stacked_media(browser, base, width, reduced):
         expect(opener).to_be_focused()
         expect(opener).to_be_in_viewport()
         if index == 0:
-            left_action = page.locator('#actions [data-act="toggle-media"]')
-            left_action.tap()
-            expect(page.locator("#media")).to_be_in_viewport(ratio=0.99)
-            page.keyboard.press("Escape")
-            expect(left_action).to_be_focused()
+            page.locator('#chat-prompts [data-slot="explore"]').tap()
+            expect(page.locator("#chat-stream")).to_contain_text(CATALOG["witness"]["exploreTouch"])
+            expect(page.locator("#media")).to_be_hidden()
+            assert page.evaluate("SceneEngine.getDiagnostics().activeNodeIndex") == 0
         page.locator("#btn-overview-mode").tap()
         expect(page.locator("#detail")).to_be_hidden()
     page.close()
@@ -247,6 +373,8 @@ def main():
         base = f"http://127.0.0.1:{server.server_port}"
         browser = playwright.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         try:
+            for width in (1440, 320):
+                check_blueprint(browser, base, width)
             check_node00_dossier_and_witness(browser, base)
             check_wheel(browser, base)
             for width, height in [(1440, 900), (768, 1024), (390, 844)]:

@@ -56,8 +56,10 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   {% if isPortfolio %}
+  <link rel="stylesheet" href="/assets/fonts/display.css">
   <link rel="stylesheet" href="/assets/css/stage-nodes.css">
   <link rel="stylesheet" href="/assets/css/chrome-hud.css">
+  <link rel="stylesheet" href="/assets/css/blueprint.css">
   <script type="application/ld+json">{{ route.schema | safeJson(2) | safe }}</script>
   {% elseif schema %}
   <script type="application/ld+json">{{ schema | safeJson(2) | safe }}</script>
@@ -73,7 +75,7 @@
   <script>
     (function () {
       var qs = new URLSearchParams(location.search);
-      if (qs.get('motion') === 'reduced') {
+      if (qs.get('motion') === 'reduced' || (qs.get('motion') !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         document.body.dataset.motion = 'reduced';
       }
       if (document.body.dataset.initialNodeId || location.hash || qs.get('intro') === '0') {

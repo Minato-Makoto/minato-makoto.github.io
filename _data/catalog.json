@@ -4,7 +4,7 @@
     "lang": "vi",
     "name": "Minato Makoto Portfolio",
     "title": "Minato Makoto (Lương Bảo Huy) — Portfolio Sản Xuất Phim & Thiết Kế",
-    "description": "Portfolio tương tác của Lương Bảo Huy (Minato Makoto) — Senior Designer, Video Editor, Photographer, Video Producer với 13 tác phẩm và hồ sơ năng lực.",
+    "description": "Portfolio tương tác của Lương Bảo Huy (Minato Makoto) — Senior Designer, Video Editor, Photographer, Video Producer với 13 trạm về hồ sơ, sáng tạo cùng AI và sản xuất phim.",
     "ogImage": "https://minato-makoto.github.io/assets/images/og-cover.png",
     "favicon": "/assets/favicon.svg",
     "gaMeasurementId": "G-7LSEN9HJPK"
@@ -82,12 +82,15 @@
         "nodeId": "hithegioi-card"
       },
       {
-        "label": "Chiến dịch VIB & 2024",
-        "nodeId": "vib-itsher-node"
+        "label": "Blueprint · Living Prompt",
+        "nodeId": "blueprint-node"
       }
     ],
+    "exploreDesktop": "Đưa chuột ra vùng nền rồi cuộn xuống để đến trạm kế tiếp. Hoặc nhấn “Bản đồ” ở góc trên bên phải để tự chọn nhé.",
+    "exploreTouch": "Chạm vào số trạm ở thanh dưới để xem tác phẩm. Bạn cũng có thể chạm “Bản đồ” ở góc trên bên phải để chọn theo hình ảnh.",
     "contactPromptReply": "Bạn có thể kết nối trực tiếp với Lương Bảo Huy (Minato Makoto) qua email minatokiva@gmail.com hoặc số điện thoại / Zalo 0704 5555 27. Chọn nút bên dưới để gửi thư hoặc gọi ngay nhé.",
     "dialogueExpressions": {
+      "explore": "( •̀ᴗ•́ )و",
       "overview": "( ´ ▽ ` )ﾉ",
       "contact": "(｡•̀ᴗ-)✧",
       "byNodeId": {
@@ -95,6 +98,11 @@
           "greeting": "(・∀・)ノ",
           "roleDetail": "(•̀ᴗ•́)و",
           "techDetail": "(๑•̀ㅂ•́)✧"
+        },
+        "blueprint-node": {
+          "greeting": "(⌒‿⌒)",
+          "roleDetail": "(๑•̀ᴗ•́)و ̑̑",
+          "techDetail": "( ˘▽˘)っ"
         },
         "harmony-card": {
           "greeting": "(✧ω✧)",
@@ -110,11 +118,6 @@
           "greeting": "(ノ°▽°)ノ",
           "roleDetail": "(￣^￣)ゞ",
           "techDetail": "( •̀_•́ )✧"
-        },
-        "vib-itsher-node": {
-          "greeting": "(⌒‿⌒)",
-          "roleDetail": "(๑•̀ᴗ•́)و ̑̑",
-          "techDetail": "( ˘▽˘)っ"
         },
         "motor-fest-card": {
           "greeting": "ヽ(•̀ω•́ )ゝ",
@@ -226,14 +229,72 @@
           }
         ]
       },
-      "greeting": "Đây là hồ sơ tổng hợp và thông tin liên hệ trực tiếp của Lương Bảo Huy (sinh ngày 29.03.1997). Từ đây bạn có thể mở bảng kinh nghiệm 2015–2026, xem kênh liên hệ hoặc rẽ vào từng dự án theo cột mốc.",
+      "greeting": "Huy làm gì từ lúc lên ý tưởng đến khi phim hoàn chỉnh? Chọn một chủ đề để tìm hiểu thêm.",
       "roleDetail": "Huy khởi đầu từ nhiếp ảnh gia tại Medihub, Bee Nguyen và The Fool Photography, rồi mở rộng sang Graphic Designer & Talent Manager (Uplive), Video Producer Assistant (Masthead) và Full-Stack Designer (tebi).",
       "techDetail": "Thế mạnh cốt lõi của Huy là ôm trọn cả tiền kỳ (concept, kịch bản, điều phối đoàn quay & thiết bị) lẫn hậu kỳ (Editing, Color Grading, VFX, Key Visual Manipulation).",
       "stageArt": "/assets/images/arkshift/node-00-stage.svg"
     },
     {
-      "id": "harmony-card",
+      "id": "blueprint-node",
       "code": "01",
+      "slug": "blueprint",
+      "permalink": "/work/blueprint/",
+      "year": "2026",
+      "category": "Blueprint",
+      "title": "Living Prompt",
+      "role": "Creative Direction · Thiết kế quy trình AI",
+      "client": "Witness × Living Plugin",
+      "mediaType": "sheet",
+      "seoTitle": "Blueprint — Living Prompt, Witness & Living Plugin | Lương Bảo Huy",
+      "seoDescription": "Một đêm Hội An qua ba cách viết prompt. Xem ảnh, đọc từng prompt và sao chép hướng dẫn để cùng trợ lý AI của bạn viết Living Prompt.",
+      "stageArt": "/assets/images/arkshift/witness-chibi.webp",
+      "greeting": "Một cô gái, một con cá vàng, một đêm mưa ở Hội An. Bạn thử chọn từng ảnh xem cùng một câu chuyện được kể theo ba cách thế nào nhé!",
+      "roleDetail": "Mình là Witness. Huy và mình cùng lên ý tưởng, rồi phản biện lẫn nhau. Trong portfolio này, mình dẫn bạn đi qua từng tác phẩm bằng những lời bình viết sẵn.",
+      "techDetail": "Living Plugin là bộ công cụ độc quyền của Huy. Living Prompt là một phần trong đó. Huy để sẵn một bản mẫu ở đây để bạn mang về thử với AI của mình.",
+      "makingOf": "Huy không phải lập trình viên. Anh ấy định hình trải nghiệm và duyệt từng chi tiết, còn các AI agent viết toàn bộ mã nguồn. Bản đầu Huy làm cùng Codex vào tháng 9/2025 đã có sân khấu 3D và thẻ Witness. Cuối năm 2026, anh ấy nâng cấp thành phiên bản bạn đang xem.",
+      "why": "AI mặc định làm việc theo thiết lập sẵn của nền tảng. Entity là cách Huy định hình một cộng sự trên chính AI đó, với tên, góc nhìn và nguyên tắc làm việc riêng. Với mình, điều đó có nghĩa là được hỏi lại và phản biện khi thấy ý tưởng chưa ổn.",
+      "dossier": {
+        "kind": "blueprint",
+        "heading": "Đêm Hội An",
+        "authorNote": [
+          "Chỉ định từng chi tiết của một cảnh tốn công, tốn cả token. Với Living Prompt, tôi bắt đầu từ điều mình muốn người xem cảm thấy.",
+          "Tôi viết tiếng Việt trước để nghe ra nhịp câu. Với “vừa đủ chỗ cho một giọt mưa”, tôi nhấn vào chữ “vừa”. Sang tiếng Anh, tôi đặt sức nặng vào “a single raindrop”. Đổi cách nhấn để giữ cảm giác sắp chạm vào nhau."
+        ],
+        "instruction": {
+          "vi": "Hãy giúp tôi viết Living Prompt. Trước tiên, hãy hỏi tôi muốn tạo hình ảnh nào, rồi đợi tôi trả lời.\n\nTừ ý tưởng của tôi, viết một đoạn văn xuôi gợi ra một khoảnh khắc cụ thể. Chọn điểm nhìn để người xem biết mình đang đứng ở đâu. Để cảm xúc hiện ra qua những gì họ thấy, chẳng hạn một ánh mắt, một khoảng cách hay cách ánh sáng chạm vào vật. Giữ đúng nhân vật, hành động, bối cảnh và mọi yêu cầu tôi đã đưa. Đừng tự thêm cốt truyện.\n\nTrả về hai prompt hoàn chỉnh, mỗi bản dùng được độc lập. Viết tiếng Việt trước (VI), rồi diễn đạt lại bằng tiếng Anh (EN) sao cho hình ảnh, sắc thái và nhịp câu vẫn tương đương. Giữ nguyên mọi chữ cần xuất hiện trong ảnh theo ngôn ngữ tôi yêu cầu.",
+          "en": "Help me write Living Prompts. First, ask what image I want to create and wait for my reply.\n\nTurn my idea into a passage of prose that evokes a single moment. Choose a viewpoint that lets the viewer feel where they stand. Let emotion come through what they can see, such as a glance, the space between two things or the way light touches a surface. Preserve the subjects, actions, setting and every constraint I give you. Do not invent a backstory.\n\nReturn two complete, standalone prompts. Write in Vietnamese first (VI), then carry the same imagery, nuances and rhythm into English (EN). Preserve the exact wording and language of any text I want in the image."
+        },
+        "examples": [
+          {
+            "label": "Default",
+            "vi": "Ảnh điện ảnh khung vuông. Một cô gái Việt mặc áo mưa vàng đưa tay về phía con cá vàng khổng lồ màu đỏ cam đang bơi giữa không trung trên phố Hội An đêm mưa. Đèn lồng sáng dọc phố.",
+            "en": "A square cinematic photograph. A young Vietnamese woman in a yellow raincoat reaches towards a giant orange-red goldfish swimming through the air on a rainy night in Hội An. Lanterns glow along the street.",
+            "image": "/assets/images/arkshift/hoi-an-default.webp",
+            "note": "Tôi tả cuộc gặp rồi để AI chọn góc nhìn. Cô gái phải vươn người lên mới với tới con cá.",
+            "alt": "Cô gái áo mưa vàng vươn tay về phía cá vàng khổng lồ trên phố Hội An."
+          },
+          {
+            "label": "Kỹ thuật",
+            "vi": "Ảnh điện ảnh khung vuông, 35 mm, ngang tầm mắt, toàn thân nhìn nghiêng. Cô gái Việt mặc áo mưa vàng ở một phần ba trái, duỗi tay sang phải. Cá vàng đỏ cam khổng lồ lơ lửng bên phải, trọn thân, mõm ngang đầu ngón tay. Phố Hội An đêm mưa, điểm tụ chính giữa, hai hàng đèn lồng đối xứng, nền xanh lam, viền sáng hổ phách.",
+            "en": "Square cinematic photograph, 35 mm, eye level, full-length profile. A young Vietnamese woman in a yellow raincoat stands in the left third, arm extended to the right. A giant orange-red goldfish floats in midair on the right, its whole body in frame, its mouth level with her fingertips. Rainy night in Hội An, central vanishing point, two symmetrical rows of lanterns, deep blue background, amber rim light.",
+            "image": "/assets/images/arkshift/hoi-an-technical.webp",
+            "note": "Tôi đặt cô gái và con cá ở hai phía, cho hai hàng đèn lồng gặp nhau ở cuối phố.",
+            "alt": "Cô gái và con cá đối diện nhau giữa hai hàng đèn lồng cân xứng."
+          },
+          {
+            "label": "Living Prompt",
+            "vi": "Trong bức ảnh điện ảnh khung vuông, con cá vàng đỏ cam khổng lồ bơi giữa trời mưa Hội An, thấp đến nỗi cô gái Việt chỉ cần nhấc tay là chạm được. Nhìn gần qua vai áo mưa vàng của cô, ta thấy cả dãy đèn lồng bên phố đêm thu lại trong một con mắt cá. Giữa đầu ngón tay và đôi môi hé mở ấy vừa đủ chỗ cho một giọt mưa.",
+            "en": "In a square cinematic photograph, a giant orange-red goldfish swims through the rainy air of Hội An, so low that the young Vietnamese woman need only lift her hand to touch it. From just over the shoulder of her yellow raincoat, we see a whole street of night lanterns gathered in one great fish eye. Between her fingertip and those parted lips there is just room for a single raindrop.",
+            "image": "/assets/images/arkshift/hoi-an-living.webp",
+            "note": "Tôi muốn người xem cũng nín thở chờ cú chạm. Giữa hai bên chỉ còn một giọt mưa.",
+            "alt": "Qua vai áo mưa vàng, một giọt nước giữa đầu ngón tay và môi cá. Đèn lồng phản chiếu trong mắt cá."
+          }
+        ]
+      }
+    },
+    {
+      "id": "harmony-card",
+      "code": "02",
       "slug": "harmony-2025",
       "permalink": "/work/harmony-2025/",
       "year": "2025",
@@ -266,7 +327,7 @@
     },
     {
       "id": "daydream-card",
-      "code": "02",
+      "code": "03",
       "slug": "recap-day-dreams-final-2024",
       "permalink": "/work/recap-day-dreams-final-2024/",
       "year": "2024",
@@ -299,7 +360,7 @@
     },
     {
       "id": "hithegioi-card",
-      "code": "03",
+      "code": "04",
       "slug": "blacka-hi-the-gioi",
       "permalink": "/work/blacka-hi-the-gioi/",
       "year": "2023",
@@ -326,50 +387,6 @@
       "roleDetail": "Toàn bộ khâu hậu kỳ do Huy tự tay thực hiện: nhận toàn bộ source raw sau khi quay, dựng offline/online, chỉnh màu và xử lý VFX.",
       "techDetail": "Mọi hiệu ứng chuyển cảnh và nhịp cắt đều bám chặt vào flow của nghệ sĩ, hoàn thành đúng hạn 2–4 tuần và nhận đồng thuận tuyệt đối từ creative board.",
       "posterImage": "/assets/images/arkshift/stills/03.jpg"
-    },
-    {
-      "id": "vib-itsher-node",
-      "code": "04",
-      "slug": "vib-its-her-2024-brand-roster",
-      "permalink": "/work/vib-its-her-2024-brand-roster/",
-      "year": "2022—2024",
-      "category": "NGÂN HÀNG & ĐA THƯƠNG HIỆU",
-      "title": "VIB “It’s Her” & 2024 Brand Roster",
-      "role": "Producer Assistant · Manipulation Designer",
-      "client": "VIB · AIA Alpha · YBA · Nhạc Viện TP.HCM · VIFA",
-      "mediaType": "sheet",
-      "seoTitle": "VIB “It’s Her” & 2024 Brand Roster | Minato Makoto",
-      "seoDescription": "Hồ sơ chiến dịch ngân hàng VIB “It’s Her”, bộ Key Visual Manipulation và danh mục sản xuất 2024 cho AIA Alpha, Nhạc Viện TP.HCM, YBA, VIFA.",
-      "dossier": {
-        "kind": "roster",
-        "heading": "Vietnam International Bank (VIB) & 2024 Commercial Roster",
-        "leadLabel": "VIB — “It’s Her” (10-Event Series) & Key Visual Manipulation:",
-        "leadText": "Hỗ trợ Producer Director lập kế hoạch & phân bổ tác vụ toàn dự án; trực tiếp phỏng vấn Esther Nguyễn (POPS Worldwide), Hoàng Khánh (BLOOM), Đoàn Phương Ly (Thuyền Xưa) và thiết kế bộ KV Manipulation “Mở lối cho mọi thành công”.",
-        "roster": [
-          {
-            "brand": "ALPHA powered by AIA",
-            "detail": "Talking Stage Event & Post"
-          },
-          {
-            "brand": "Nhạc Viện TP.HCM",
-            "detail": "Pianoforte Opus 1: Through The Ages"
-          },
-          {
-            "brand": "YBA TP.HCM (Gia Định)",
-            "detail": "Event Production & Recap"
-          },
-          {
-            "brand": "VIFA EXPO · NORITER · BCVN",
-            "detail": "Multi-stage Pre & Post Production"
-          }
-        ],
-        "scopeLabel": "Phạm vi:",
-        "scopeText": "Producer Assistant · Key Visual Manipulation · Event & Institutional Video Production"
-      },
-      "greeting": "Hồ sơ này gom lại chiến dịch ngân hàng VIB (“It’s Her” & bộ KV “Mở lối cho mọi thành công”) cùng loạt dự án doanh nghiệp và học thuật năm 2024.",
-      "roleDetail": "Tại VIB, Huy vừa là Producer Assistant điều phối tiến độ chuỗi 10 sự kiện toàn quốc và phỏng vấn 3 nữ CEO, vừa là Manipulation Designer thực hiện bộ Key Visual chân dung.",
-      "techDetail": "Trong năm 2024, Huy còn phụ trách tiền kỳ & hậu kỳ cho ALPHA (AIA), Metro Group, YBA TP.HCM, Khoa Piano Nhạc Viện TP.HCM (Through The Ages), VIFA Expo và BCVN.",
-      "stageArt": "/assets/images/arkshift/roster.svg"
     },
     {
       "id": "motor-fest-card",

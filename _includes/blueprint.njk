@@ -1,0 +1,64 @@
+{% set bp = catalog.nodes[1].dossier -%}
+{% macro toolbar(label, copyId) %}
+  <div class="bp-tools">
+    <b>{{ label }}</b>
+    <div role="group" aria-label="Ngôn ngữ">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" id="{{ copyId }}" class="bp-copy" aria-label="Sao chép {{ label | lower }}">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="6" y="6" width="10" height="10" rx="1.5"/><path d="M3.5 12H2V2H12V4"/>
+      </svg>
+      <span role="status">Sao chép</span>
+    </button>
+  </div>
+{% endmacro %}
+<section id="blueprint" aria-labelledby="bp-title" hidden>
+  <header class="bp-banner">
+    <h2 id="bp-title">Living <i>Prompt</i></h2>
+    <p>{{ bp.heading }} · Một cảnh, ba cách viết</p>
+    <img src="{{ catalog.nodes[1].stageArt }}" alt="Witness chibi" draggable="false">
+  </header>
+  <div class="bp-body">
+    <div class="bp-gallery">
+      {% for ex in bp.examples %}
+      <button type="button" data-photo="{{ loop.index0 }}" aria-haspopup="dialog" aria-label="Xem ảnh và prompt {{ ex.label }}">
+        <img src="{{ ex.image }}" alt="{{ ex.alt }}" loading="lazy" draggable="false">
+        <span>{{ ex.label }}</span>
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m4 0h5v-5"/></svg>
+      </button>
+      {% endfor %}
+    </div>
+    <p class="bp-help">Chọn ảnh để xem prompt. Dán bản mẫu bên dưới vào trợ lý AI của bạn.</p>
+    <div class="bp-block">
+      {{ toolbar("Bản mẫu", "bp-copy") }}
+      <pre tabindex="0" class="scroll" data-hud-scroll aria-label="Hướng dẫn cho AI"><code id="bp-code">{{ bp.instruction.vi }}</code></pre>
+    </div>
+  </div>
+  <dialog id="bp-viewer" aria-labelledby="bp-view-title" data-hud-scroll>
+    <header>
+      <h3 id="bp-view-title">{{ bp.heading }}</h3>
+      <button id="bp-close" type="button" aria-label="Đóng ảnh" autofocus>✕</button>
+    </header>
+    <div class="bp-view-body">
+      <img id="bp-large" alt="">
+      <div class="bp-inspect">
+        <div class="bp-options" role="group" aria-label="Chọn cách viết">
+          {% for ex in bp.examples %}
+          <button type="button" data-variant="{{ loop.index0 }}">{{ ex.label }}</button>
+          {% endfor %}
+        </div>
+        <p id="bp-note">
+          {% for ex in bp.examples %}
+          <span aria-hidden="true">{{ ex.note }}</span>
+          {% endfor %}
+        </p>
+        <div class="bp-block">
+          {{ toolbar("Prompt ảnh", "bp-copy-example") }}
+          <pre tabindex="0" class="scroll" data-hud-scroll aria-label="Prompt ảnh"><code id="bp-example"></code></pre>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

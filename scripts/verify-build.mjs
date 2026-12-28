@@ -94,6 +94,8 @@ function checkSyntaxAndBuild() {
     'assets/js/subhud-controller.js',
     'assets/js/scene-engine.js',
     'assets/js/intro-gate.js',
+    'assets/js/code-rain.js',
+    'assets/js/blueprint.js',
     '_site/assets/js/catalog-data.js'
   ];
 
@@ -124,6 +126,16 @@ function checkDataAndLayoutSeparation() {
   let sheets = 0;
   let drives = 0;
   let youtubes = 0;
+
+  assert.equal(nodes[1].id, 'blueprint-node');
+  const blueprint = nodes[1].dossier;
+  assert.deepEqual(blueprint.examples.map(ex => ex.label), ['Default', 'Kỹ thuật', 'Living Prompt']);
+  assert.equal(new Set(blueprint.examples.map(ex => ex.image)).size, 3);
+  for (const ex of blueprint.examples) {
+    assert.ok(ex.vi && ex.en && ex.note && ex.alt, 'Incomplete Blueprint comparison');
+    assert.ok(fs.existsSync(path.join(SITE_DIR, ex.image)), 'Missing image ' + ex.image);
+  }
+  assert.ok(blueprint.instruction.vi && blueprint.instruction.en, 'Missing Living Prompt instructions');
 
   nodes.forEach((node, idx) => {
     assert.equal(node.code, String(idx).padStart(2, '0'), `Unexpected node code order at index ${idx}`);
@@ -544,6 +556,11 @@ async function checkHttpServing() {
   const probes = [
     { path: '/', expectedStatus: 200 },
     { path: '/work/genesis-luong-bao-huy/', expectedStatus: 200 },
+    { path: '/work/blueprint/', expectedStatus: 200 },
+    { path: '/work/vib-its-her-2024-brand-roster/', expectedStatus: 200 },
+    { path: '/assets/js/blueprint.js', expectedStatus: 200 },
+    { path: '/assets/css/blueprint.css', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/witness-chibi.webp', expectedStatus: 200 },
     { path: '/work/harmony-2025/', expectedStatus: 200 },
     { path: '/work/doraemon-lipice-sheer-color/', expectedStatus: 200 },
     { path: '/assets/css/tokens.css', expectedStatus: 200 },
@@ -555,6 +572,7 @@ async function checkHttpServing() {
     { path: '/assets/js/subhud-controller.js', expectedStatus: 200 },
     { path: '/assets/js/scene-engine.js', expectedStatus: 200 },
     { path: '/assets/js/intro-gate.js', expectedStatus: 200 },
+    { path: '/assets/js/code-rain.js', expectedStatus: 200 },
     { path: '/assets/images/arkshift/mark.svg', expectedStatus: 200 },
     { path: '/assets/images/arkshift/node-00-icon.svg', expectedStatus: 200 },
     { path: '/assets/images/arkshift/node-00-stage.svg', expectedStatus: 200 },

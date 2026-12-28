@@ -174,7 +174,7 @@
   const pointAt = (i) => layout.cards[NODES[i].id];
 
   function isOverlayBlockingScene() {
-    return document.body.dataset.intro === 'open' || document.body.dataset.directory === 'open';
+    return document.body.dataset.intro === 'open' || $('bp-viewer').open;
   }
 
   function notifyStateListeners() {
@@ -272,7 +272,7 @@
       ...MAP_EDGES,
       ...OUTBOUND_ARMS.map(([a, dx, dy]) => [a, null, dx, dy]),
       [3, null, -1, 0],
-      [4, null, 1, 0]
+      [1, null, 1, 0]
     ];
 
     tracks.forEach(([a, b, dx, dy], idx) => {
@@ -561,7 +561,7 @@
     const captionEl = $('caption');
 
     if (levelEl) {
-      levelEl.textContent = state.active < 0 ? 'BẢN ĐỒ' : state.active === 0 ? 'HỒ SƠ' : 'TÁC PHẨM';
+      levelEl.textContent = state.active < 0 ? 'BẢN ĐỒ' : state.active === 0 ? 'HỒ SƠ' : NODES[state.active].id === 'blueprint-node' ? 'BLUEPRINT' : 'TÁC PHẨM';
     }
     if (counterEl) {
       counterEl.textContent =
@@ -578,7 +578,7 @@
       captionEl.firstElementChild.textContent = idx < 0 ? 'CHỌN TÁC PHẨM' : NODES[idx].title;
       captionEl.lastElementChild.textContent =
         state.active >= 0
-          ? 'Cuộn / ← →  Chuyển trạm   ·   G  Danh mục   ·   Esc  Quay lại'
+          ? 'Cuộn / ← →  Chuyển trạm   ·   Esc  Quay lại'
           : idx < 0
             ? 'Cuộn để zoom · Kéo để di chuyển · Lọc theo vai trò phía trên'
             : `${NODES[idx].code} · ${NODES[idx].shortCategory} (${NODES[idx].year}) · Click để mở`;
@@ -752,11 +752,17 @@
     if (crownNode00Icon) {
       crownNode00Icon.hidden = node.code !== '00';
     }
-    $('category').textContent = node.category;
+    const profile = node.dossier?.kind === 'profile';
+    $('category').textContent = profile ? 'Hồ sơ' : node.category;
     $('year').textContent = node.year;
     $('hero-title').textContent = node.title;
     $('credit').innerHTML = `<span>${escapeHtml(node.role)}</span><b>${escapeHtml(node.client)}</b>`;
-    $('poster').innerHTML = buildStillHTML(node);
+    document.body.toggleAttribute('data-profile', profile);
+    const blueprint = node.dossier?.kind === 'blueprint';
+    document.body.toggleAttribute('data-blueprint', blueprint);
+    $('blueprint').hidden = !blueprint;
+    global.Blueprint.reset();
+    $('poster').innerHTML = (profile || blueprint) ? '' : buildStillHTML(node);
     playBtn.textContent = node.dossier ? '◆  Mở hồ sơ' : '▶  Xem phim';
 
     const leftData = renderLeftWingData(node, false);
@@ -874,6 +880,8 @@
     const node = typeof nodeIdOrOpt === 'string' ? getNodeById(nodeIdOrOpt) : NODES[state.active];
     if (!node || node.index !== state.active) return;
     cancelPendingWheel();
+
+    if (node.dossier?.kind === 'blueprint') return;
 
     const autoplay = opts.autoplay !== undefined ? Boolean(opts.autoplay) : true;
     const immediate = Boolean(opts.immediate) || scene.reduced;
@@ -1001,6 +1009,10 @@
       chargeStatusBars(true);
     } else {
       state.arrivedNodeId = null;
+      document.body.removeAttribute('data-profile');
+      document.body.removeAttribute('data-blueprint');
+      $('bp-viewer').close();
+      $('blueprint').hidden = true;
       detailEl.inert = true;
       viewportEl.inert = false;
       drawTethers(0, false);
@@ -1696,7 +1708,7 @@
         heroSpringScale.step(dtMs * 0.001);
         heroSpringY.step(dtMs * 0.001);
       }
-      const calm = document.body.classList.contains('viewing') || scene.reduced ? 0 : 1;
+      const calm = document.body.classList.contains('viewing') || document.body.hasAttribute('data-blueprint') || scene.reduced ? 0 : 1;
       const idleFloatY = calm * Math.sin(now * 0.0016) * 1.6;
       heroEl.style.setProperty('--sp-sc', heroSpringScale.x.toFixed(4));
       heroEl.style.setProperty('--sp-y', `${(heroSpringY.x + idleFloatY).toFixed(2)}px`);
@@ -1802,7 +1814,6 @@
       mode: state.active < 0 ? 'OVERVIEW' : 'JOURNEY',
       arkshiftMode: state.active < 0 ? 'map' : 'node',
       introOpen: document.body.dataset.intro === 'open',
-      directoryOpen: document.body.dataset.directory === 'open',
       mapFilter: state.mapFilter,
       compactViewport: narrowQuery.matches,
       activeNodeId: state.active >= 0 ? NODES[state.active].id : NODES[0].id,

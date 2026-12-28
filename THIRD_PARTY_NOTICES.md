@@ -74,3 +74,16 @@ SOFTWARE.
   - Non-published legacy reference archive kept in `legacy/` (excluded from `_site/` build): `mobile.html`, `blog/`.
 - **Commits `3fe814a` & `144d66f` (`codex/portfolio-rebuild` demo checkpoints):**
   - Approved Arkshift × P3R × 2.5D HUD design system, project film stills (`assets/images/arkshift/`), and `2552×1320` calibrated Layout Studio coordinates adapted into the Eleventy production templates, stylesheets, and modular JS controllers.
+
+## Barlow Condensed Black Italic
+
+The intro and profile use the Latin and Vietnamese WOFF2 subsets from
+`@fontsource/barlow-condensed` 6.0.1, distributed under the SIL Open Font
+License 1.1. See [the bundled license](assets/fonts/barlow-condensed-LICENSE.txt).
+
+## Social icons
+
+The LinkedIn, Instagram, Facebook, YouTube, TikTok and GitHub icons from
+[Font Awesome Free 6.7.2](https://fontawesome.com/) by Fonticons, Inc. are
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The original paths are packaged as SVG symbols in `assets/images/arkshift/socials.svg`.

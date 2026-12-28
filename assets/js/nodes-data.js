@@ -16,10 +16,10 @@
 
   const SHORT_LABELS = [
     'Hồ sơ',
+    'Blueprint',
     'Phim thương hiệu',
     'Sự kiện',
     'Music video',
-    'Chiến dịch',
     'Recap',
     'TVC',
     'Music video',
@@ -30,10 +30,10 @@
     'Talkshow'
   ];
 
-  // Curated discipline & exploration groups for Tactical Map Filter & Quick-Jump Directory
+  // Curated discipline & exploration groups for Tactical Map Filter
   const NODE_GROUPS = {
     'genesis-node': 'dossier',
-    'vib-itsher-node': 'dossier',
+    'blueprint-node': 'dossier',
     'harmony-card': 'producer',
     'daydream-card': 'producer',
     'microlife-bts-card': 'producer',
@@ -49,7 +49,7 @@
 
   const FILTER_GROUPS = [
     { id: 'all', label: 'Tất cả', count: CATALOG.nodes.length },
-    { id: 'dossier', label: 'Hồ sơ & KV', count: 2 },
+    { id: 'dossier', label: 'Hồ sơ & AI', count: 2 },
     { id: 'producer', label: 'Producer · Trọn gói', count: 3 },
     { id: 'postvfx', label: 'MV & Post / VFX', count: 4 },
     { id: 'brand', label: 'Thương hiệu & Talkshow', count: 4 }
@@ -58,10 +58,10 @@
   // Saved 2552x1320 Layout Studio Master Calibration (committed in 144d66f)
   const DEFAULT_POINTS = [
     [800, 450, 272],
-    [493, 211, 192],
+    [1220, 450, 200],
     [1107, 211, 192],
     [380, 450, 200],
-    [1220, 450, 200],
+    [493, 211, 192],
     [800, 122, 186],
     [800, 766, 186],
     [151, 255, 180],
@@ -74,9 +74,9 @@
 
   const MAP_EDGES = [
     [0, 1], [0, 2], [0, 3], [0, 4], [0, 11], [0, 12],
-    [1, 5], [2, 5], [11, 6], [12, 6],
-    [1, 7], [2, 8], [11, 9], [12, 10],
-    [3, 7], [3, 9], [4, 8], [4, 10]
+    [4, 5], [2, 5], [11, 6], [12, 6],
+    [4, 7], [2, 8], [11, 9], [12, 10],
+    [3, 7], [3, 9], [1, 8], [1, 10]
   ];
 
   // Six open circuit tracks automatically extend if future entries are appended to _data/catalog.json
@@ -185,7 +185,7 @@
     index: idx,
     shortCategory: SHORT_LABELS[idx] || String(node.category || '').split(' · ')[0],
     group: NODE_GROUPS[node.id] || (node.mediaType === 'sheet' ? 'dossier' : 'brand'),
-    mediaBadge: node.mediaType === 'sheet' ? '◆ Hồ sơ' : '▶ Phim'
+    mediaBadge: node.id === 'blueprint-node' ? '◆ So sánh' : node.mediaType === 'sheet' ? '◆ Hồ sơ' : '▶ Phim'
   }));
 
   const idToIndex = new Map();
@@ -238,17 +238,13 @@
   }
 
   // Left 2.5D Sub-HUD Content:
-  // - Node 00 (genesis-node): 5 Isekai/P3R Skewed Operator Status Bars + Role Class Chips
-  // - Node 04 (vib-itsher-node): Commercial Campaign Summary
-  // - Nodes 01..03, 05..12: Film Production Specs
+  // - Node 00 (genesis-node): 5 Isekai/P3R Skewed Operator Status Bars
+  // - Node 01: Living Prompt author note
+  // - Nodes 02..12: Film Production Specs
   function renderLeftWingData(node, isMediaOpen) {
     const d = node && node.dossier;
 
     if (d && d.kind === 'profile') {
-      const chipsHTML = (AUTHOR.titles || [])
-        .map((t) => `<span class="status-chip">${escapeHtml(t)}</span>`)
-        .join('');
-
       const barsHTML = (d.skills || [])
         .map((s, idx) => {
           const pct = Math.max(0, Math.min(100, Number(s.pct) || 0));
@@ -266,21 +262,19 @@
         .join('');
 
       return {
-        heading: 'STATUS',
-        descriptionHTML: `<div class="status-class-row">${chipsHTML}</div><div class="status-bars-stack">${barsHTML}</div>`,
-        actionsHTML: `<button type="button" data-act="toggle-media">${isMediaOpen ? '✕ Đóng hồ sơ' : '◆ Mở hồ sơ'}</button><a class="sec" href="mailto:${escapeHtml(AUTHOR.email)}">Email ↗</a>`
+        heading: 'Kỹ năng',
+        descriptionHTML: `<div class="status-bars-stack">${barsHTML}</div>`,
+        actionsHTML: ''
       };
     }
 
-    if (d && d.kind === 'roster') {
-      const rowsHTML = (d.roster || [])
-        .map((item) => renderSpecRow(item.brand, item.detail))
-        .join('');
-
+    if (d?.kind === 'blueprint') {
       return {
-        heading: 'CHIẾN DỊCH',
-        descriptionHTML: `<p>${escapeHtml(node.seoDescription)}</p>${rowsHTML}`,
-        actionsHTML: `<button type="button" data-act="toggle-media">${isMediaOpen ? '✕ Đóng hồ sơ' : '◆ Mở hồ sơ'}</button><a class="sec" href="mailto:${escapeHtml(AUTHOR.email)}">Liên hệ ↗</a>`
+        heading: 'Góc tác giả',
+        descriptionHTML: `<h3>Vì sao tôi dùng Living Prompt?</h3>` +
+          d.authorNote.map(p => `<p>${escapeHtml(p)}</p>`).join('') +
+          '<div class="bp-signature">Lương Bảo Huy</div>',
+        actionsHTML: ''
       };
     }
 
@@ -304,7 +298,6 @@
 
   // Center Main Stage Cyber-Shutter Overlay Content:
   // - Node 00 (genesis-node): Minato-sama's Full Personal & Career Dossier (with dedicated Node 00 Icon Crest)
-  // - Node 04 (vib-itsher-node): Full 2024 Commercial Brand Roster & Scope
   function renderMainMediaSheetHTML(node) {
     const d = node && node.dossier;
     if (!d) return '';
@@ -319,7 +312,14 @@
         .join('');
 
       const socialsHTML = (AUTHOR.socials || [])
-        .map((s) => `<a class="alt" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)} ↗</a>`)
+        .map(({ label, url }) => `
+          <a class="alt" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+             aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
+            <svg aria-hidden="true" width="18" height="18" fill="currentColor">
+              <use href="/assets/images/arkshift/socials.svg#${escapeHtml(label.toLowerCase())}"></use>
+            </svg>
+            <span>${escapeHtml(label)}</span>
+          </a>`)
         .join('');
 
       return `
@@ -328,43 +328,29 @@
             <img class="sheet-node00-crest" src="/assets/images/arkshift/node-00-icon.svg" alt="" width="42" height="42">
             <div class="sheet-banner-copy">
               <div class="sheet-banner-top">
-                <h3>${escapeHtml(AUTHOR.name)} (${escapeHtml(AUTHOR.alternateName)})</h3>
-                <span class="sheet-dob-tag">DOB · ${escapeHtml(AUTHOR.birthDate)}</span>
+                <h3>${escapeHtml(AUTHOR.name)}</h3>
+                <span class="sheet-dob-tag">${escapeHtml(AUTHOR.birthDate)}</span>
               </div>
+              <div class="sheet-roles">${AUTHOR.titles.map(escapeHtml).join(' · ')}</div>
               <p>${escapeHtml(d.quote)}</p>
             </div>
           </div>
-          <div class="sheet-sec-label">// Hành trình sự nghiệp (2015 — 2026)</div>
+          <div class="sheet-sec-label">Kinh nghiệm</div>
           <div class="timeline-grid">${timelineHTML}</div>
-          <div class="sheet-sec-label">// Liên hệ trực tiếp &amp; Hồ sơ mạng xã hội</div>
+          <div class="sheet-sec-label">Liên hệ</div>
           <div class="sheet-links">
-            <a href="mailto:${escapeHtml(AUTHOR.email)}">✉ ${escapeHtml(AUTHOR.email)}</a>
-            <a href="tel:${escapeHtml(AUTHOR.phoneE164)}">☎ Zalo / ĐT · ${escapeHtml(AUTHOR.phoneDisplay)}</a>
-            ${socialsHTML}
+            <div class="sheet-direct">
+              <a href="mailto:${escapeHtml(AUTHOR.email)}"><span aria-hidden="true">✉</span> ${escapeHtml(AUTHOR.email)}</a>
+              <a href="tel:${escapeHtml(AUTHOR.phoneE164)}" aria-label="Zalo / Điện thoại ${escapeHtml(AUTHOR.phoneDisplay)}">
+                <span aria-hidden="true">☎ Zalo / ĐT ·</span> ${escapeHtml(AUTHOR.phoneDisplay)}
+              </a>
+            </div>
+            <div class="sheet-socials">${socialsHTML}</div>
           </div>
         </div>`;
     }
 
-    const rosterHTML = (d.roster || [])
-      .map((item, idx) => `
-        <div class="roster-card" style="--item-i:${idx}">
-          <b>${escapeHtml(item.brand)}</b>
-          <span>${escapeHtml(item.detail)}</span>
-        </div>`)
-      .join('');
-
-    return `
-      <div class="sheet" data-sheet-kind="roster">
-        <div class="sheet-banner">
-          <div class="sheet-banner-top">
-            <h3>${escapeHtml(d.heading)}</h3>
-            <span class="sheet-dob-tag">${escapeHtml(node.year)}</span>
-          </div>
-          <p><b>${escapeHtml(d.leadLabel)}</b> ${escapeHtml(d.leadText)}</p>
-        </div>
-        <div class="roster-grid">${rosterHTML}</div>
-        <div class="sheet-scope"><b>${escapeHtml(d.scopeLabel)}</b> ${escapeHtml(d.scopeText)}</div>
-      </div>`;
+    return '';
   }
 
   global.PortfolioData = {

@@ -55,10 +55,17 @@
   function renderPrompts2x2(node, isOpen) {
     if (!promptsEl || !node) return;
     const mediaLabel = getMediaPromptLabel(node, isOpen);
-    const items = [
+    const items = node.dossier?.kind === 'blueprint' ? [
+      { idx: '01', slot: 'roleDetail', label: 'Witness là ai?' },
+      { idx: '02', slot: 'techDetail', label: 'Living Plugin' },
+      { idx: '03', slot: 'makingOf', label: 'Ai làm site này?' },
+      { idx: '04', slot: 'why', label: 'Entity là gì?' }
+    ] : [
       { idx: '01', slot: 'roleDetail', label: 'Vai trò của Huy' },
       { idx: '02', slot: 'techDetail', label: 'Quy trình & hậu kỳ' },
-      { idx: '03', slot: 'media', label: mediaLabel, activeMedia: isOpen },
+      node.dossier?.kind === 'profile'
+        ? { idx: '03', slot: 'explore', label: 'Xem tác phẩm' }
+        : { idx: '03', slot: 'media', label: mediaLabel, activeMedia: isOpen },
       { idx: '04', slot: 'contact', label: 'Liên hệ hợp tác' }
     ];
 
@@ -108,6 +115,11 @@
         kaomoji: exprs.contact || '',
         isContact: true
       };
+    }
+    if (slot === 'explore') {
+      const compact = global.matchMedia('(max-width: 960px), (pointer: coarse)').matches;
+      const text = compact ? WITNESS.exploreTouch : WITNESS.exploreDesktop;
+      return { text, kaomoji: exprs.explore || '', isContact: false };
     }
     const byNode = (exprs.byNodeId && node && exprs.byNodeId[node.id]) || {};
     return {

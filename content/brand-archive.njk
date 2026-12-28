@@ -1,0 +1,28 @@
+---js
+const layout = "layouts/base.njk";
+const eleventyComputed = {
+  permalink: data => data.archiveVib.permalink + "index.html",
+  seoTitle: data => data.archiveVib.seoTitle,
+  seoDescription: data => data.archiveVib.seoDescription
+};
+---
+{% set work = archiveVib %}
+<article class="seo-station-article">
+  <p class="seo-eyebrow">Lưu trữ · {{ work.year }}</p>
+  <h1 class="seo-h1">{{ work.title }}</h1>
+  <p class="seo-lead">{{ work.role }}</p>
+  <div class="seo-dossier-box">
+    <h2>{{ work.dossier.heading }}</h2>
+    <p>{{ work.dossier.leadText }}</p>
+    <ul class="seo-dossier-grid">
+      {% for item in work.dossier.roster %}
+      <li><strong>{{ item.brand }}</strong><br>{{ item.detail }}</li>
+      {% endfor %}
+    </ul>
+    <p>{{ work.techDetail }}</p>
+  </div>
+  <nav class="seo-inline-nav">
+    <a class="seo-cta-link" href="/?intro=0">← Bản đồ tác phẩm</a>
+    <a class="seo-cta-link" href="{{ catalog.nodes[0].permalink }}">Hồ sơ & liên hệ</a>
+  </nav>
+</article>

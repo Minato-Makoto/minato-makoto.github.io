@@ -1,0 +1,201 @@
+/* Keep both side wings anchored by the shared station layout. */
+body[data-blueprint] #hero {
+  --mainY: 0px;
+  --mainScale: 1.18;
+}
+body[data-blueprint] :is(#hero .deck, #cinema, #actions, #file-no) { display: none; }
+body[data-blueprint] #description { max-height: none; font-size: 14.5px; line-height: 1.58; }
+body[data-blueprint] #description h3 {
+  font: italic 900 23px/1.12 'Ark Display', var(--display);
+  color: #aa0a29;
+  margin-bottom: 12px;
+}
+body[data-blueprint] #description p { font-weight: 500; }
+.bp-signature { font: italic 900 17px 'Ark Display', var(--display); text-align: right; }
+
+.bp-block { background: #090911; border: 1px solid #b197d961; border-radius: 9px; overflow: hidden; }
+.bp-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 10px 4px 16px;
+  background: #282337;
+  border-bottom: 1px solid #ffffff1c;
+}
+.bp-tools b {
+  font: 500 14px var(--mono);
+  letter-spacing: .045em;
+  color: #d9c5f8;
+  margin-right: auto;
+}
+.bp-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #d7cfe0;
+  text-transform: none;
+  letter-spacing: 0;
+  font: 600 14px/1 var(--sans);
+  min-height: 34px;
+  padding: 0 9px;
+  border-radius: 5px;
+}
+.bp-tools button[aria-pressed=true] { background: #55426f; color: white; }
+.bp-tools button:disabled { opacity: .55; }
+.bp-tools button:hover:not(:disabled) { background: #47345a; color: white; }
+.bp-block pre {
+  margin: 0;
+  padding: 14px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  height: 166px;
+  mask-image: linear-gradient(black 90%, transparent);
+  padding-bottom: 24px;
+  font: 400 14.5px/1.55 var(--mono);
+  color: #fbf3ff;
+  scrollbar-color: #ad80e1 #161122;
+}
+.bp-block code { font: inherit; }
+.card .still:has(img[data-code="01"]) {
+  background: radial-gradient(ellipse at 50% 95%, #a15bda, #361c54 67%, #130b25);
+}
+.card .still img[data-code="01"] { object-fit: contain; }
+#blueprint, #bp-viewer {
+  color: var(--paper);
+  text-align: left;
+  background: linear-gradient(125deg, #21172e, #110e1d 68%);
+}
+.bp-banner {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 14px 22px 10px;
+}
+.bp-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle, #e2bfff44 1px, transparent 1.5px) 0 0 / 7px 7px,
+    linear-gradient(110deg, #2b1758, #723e9a 80%, #ff398a);
+  mask-image: radial-gradient(ellipse 34% 54% at 69% 50%, black 12%, transparent 92%);
+}
+.bp-banner img {
+  position: absolute;
+  right: 30px;
+  top: 2px;
+  height: 110%;
+  pointer-events: none;
+  mask-image: linear-gradient(black 78%, transparent 91%);
+}
+.bp-banner h2 {
+  font: italic 900 46px/1 'Ark Display', var(--display);
+  text-transform: uppercase;
+  text-shadow: 3px 3px #10091a;
+  letter-spacing: -.015em;
+}
+.bp-banner i { color: #ff395e; }
+.bp-banner p { color: #e8dcf7; margin-top: 5px; font-size: 14.5px; }
+.bp-body { padding: 6px 21px 19px; }
+.bp-gallery, .bp-options { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.bp-gallery button {
+  background: #271d34;
+  border: 1px solid #b197d962;
+  overflow: hidden;
+  position: relative;
+  border-radius: 5px;
+}
+.bp-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.bp-gallery svg { position: absolute; right: 5px; top: 5px; filter: drop-shadow(0 1px 2px #000); }
+.bp-gallery span, .bp-options button {
+  display: block;
+  font: italic 900 19px/1.15 'Ark Display', var(--display);
+  padding: 7px 0;
+  text-transform: uppercase;
+}
+.bp-gallery button:hover, .bp-gallery button:focus-visible, .bp-options button:hover {
+  background: var(--paper); color: var(--ink); border-color: var(--paper);
+}
+.bp-gallery button svg { color: white; }
+.bp-help { font-size: 14.5px; line-height: 1.5; color: #e9dff6; margin: 11px 0; }
+.bp-tools > div { display: flex; }
+#bp-viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1150px, 94vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  border: 2px solid var(--paper);
+  box-shadow: 6px 6px var(--red);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#bp-viewer::backdrop { background: #05040dea; backdrop-filter: blur(7px); }
+#bp-viewer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  color: var(--ink);
+  padding-left: 16px;
+  text-transform: uppercase;
+  font: italic 900 20px/1 'Ark Display', var(--display);
+}
+#bp-close { width: 46px; height: 44px; background: var(--red); color: white; }
+#bp-close:focus-visible { outline-offset: -4px; }
+/* Keep tabs and copy controls anchored when the prompt wraps differently. */
+.bp-view-body { display: grid; align-items: start; grid-template-columns: minmax(0, min(54%, 76dvh)) 1fr; }
+#bp-large { width: 100%; aspect-ratio: 1; }
+.bp-inspect { min-width: 0; padding: 22px; }
+.bp-options { gap: 6px; grid-template-columns: 1fr 1fr 1.35fr; }
+.bp-options button { background: #372a48; transform: skewX(-7deg); font-size: 17px; min-height: 44px; }
+.bp-options button[aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: 2px 2px var(--red); }
+#bp-note { display: grid; margin: 18px 0; border-left: 3px solid var(--red); padding-left: 14px; font-size: 14.5px; line-height: 1.55; }
+#bp-note span { grid-area: 1 / 1; }
+#bp-note [aria-hidden="true"] { visibility: hidden; }
+.bp-inspect pre { height: min(218px, 40dvh); font-size: 14px; mask-image: none; }
+@media (max-width: 960px) {
+  body[data-blueprint] #detail { padding-top: 86px; scroll-padding-block: 80px; }
+  /* Contain the oversized aura without clipping the visible flames. */
+  body[data-blueprint] #hero {
+    width: min(100%, calc(666px + 8vw));
+    padding-inline: 4vw;
+    overflow-x: clip;
+  }
+  body[data-blueprint] #hero :is(#main-aura-canvas, #ink-aura) {
+    left: calc(4vw - 120px);
+    width: calc(100% + 240px - 8vw);
+  }
+  .bp-block pre { font-size: 14px; overscroll-behavior-y: auto; }
+  .bp-inspect { padding: 14px; }
+}
+@media (max-width: 820px) {
+  #bp-viewer { width: min(94vw, 530px); }
+  .bp-view-body { display: block; }
+  #bp-large { max-width: min(100%, 48dvh); margin: auto; }
+  .bp-inspect pre { height: clamp(174px, 46dvh - 192px, 230px); }
+  #bp-note { margin: 12px 0; font-size: 14px; }
+  .bp-options button { font-size: clamp(14px, 4vw, 18px); }
+}
+@media (max-width: 610px) {
+  .bp-banner { padding: 15px 11px 10px; }
+  .bp-banner img { right: 3%; }
+  .bp-banner h2 { font-size: 7.7vw; }
+  .bp-banner p { font-size: clamp(11px, 3.1vw, 16px); }
+  .bp-body { padding: 5px 9px 12px; }
+  .bp-gallery { gap: 5px; }
+  .bp-gallery span { font-size: clamp(13px, 3.5vw, 17px); }
+  .bp-gallery svg { width: 13px; height: 13px; }
+  .bp-help { font-size: 14px; }
+  .bp-tools { gap: 3px; padding: 2px 4px 2px 8px; }
+  .bp-tools b, .bp-tools button { font-size: 12px; }
+  .bp-tools button { min-height: 40px; padding-inline: 6px; }
+  .bp-block pre { padding: 12px; font-size: 13px; }
+  #blueprint > .bp-body pre { height: 210px; }
+}
