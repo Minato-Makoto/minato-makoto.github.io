@@ -118,6 +118,17 @@
   transform: translateY(-1px) skewX(-10deg);
 }
 
+#btn-toggle-motion.is-fx-on {
+  border-color: rgba(255, 203, 107, 0.52);
+  color: var(--gold);
+}
+
+#btn-toggle-motion.is-fx-on:hover,
+#btn-toggle-motion.is-fx-on:focus-visible {
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
 #btn-overview-mode {
   display: flex;
   align-items: center;
@@ -1045,7 +1056,8 @@ body.viewing .wing::after {
     gap: 4px;
   }
 
-  #btn-open-intro span {
+  #btn-open-intro span,
+  #btn-toggle-motion span {
     display: none;
   }
 

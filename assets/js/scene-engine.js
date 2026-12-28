@@ -1844,6 +1844,19 @@
   bindInteractions();
   document.body.dataset.sceneState = '3d';
 
+  new MutationObserver(() => {
+    const nextReduced = document.body.dataset.motion === 'reduced';
+    if (scene.reduced === nextReduced) return;
+    scene.reduced = nextReduced;
+    if (state.active >= 0 && !state.transition) {
+      drawTethers(1, false);
+    }
+    ensureFrameLoop();
+  }).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-motion']
+  });
+
   const initialDest = resolveUrlDestination();
   const bootParams = new URLSearchParams(global.location.search || '');
   const forcePlay = bootParams.get('play') === '1';

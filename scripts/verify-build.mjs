@@ -130,10 +130,16 @@ function checkDataAndLayoutSeparation() {
   assert.equal(nodes[1].id, 'blueprint-node');
   const blueprint = nodes[1].dossier;
   assert.deepEqual(blueprint.examples.map(ex => ex.label), ['Default', 'Kỹ thuật', 'Living Prompt']);
-  assert.equal(new Set(blueprint.examples.map(ex => ex.image)).size, 3);
+  assert.equal(new Set(blueprint.examples.map(ex => ex.images?.gemini || ex.image)).size, 3);
   for (const ex of blueprint.examples) {
     assert.ok(ex.vi && ex.en && ex.note && ex.alt, 'Incomplete Blueprint comparison');
-    assert.ok(fs.existsSync(path.join(SITE_DIR, ex.image)), 'Missing image ' + ex.image);
+    assert.ok(ex.images && typeof ex.images.gemini === 'string', 'Missing ex.images.gemini on Blueprint example');
+    assert.equal(ex.image, ex.images.gemini, 'ex.image and ex.images.gemini should stay in sync');
+    assert.ok(fs.existsSync(path.join(SITE_DIR, ex.images.gemini.replace(/^\//, ''))), 'Missing Gemini image ' + ex.images.gemini);
+    if (ex.images.gpt !== null && ex.images.gpt !== '') {
+      assert.equal(typeof ex.images.gpt, 'string', 'ex.images.gpt must be string path or null');
+      assert.ok(fs.existsSync(path.join(SITE_DIR, ex.images.gpt.replace(/^\//, ''))), 'Missing GPT image ' + ex.images.gpt);
+    }
   }
   assert.ok(blueprint.instruction.vi && blueprint.instruction.en, 'Missing Living Prompt instructions');
 
@@ -364,6 +370,27 @@ function checkDataAndLayoutSeparation() {
     eligibleVideoNodes.length,
     `Expected ${eligibleVideoNodes.length} VideoObject pages derived from eligible catalog records, got ${videoObjectsCount}`
   );
+
+  // Validate Node 01 dual-engine Gemini | GPT comparison & Archive VIB CreativeWork JSON-LD
+  const blueprintHtml = readText(path.join(SITE_DIR, 'work', 'blueprint', 'index.html'));
+  for (const bpMarker of [
+    'bp-pair-thumb',
+    'bp-compare-stage',
+    'id="bp-large"',
+    'id="bp-large-gpt"',
+    'id="bp-gpt-slot"',
+    'seo-bp-grid'
+  ]) {
+    assert.ok(blueprintHtml.includes(bpMarker), `Blueprint page missing dual-engine marker: ${bpMarker}`);
+  }
+
+  const archiveVibHtml = readText(path.join(SITE_DIR, 'work', 'vib-its-her-2024-brand-roster', 'index.html'));
+  const archiveLdMatches = [...archiveVibHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  assert.equal(archiveLdMatches.length, 1, 'Expected 1 JSON-LD block on /work/vib-its-her-2024-brand-roster/');
+  const archiveLd = JSON.parse(archiveLdMatches[0][1]);
+  assert.equal(archiveLd['@type'], 'CreativeWork', 'Expected CreativeWork JSON-LD on archive VIB page');
+  assert.ok(homeHtml.includes('/work/vib-its-her-2024-brand-roster/'), 'Home page fallback must link to archive VIB page so it is not an orphan');
+
   return { catalog, nodesCount: nodes.length, sheets, drives, youtubes, videoObjectsCount };
 }
 
@@ -561,6 +588,9 @@ async function checkHttpServing() {
     { path: '/assets/js/blueprint.js', expectedStatus: 200 },
     { path: '/assets/css/blueprint.css', expectedStatus: 200 },
     { path: '/assets/images/arkshift/witness-chibi.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/set-default-gemini.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/set-technical-gemini.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/set-living-gemini.webp', expectedStatus: 200 },
     { path: '/work/harmony-2025/', expectedStatus: 200 },
     { path: '/work/doraemon-lipice-sheer-color/', expectedStatus: 200 },
     { path: '/assets/css/tokens.css', expectedStatus: 200 },

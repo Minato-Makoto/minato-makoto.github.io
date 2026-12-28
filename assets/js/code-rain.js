@@ -32,7 +32,7 @@
   let width, height, surface, frame = 0, last = 0, elapsed = 0;
   let targetX = 0, targetY = 0, eyeX = 0, eyeY = 0;
   const streams = [];
-  const reduced = body.dataset.motion === 'reduced';
+  const isReduced = () => body.dataset.motion === 'reduced';
 
   function fit() {
     if (!surface) return;
@@ -70,7 +70,7 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    const drift = reduced ? 0 : 7 * Math.sin(elapsed * .42);
+    const drift = isReduced() ? 0 : 7 * Math.sin(elapsed * .42);
     for (let i = 0; i < streams.length; i++) {
       const s = streams[i];
       const x = width / 2 + (s.x - eyeX - drift) / s.z;
@@ -126,11 +126,12 @@
         streams.length = 0;
       }
     }
-    const paused = !surface || reduced || document.hidden ||
+    const paused = !surface || isReduced() || document.hidden ||
       body.classList.contains('viewing');
     if (paused && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
+      if (surface && width && height) draw();
     } else if (!paused && !frame) {
       last = performance.now();
       frame = requestAnimationFrame(animate);
@@ -143,7 +144,7 @@
     targetY = (e.clientY / innerHeight - .5) * 22;
   }, { passive: true });
   new MutationObserver(sync).observe(body, {
-    attributeFilter: ['data-profile', 'data-mode', 'data-intro', 'class']
+    attributeFilter: ['data-profile', 'data-mode', 'data-intro', 'data-motion', 'class']
   });
   document.addEventListener('visibilitychange', sync);
   sync();

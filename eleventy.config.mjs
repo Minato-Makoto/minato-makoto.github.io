@@ -37,20 +37,40 @@ export default function (eleventyConfig) {
     return Array.from(entries.values());
   });
 
+  const KNOWS_ABOUT = [
+    "Video Production",
+    "Post-Production Supervision",
+    "Video Editing",
+    "Color Grading",
+    "Visual Effects (VFX)",
+    "Key Visual Manipulation",
+    "Photography",
+    "Full-Stack Design",
+    "AI Creative Direction",
+    "Living Prompt & 3D Spatial Web"
+  ];
+
+  function resolveNodePreviewPath(node, catalog) {
+    if (!node) return catalog.site.ogImage;
+    if (node.video?.thumbnailUrl) return node.video.thumbnailUrl;
+    if (node.posterImage) return node.posterImage;
+    if (node.id === "blueprint-node" && Array.isArray(node.dossier?.examples)) {
+      const living = node.dossier.examples[node.dossier.examples.length - 1];
+      const geminiImg = living?.images?.gemini || living?.image;
+      if (geminiImg) return geminiImg;
+    }
+    return catalog.site.ogImage;
+  }
+
   function nodeSchema(node, catalog) {
     const siteUrl = catalog.site.url;
     const author = catalog.author;
     const pageUrl = `${siteUrl}${node.permalink}`;
-    const knowsAbout = [
-      "Video Production",
-      "Post-Production Supervision",
-      "Video Editing",
-      "Color Grading",
-      "Visual Effects (VFX)",
-      "Key Visual Manipulation",
-      "Photography",
-      "Full-Stack Design"
-    ];
+    const webSiteRef = {
+      "@type": "WebSite",
+      "name": catalog.site.name,
+      "url": `${siteUrl}/`
+    };
 
     if (node.id === "genesis-node") {
       return {
@@ -59,7 +79,9 @@ export default function (eleventyConfig) {
         "url": pageUrl,
         "name": node.seoTitle || node.title,
         "description": node.seoDescription,
+        "inLanguage": "vi",
         "image": catalog.site.ogImage,
+        "isPartOf": webSiteRef,
         "mainEntity": {
           "@type": "Person",
           "name": author.name,
@@ -68,7 +90,7 @@ export default function (eleventyConfig) {
           "jobTitle": author.jobTitle,
           "description": node.seoDescription,
           "image": catalog.site.ogImage,
-          "knowsAbout": knowsAbout,
+          "knowsAbout": KNOWS_ABOUT,
           "url": `${siteUrl}/`,
           "mainEntityOfPage": pageUrl,
           "email": `mailto:${author.email}`,
@@ -87,8 +109,10 @@ export default function (eleventyConfig) {
         "thumbnailUrl": node.video.thumbnailUrl,
         "uploadDate": node.video.uploadDate,
         "embedUrl": node.video.embedUrl,
+        "inLanguage": "vi",
         "url": pageUrl,
         "sameAs": node.video.sourceUrl,
+        "isPartOf": webSiteRef,
         "creator": {
           "@type": "Person",
           "name": author.name,
@@ -98,9 +122,36 @@ export default function (eleventyConfig) {
       };
     }
 
-    const workImage = node.posterImage
-      ? `${siteUrl}${node.posterImage}`
-      : catalog.site.ogImage;
+    const workImage = new URL(resolveNodePreviewPath(node, catalog), siteUrl).href;
+
+    if (node.id === "blueprint-node" && Array.isArray(node.dossier?.examples)) {
+      return {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": node.seoTitle || node.title,
+        "description": node.seoDescription || node.greeting,
+        "url": pageUrl,
+        "image": workImage,
+        "inLanguage": ["vi", "en"],
+        "about": node.category,
+        "temporalCoverage": node.year,
+        "isPartOf": webSiteRef,
+        "creator": {
+          "@type": "Person",
+          "name": author.name,
+          "alternateName": author.alternateName,
+          "url": `${siteUrl}/`
+        },
+        "hasPart": node.dossier.examples.map((ex) => ({
+          "@type": "ImageObject",
+          "name": `${node.dossier.heading} — ${ex.label} (Gemini 3:4)`,
+          "description": ex.note,
+          "contentUrl": new URL(ex.images?.gemini || ex.image, siteUrl).href,
+          "width": 960,
+          "height": 1280
+        }))
+      };
+    }
 
     return {
       "@context": "https://schema.org",
@@ -109,8 +160,10 @@ export default function (eleventyConfig) {
       "description": node.seoDescription || node.greeting,
       "url": pageUrl,
       "image": workImage,
+      "inLanguage": "vi",
       "about": node.category,
       "temporalCoverage": node.year,
+      "isPartOf": webSiteRef,
       "creator": {
         "@type": "Person",
         "name": author.name,
@@ -133,16 +186,7 @@ export default function (eleventyConfig) {
         "jobTitle": author.jobTitle,
         "description": catalog.site.description,
         "image": catalog.site.ogImage,
-        "knowsAbout": [
-          "Video Production",
-          "Post-Production Supervision",
-          "Video Editing",
-          "Color Grading",
-          "Visual Effects (VFX)",
-          "Key Visual Manipulation",
-          "Photography",
-          "Full-Stack Design"
-        ],
+        "knowsAbout": KNOWS_ABOUT,
         "url": `${siteUrl}/`,
         "mainEntityOfPage": `${siteUrl}/work/genesis-luong-bao-huy/`,
         "email": `mailto:${author.email}`,
@@ -154,6 +198,7 @@ export default function (eleventyConfig) {
         "@type": "CollectionPage",
         "name": catalog.site.title,
         "description": catalog.site.description,
+        "inLanguage": "vi",
         "url": `${siteUrl}/`,
         "mainEntity": {
           "@type": "ItemList",
@@ -171,7 +216,7 @@ export default function (eleventyConfig) {
   // Direct HTML and History API navigation share the same metadata.
   function portfolioHead(catalog, node) {
     const { site } = catalog;
-    const image = node?.video?.thumbnailUrl || node?.posterImage || site.ogImage;
+    const image = resolveNodePreviewPath(node, catalog);
     return {
       title: node?.seoTitle || site.title,
       description: node?.seoDescription || site.description,

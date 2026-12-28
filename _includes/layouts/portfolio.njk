@@ -87,6 +87,12 @@ isPortfolioLayout: true
     </div>
 
     <div class="top-actions">
+      <button type="button" id="btn-toggle-motion" class="top-action-btn" aria-pressed="false" title="Bật / giảm chuyển động sân khấu">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 10.5C4.2 5.5 6.4 5.5 8.5 8s3.8 2.5 5.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>FX</span>
+      </button>
       <button type="button" id="btn-open-intro" class="top-action-btn" title="Mở lại màn hình giới thiệu">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <polygon points="8,1 15,8 8,15 1,8" stroke="currentColor" stroke-width="1.8"/>
@@ -376,14 +382,29 @@ isPortfolioLayout: true
         </ul>
         {% elif currentNode.dossier.kind == 'blueprint' %}
         {% set bp = currentNode.dossier %}
-        <h3>{{ bp.heading }} · Ba cách viết cùng một cảnh</h3>
+        <h3>{{ bp.heading }} · Ba cách viết &amp; Đối chiếu khung dọc Gemini vs GPT</h3>
         {% for example in bp.examples %}
+          {% set geminiImg = example.images.gemini if (example.images and example.images.gemini) else example.image -%}
+          {% set gptImg = example.images.gpt if (example.images and example.images.gpt) else null -%}
           <h4>{{ example.label }}</h4>
-          <img src="{{ example.image }}" alt="{{ example.alt }}" width="520" loading="lazy" style="max-width:100%">
+          <div class="seo-bp-grid">
+            <figure class="seo-bp-card">
+              <figcaption>Gemini · Khung dọc 3:4</figcaption>
+              <img src="{{ geminiImg }}" alt="{{ example.alt }}" width="960" height="1280" loading="lazy">
+            </figure>
+            <figure class="seo-bp-card">
+              <figcaption>GPT · Khung dọc 3:4</figcaption>
+              {% if gptImg %}
+              <img src="{{ gptImg }}" alt="{{ example.alt }} (GPT)" width="960" height="1280" loading="lazy">
+              {% else %}
+              <div class="seo-bp-pending">Khung đối chiếu 3:4 chừa sẵn cho kết quả render từ GPT trên cùng prompt.</div>
+              {% endif %}
+            </figure>
+          </div>
           <p>{{ example.note }}</p>
           <p>{{ example.vi }}</p><p lang="en">{{ example.en }}</p>
         {% endfor %}
-        <h3>Vì sao tôi dùng Living Prompt?</h3>
+        <h3>Vì sao tôi viết Living Prompt?</h3>
         {% for p in bp.authorNote %}<p>{{ p }}</p>{% endfor %}
         <h3>Bản mẫu · Dán vào trợ lý AI của bạn</h3>
         <p style="white-space:pre-line"><code>{{ bp.instruction.vi }}</code></p>
@@ -415,6 +436,9 @@ isPortfolioLayout: true
         {% for item in catalog.nodes %}
         <a class="seo-cta-link" href="{{ item.permalink }}">{{ item.code }} · {{ item.title }}</a>
         {% endfor %}
+        {% if archiveVib and archiveVib.permalink %}
+        <a class="seo-cta-link" href="{{ archiveVib.permalink }}">Lưu trữ · {{ archiveVib.title }}</a>
+        {% endif %}
       </nav>
     </article>
     {% else %}
@@ -429,6 +453,9 @@ isPortfolioLayout: true
         {% for s in catalog.author.socials %}
         <a class="seo-cta-link" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }}: {{ s.handle }}</a>
         {% endfor %}
+        {% if archiveVib and archiveVib.permalink %}
+        <a class="seo-cta-link" href="{{ archiveVib.permalink }}">Lưu trữ · {{ archiveVib.title }}</a>
+        {% endif %}
       </div>
 
       <ol class="seo-works-list">

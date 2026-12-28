@@ -1,44 +1,44 @@
 {
   "id": "vib-itsher-node",
-  "code": "04",
+  "code": "AR",
   "slug": "vib-its-her-2024-brand-roster",
   "permalink": "/work/vib-its-her-2024-brand-roster/",
   "year": "2022—2024",
-  "category": "NGÂN HÀNG & ĐA THƯƠNG HIỆU",
-  "title": "VIB “It’s Her” & 2024 Brand Roster",
+  "category": "LƯU TRỮ DỰ ÁN · NGÂN HÀNG & ĐA THƯƠNG HIỆU",
+  "title": "VIB “It’s Her” & Danh Mục Sản Xuất 2024",
   "role": "Producer Assistant · Manipulation Designer",
   "client": "VIB · AIA Alpha · YBA · Nhạc Viện TP.HCM · VIFA",
   "mediaType": "sheet",
-  "seoTitle": "VIB “It’s Her” & 2024 Brand Roster | Minato Makoto",
-  "seoDescription": "Hồ sơ chiến dịch ngân hàng VIB “It’s Her”, bộ Key Visual Manipulation và danh mục sản xuất 2024 cho AIA Alpha, Nhạc Viện TP.HCM, YBA, VIFA.",
+  "seoTitle": "VIB “It’s Her” & Danh Mục Sản Xuất 2024 | Lương Bảo Huy (Minato Makoto)",
+  "seoDescription": "Hồ sơ lưu trữ chiến dịch ngân hàng VIB “It’s Her”, bộ Key Visual Manipulation “Mở lối cho mọi thành công” và danh mục sản xuất 2024 cho AIA Alpha, Nhạc Viện TP.HCM, YBA, VIFA.",
   "dossier": {
     "kind": "roster",
-    "heading": "Vietnam International Bank (VIB) & 2024 Commercial Roster",
-    "leadLabel": "VIB — “It’s Her” (10-Event Series) & Key Visual Manipulation:",
-    "leadText": "Hỗ trợ Producer Director lập kế hoạch & phân bổ tác vụ toàn dự án; trực tiếp phỏng vấn Esther Nguyễn (POPS Worldwide), Hoàng Khánh (BLOOM), Đoàn Phương Ly (Thuyền Xưa) và thiết kế bộ KV Manipulation “Mở lối cho mọi thành công”.",
+    "heading": "Ngân hàng Quốc Tế VIB & Danh mục sản xuất thương mại 2024",
+    "leadLabel": "VIB — Chuỗi 10 sự kiện “It’s Her” & Bộ Key Visual Manipulation:",
+    "leadText": "Đồng hành cùng Producer Director lập kế hoạch và điều phối tác vụ toàn chiến dịch; trực tiếp thực hiện phỏng vấn ba nữ lãnh đạo Esther Nguyễn (POPS Worldwide), Hoàng Khánh (BLOOM), Đoàn Phương Ly (Thuyền Xưa), đồng thời thiết kế bộ Key Visual Manipulation “Mở lối cho mọi thành công”.",
     "roster": [
       {
         "brand": "ALPHA powered by AIA",
-        "detail": "Talking Stage Event & Post"
+        "detail": "Sản xuất sự kiện Talking Stage & Hậu kỳ"
       },
       {
         "brand": "Nhạc Viện TP.HCM",
         "detail": "Pianoforte Opus 1: Through The Ages"
       },
       {
-        "brand": "YBA TP.HCM (Gia Định)",
-        "detail": "Event Production & Recap"
+        "brand": "YBA TP.HCM (Chi hội Gia Định)",
+        "detail": "Tổ chức ghi hình sự kiện & Phim Recap"
       },
       {
         "brand": "VIFA EXPO · NORITER · BCVN",
-        "detail": "Multi-stage Pre & Post Production"
+        "detail": "Điều phối tiền kỳ & Hậu kỳ đa hạng mục"
       }
     ],
-    "scopeLabel": "Phạm vi:",
-    "scopeText": "Producer Assistant · Key Visual Manipulation · Event & Institutional Video Production"
+    "scopeLabel": "Phạm vi đảm nhiệm:",
+    "scopeText": "Producer Assistant · Key Visual Manipulation · Sản xuất phim sự kiện & tổ chức"
   },
-  "greeting": "Hồ sơ này gom lại chiến dịch ngân hàng VIB (“It’s Her” & bộ KV “Mở lối cho mọi thành công”) cùng loạt dự án doanh nghiệp và học thuật năm 2024.",
-  "roleDetail": "Tại VIB, Huy vừa là Producer Assistant điều phối tiến độ chuỗi 10 sự kiện toàn quốc và phỏng vấn 3 nữ CEO, vừa là Manipulation Designer thực hiện bộ Key Visual chân dung.",
-  "techDetail": "Trong năm 2024, Huy còn phụ trách tiền kỳ & hậu kỳ cho ALPHA (AIA), Metro Group, YBA TP.HCM, Khoa Piano Nhạc Viện TP.HCM (Through The Ages), VIFA Expo và BCVN.",
+  "greeting": "Hồ sơ lưu trữ này tổng hợp chiến dịch ngân hàng VIB (“It’s Her” cùng bộ KV “Mở lối cho mọi thành công”) và loạt dự án doanh nghiệp, học thuật Huy tham gia trong giai đoạn 2022–2024.",
+  "roleDetail": "Ở chiến dịch VIB, Huy đảm nhiệm song song hai đầu việc: hỗ trợ điều phối tiến độ chuỗi 10 sự kiện trên toàn quốc, trực tiếp phỏng vấn ba nữ CEO và tự tay thực hiện bộ Key Visual Manipulation chân dung.",
+  "techDetail": "Bên cạnh VIB, trong năm 2024 Huy còn tham gia tiền kỳ lẫn hậu kỳ cho ALPHA (AIA), Metro Group, YBA TP.HCM, Khoa Piano Nhạc Viện TP.HCM (Through The Ages), VIFA Expo và BCVN.",
   "stageArt": "/assets/images/arkshift/roster.svg"
 }

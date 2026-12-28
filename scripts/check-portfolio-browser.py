@@ -212,8 +212,18 @@ def check_blueprint(browser, base, width):
     for i, ex in enumerate(data["examples"]):
         photos.nth(i).click()
         expect(viewer).to_be_visible()
-        expect(viewer.locator("#bp-large")).to_have_attribute("src", ex["image"])
-        assert viewer.locator("#bp-large").evaluate("async el => {await el.decode();return el.naturalWidth >= 900}")
+        gemini_src = (ex.get("images") or {}).get("gemini") or ex["image"]
+        gpt_src = (ex.get("images") or {}).get("gpt")
+        expect(viewer.locator("#bp-large")).to_have_attribute("src", gemini_src)
+        assert viewer.locator("#bp-large").evaluate(
+            "async el => {await el.decode(); return el.naturalWidth >= 900 && el.naturalHeight > el.naturalWidth;}"
+        )
+        if gpt_src:
+            expect(viewer.locator("#bp-large-gpt")).to_be_visible()
+            expect(viewer.locator("#bp-gpt-slot")).to_be_hidden()
+        else:
+            expect(viewer.locator("#bp-gpt-slot")).to_be_visible()
+            expect(viewer.locator("#bp-large-gpt")).to_be_hidden()
         expect(viewer.locator("#bp-note span:visible")).to_have_text(ex["note"])
         before = viewer_positions()
         for tab in viewer.locator("[data-variant]").all():

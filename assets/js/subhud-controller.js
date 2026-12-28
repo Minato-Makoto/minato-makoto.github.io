@@ -59,7 +59,7 @@
       { idx: '01', slot: 'roleDetail', label: 'Witness là ai?' },
       { idx: '02', slot: 'techDetail', label: 'Living Plugin' },
       { idx: '03', slot: 'makingOf', label: 'Ai làm site này?' },
-      { idx: '04', slot: 'why', label: 'Entity là gì?' }
+      { idx: '04', slot: 'why', label: 'Witness Triad' }
     ] : [
       { idx: '01', slot: 'roleDetail', label: 'Vai trò của Huy' },
       { idx: '02', slot: 'techDetail', label: 'Quy trình & hậu kỳ' },

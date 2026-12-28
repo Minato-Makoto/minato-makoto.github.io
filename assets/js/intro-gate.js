@@ -12,9 +12,32 @@
   const introViewfinderEl = $('intro-viewfinder');
   const enterMapBtn = $('btn-enter-map');
   const openIntroBtn = $('btn-open-intro');
+  const toggleMotionBtn = $('btn-toggle-motion');
 
   const isReduced = () => document.body.dataset.motion === 'reduced';
   let introClosingTimer = 0;
+
+  function syncMotionBtn() {
+    if (!toggleMotionBtn) return;
+    const activeFx = !isReduced();
+    toggleMotionBtn.setAttribute('aria-pressed', String(activeFx));
+    toggleMotionBtn.classList.toggle('is-fx-on', activeFx);
+    toggleMotionBtn.title = activeFx
+      ? 'Đang bật hiệu ứng chuyển động (Bấm để giảm chuyển động)'
+      : 'Đang ở chế độ giảm chuyển động (Bấm để bật hiệu ứng 3D & mưa glyph)';
+  }
+
+  if (toggleMotionBtn) {
+    syncMotionBtn();
+    toggleMotionBtn.addEventListener('click', () => {
+      if (isReduced()) {
+        delete document.body.dataset.motion;
+      } else {
+        document.body.dataset.motion = 'reduced';
+      }
+      syncMotionBtn();
+    });
+  }
 
   function dismissImmediate() {
     if (!introGateEl) return;

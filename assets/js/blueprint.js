@@ -1,10 +1,15 @@
-// No API or form submission. Visitors can copy the instructions or a single image prompt.
+// No API or form submission. Visitors can copy the instructions or a single image prompt,
+// and compare vertical 3:4 outputs side-by-side between Gemini and GPT.
 (() => {
   'use strict';
   const $ = id => document.getElementById('bp-' + id);
   const data = window.PortfolioData.getNodeById('blueprint-node').dossier;
   const root = document.getElementById('blueprint');
   const viewer = $('viewer');
+  const largeGemini = $('large');
+  const largeGpt = $('large-gpt');
+  const gptSlot = $('gpt-slot');
+  const gptMeta = $('gpt-meta');
   const choices = root.querySelectorAll('[data-variant]');
   const notes = $('note').children;
   const languages = root.querySelectorAll('[data-lang]');
@@ -45,20 +50,40 @@
   function selectPhoto(i) {
     index = (i + data.examples.length) % data.examples.length;
     const ex = data.examples[index];
-    $('large').src = ex.image;
-    $('large').alt = ex.alt;
-    choices.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === index));
-      notes[i].setAttribute('aria-hidden', String(i !== index));
+    const geminiSrc = (ex.images && ex.images.gemini) || ex.image;
+    const gptSrc = ex.images && ex.images.gpt ? ex.images.gpt : '';
+
+    largeGemini.src = geminiSrc;
+    largeGemini.alt = ex.alt;
+
+    if (gptSrc) {
+      largeGpt.src = gptSrc;
+      largeGpt.alt = `${ex.alt} (GPT)`;
+      largeGpt.hidden = false;
+      gptSlot.hidden = true;
+      if (gptMeta) gptMeta.textContent = 'Đã render · Khung dọc 3:4';
+    } else {
+      largeGpt.removeAttribute('src');
+      largeGpt.alt = '';
+      largeGpt.hidden = true;
+      gptSlot.hidden = false;
+      if (gptMeta) gptMeta.textContent = 'Chờ ảnh đối chiếu · 3:4';
+    }
+
+    choices.forEach((button, idx) => {
+      button.setAttribute('aria-pressed', String(idx === index));
+      notes[idx].setAttribute('aria-hidden', String(idx !== index));
     });
     writePrompt(ex[lang], lang);
   }
+
   function setLanguage(value) {
     lang = value;
     languages.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     writeGuide(data.instruction[lang], lang);
     if (viewer.open) writePrompt(data.examples[index][lang], lang);
   }
+
   root.querySelectorAll('[data-photo]').forEach(b => b.addEventListener('click', () => {
     selectPhoto(+b.dataset.photo);
     viewer.showModal();

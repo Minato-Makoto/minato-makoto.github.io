@@ -271,7 +271,7 @@
     if (d?.kind === 'blueprint') {
       return {
         heading: 'Góc tác giả',
-        descriptionHTML: `<h3>Vì sao tôi dùng Living Prompt?</h3>` +
+        descriptionHTML: `<h3>Vì sao tôi viết Living Prompt?</h3>` +
           d.authorNote.map(p => `<p>${escapeHtml(p)}</p>`).join('') +
           '<div class="bp-signature">Lương Bảo Huy</div>',
         actionsHTML: ''
