@@ -30,6 +30,31 @@
     'Talkshow'
   ];
 
+  // Curated discipline & exploration groups for Tactical Map Filter & Quick-Jump Directory
+  const NODE_GROUPS = {
+    'genesis-node': 'dossier',
+    'vib-itsher-node': 'dossier',
+    'harmony-card': 'producer',
+    'daydream-card': 'producer',
+    'microlife-bts-card': 'producer',
+    'hithegioi-card': 'postvfx',
+    'motor-fest-card': 'postvfx',
+    'doraemon-tvc-card': 'postvfx',
+    'mv-le-card': 'postvfx',
+    'dong-co-lau-card': 'brand',
+    'ThaiLong-card': 'brand',
+    '2ndchance-card': 'brand',
+    'PhongNguaDotQuy-card': 'brand'
+  };
+
+  const FILTER_GROUPS = [
+    { id: 'all', label: 'Tất cả', count: CATALOG.nodes.length },
+    { id: 'dossier', label: 'Hồ sơ & KV', count: 2 },
+    { id: 'producer', label: 'Producer · Trọn gói', count: 3 },
+    { id: 'postvfx', label: 'MV & Post / VFX', count: 4 },
+    { id: 'brand', label: 'Thương hiệu & Talkshow', count: 4 }
+  ];
+
   // Saved 2552x1320 Layout Studio Master Calibration (committed in 144d66f)
   const DEFAULT_POINTS = [
     [800, 450, 272],
@@ -158,7 +183,9 @@
   const NODES = CATALOG.nodes.map((node, idx) => ({
     ...node,
     index: idx,
-    shortCategory: SHORT_LABELS[idx] || String(node.category || '').split(' · ')[0]
+    shortCategory: SHORT_LABELS[idx] || String(node.category || '').split(' · ')[0],
+    group: NODE_GROUPS[node.id] || (node.mediaType === 'sheet' ? 'dossier' : 'brand'),
+    mediaBadge: node.mediaType === 'sheet' ? '◆ Hồ sơ' : '▶ Phim'
   }));
 
   const idToIndex = new Map();
@@ -182,8 +209,8 @@
   }
 
   function buildStillHTML(node) {
-    if (!node || node.code === '00') {
-      return '<span class="insignia"><img src="/assets/images/arkshift/mark.svg" alt="" draggable="false"></span>';
+    if (!node) {
+      return '<img src="/assets/images/arkshift/node-00-stage.svg" data-code="00" alt="" draggable="false">';
     }
     if (node.stageArt) {
       return `<img src="${escapeHtml(node.stageArt)}" data-code="${escapeHtml(node.code)}" alt="" draggable="false">`;
@@ -276,7 +303,7 @@
   }
 
   // Center Main Stage Cyber-Shutter Overlay Content:
-  // - Node 00 (genesis-node): Minato-sama's Full Personal & Career Dossier (DOB, Creed, 2015-2026 Timeline, Direct Contact & 6 Socials)
+  // - Node 00 (genesis-node): Minato-sama's Full Personal & Career Dossier (with dedicated Node 00 Icon Crest)
   // - Node 04 (vib-itsher-node): Full 2024 Commercial Brand Roster & Scope
   function renderMainMediaSheetHTML(node) {
     const d = node && node.dossier;
@@ -297,12 +324,15 @@
 
       return `
         <div class="sheet" data-sheet-kind="profile">
-          <div class="sheet-banner">
-            <div class="sheet-banner-top">
-              <h3>${escapeHtml(AUTHOR.name)} (${escapeHtml(AUTHOR.alternateName)})</h3>
-              <span class="sheet-dob-tag">DOB · ${escapeHtml(AUTHOR.birthDate)}</span>
+          <div class="sheet-banner sheet-banner-profile">
+            <img class="sheet-node00-crest" src="/assets/images/arkshift/node-00-icon.svg" alt="" width="42" height="42">
+            <div class="sheet-banner-copy">
+              <div class="sheet-banner-top">
+                <h3>${escapeHtml(AUTHOR.name)} (${escapeHtml(AUTHOR.alternateName)})</h3>
+                <span class="sheet-dob-tag">DOB · ${escapeHtml(AUTHOR.birthDate)}</span>
+              </div>
+              <p>${escapeHtml(d.quote)}</p>
             </div>
-            <p>${escapeHtml(d.quote)}</p>
           </div>
           <div class="sheet-sec-label">// Hành trình sự nghiệp (2015 — 2026)</div>
           <div class="timeline-grid">${timelineHTML}</div>
@@ -344,6 +374,8 @@
     WITNESS,
     NODES,
     SHORT_LABELS,
+    NODE_GROUPS,
+    FILTER_GROUPS,
     DEFAULT_POINTS,
     MAP_EDGES,
     OUTBOUND_ARMS,

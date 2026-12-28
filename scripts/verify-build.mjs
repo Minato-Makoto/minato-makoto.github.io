@@ -93,6 +93,7 @@ function checkSyntaxAndBuild() {
     'assets/js/arkshift-fx.js',
     'assets/js/subhud-controller.js',
     'assets/js/scene-engine.js',
+    'assets/js/intro-gate.js',
     '_site/assets/js/catalog-data.js'
   ];
 
@@ -553,7 +554,10 @@ async function checkHttpServing() {
     { path: '/assets/js/arkshift-fx.js', expectedStatus: 200 },
     { path: '/assets/js/subhud-controller.js', expectedStatus: 200 },
     { path: '/assets/js/scene-engine.js', expectedStatus: 200 },
+    { path: '/assets/js/intro-gate.js', expectedStatus: 200 },
     { path: '/assets/images/arkshift/mark.svg', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/node-00-icon.svg', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/node-00-stage.svg', expectedStatus: 200 },
     { path: '/assets/images/arkshift/roster.svg', expectedStatus: 200 },
     { path: '/assets/images/arkshift/stills/01.jpg', expectedStatus: 200 },
     { path: '/assets/images/arkshift/stills/08.jpg', expectedStatus: 200 },

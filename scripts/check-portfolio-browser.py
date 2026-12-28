@@ -57,7 +57,10 @@ def check_journey(browser, base, width, height):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base)
-    page.wait_for_function("window.SceneEngine && document.body.dataset.sceneState === '3d'")
+    page.wait_for_function("window.SceneEngine && window.IntroGate && document.body.dataset.sceneState === '3d'")
+    expect(page.locator("#intro-gate")).to_be_visible()
+    page.locator("#btn-enter-map").click()
+    page.wait_for_function("!SceneEngine.getDiagnostics().introOpen")
     assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
     if width > 960:
         page.wait_for_function("document.getAnimations().some(a => a.animationName === 'mapPacketFlow')", timeout=5000)
@@ -68,6 +71,8 @@ def check_journey(browser, base, width, height):
     page.goto(base + "/?motion=reduced")
     expect(page.locator("body")).to_have_attribute("data-scene-state", "3d")
     expect(page.locator("body")).to_have_attribute("data-motion", "reduced")
+    expect(page.locator("#intro-gate")).to_be_visible()
+    page.locator("#btn-enter-map").click()
     assert page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
     assert_route(page, base, "/")
     for station in STATIONS[:2]:
@@ -98,7 +103,8 @@ def check_node00_dossier_and_witness(browser, base):
     expect(page.locator("body")).to_have_attribute("data-scene-state", "3d")
     expect(page.locator("body")).to_have_attribute("data-mode", "node")
     expect(page.locator("#dossier .status-meter")).to_have_count(5)
-    expect(page.locator("#poster .insignia img")).to_have_css("object-fit", "contain")
+    expect(page.locator("#crown-node00-icon")).to_be_visible()
+    expect(page.locator("#poster img")).to_have_attribute("src", "/assets/images/arkshift/node-00-stage.svg")
     expect(page.locator("#chat-prompts.choices-grid-2x2 .prompt-chip")).to_have_count(4)
     expect(page.locator("#media")).to_be_hidden()
 
@@ -130,7 +136,7 @@ def check_node00_dossier_and_witness(browser, base):
 def check_stacked_media(browser, base, width, reduced):
     page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=True)
     isolate_providers(page)
-    page.goto(base + ("/?motion=reduced" if reduced else "/"))
+    page.goto(base + ("/?intro=0&motion=reduced" if reduced else "/?intro=0"))
     for index in (0, 4, 12):
         page.locator(f'#cards .card[data-index="{index}"]').tap()
         prompts = page.locator("#chat-prompts .prompt-chip")

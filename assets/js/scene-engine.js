@@ -1,10 +1,11 @@
 /* =========================================================================
-   MINATO MAKOTO — PRODUCTION ARKSHIFT × P3R × SAKUGA SCENE ENGINE
+   MINATO MAKOTO — PRODUCTION ARKSHIFT × P3R × LIVING 3D SCENE ENGINE
    Architecture:
    - CSS3D Tactical Circuit Map (13 Crawlable Station Cards + 45° Routes)
-   - Saved 2552x1320 Proportional Multi-Resolution Viewport Solver
+   - 39mm Normal-Lens Optical Perspective (d = 1600px) & Aerial Intro Dolly-In
+   - Tactical Role/Category Constellation Filter & Origin Hub 00 Recenter
    - Plumb (0° Tilt) Hero Main Stage + Inward-Tilted 2.5D Left & Right Wings
-   - Overlapping Causal Timings (IN 565ms / OUT 260ms / STEP 440ms / SHUTTER 320-230ms)
+   - Bidirectional Rail Radar Preview & Visibility-Aware Frame Loop
    - Canonical History & Google Video / Profile Watch-Page Indexing Compliance
    Exports: window.SceneEngine
    ========================================================================= */
@@ -53,7 +54,6 @@
 
   const {
     SITE,
-    AUTHOR,
     NODES,
     DEFAULT_POINTS,
     MAP_EDGES,
@@ -105,10 +105,14 @@
   const closeMediaBtn = $('close-media');
   const playBtn = $('play');
   const railEl = $('rail');
+  const railPreviewEl = $('rail-preview');
   const prevBtn = $('btn-prev-node');
   const nextBtn = $('btn-next-node');
   const brandLink = $('brand');
   const backOverviewLink = $('btn-overview-mode');
+  const mapFilterBarEl = $('map-filter-bar');
+  const focusHubBtn = $('btn-focus-hub');
+  const crownNode00Icon = $('crown-node00-icon');
 
   const wingVessels = {
     left: {
@@ -129,9 +133,13 @@
   const heroSpringScale = new FXLib.Spring(1, 380, 23);
   const heroSpringY = new FXLib.Spring(0, 380, 23);
 
+  const initialIntroVeiled = document.body.dataset.intro === 'open';
+
   const state = {
     active: -1,
     hover: -1,
+    mapFilter: 'all',
+    introVeiled: initialIntroVeiled,
     arrivedNodeId: null,
     playingNodeId: null,
     stageMoving: false,
@@ -145,11 +153,13 @@
     ty: 0,
     px: 0,
     py: 0,
-    zoom: scene.zoom,
+    zoom: initialIntroVeiled && !scene.reduced ? scene.zoom * 0.72 : scene.zoom,
+    pitch: initialIntroVeiled && !scene.reduced ? 20.5 : scene.pitch,
+    roll: initialIntroVeiled && !scene.reduced ? -4.2 : scene.roll,
     camX: scene.x,
     camY: scene.y,
-    transition: null, // { kind: 'in'|'out'|'step', t0, dur, dir, boltFired, barsCharged }
-    shutter: null,    // { kind: 'in'|'out', t0, dur }
+    transition: null,
+    shutter: null,
     dragging: null,
     blockClick: false
   };
@@ -157,10 +167,25 @@
   const cards = [];
   const ticks = [];
   const routes = [];
+  const stateListeners = [];
   let tetherLinks = [];
 
   const pad2 = (n) => String(n).padStart(2, '0');
   const pointAt = (i) => layout.cards[NODES[i].id];
+
+  function isOverlayBlockingScene() {
+    return document.body.dataset.intro === 'open' || document.body.dataset.directory === 'open';
+  }
+
+  function notifyStateListeners() {
+    for (let i = 0; i < stateListeners.length; i++) {
+      try {
+        stateListeners[i](state.active, state.mapFilter);
+      } catch {
+        // Ignore subscriber error
+      }
+    }
+  }
 
   function svgEl(tag, attrs, host) {
     const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -214,6 +239,26 @@
     return ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
   }
 
+  function showRailPreview(html) {
+    if (!railPreviewEl || narrowQuery.matches) return;
+    if (!html) {
+      railPreviewEl.hidden = true;
+      railPreviewEl.innerHTML = '';
+      return;
+    }
+    railPreviewEl.innerHTML = html;
+    railPreviewEl.hidden = false;
+  }
+
+  function formatStationPreviewHTML(idx, prefix = '') {
+    if (idx < 0 || idx >= NODES.length) {
+      return `<em>↙</em><strong>Về Bản đồ toàn cảnh</strong><span>13 TRẠM</span>`;
+    }
+    const n = NODES[idx];
+    const lead = prefix ? `${escapeHtml(prefix)} ${escapeHtml(n.code)}` : escapeHtml(n.code);
+    return `<em>${lead}</em><strong>${escapeHtml(n.title)}</strong><span>${escapeHtml(n.shortCategory)} · ${escapeHtml(n.year)} · ${escapeHtml(n.mediaBadge)}</span>`;
+  }
+
   function buildMapAndTethers() {
     let markers = '';
     for (let y = -950; y <= 1850; y += 100) {
@@ -253,11 +298,16 @@
         card.href = node.permalink;
         card.dataset.nodeId = node.id;
         card.dataset.index = String(idx);
+        card.dataset.group = node.group;
+        card.dataset.mediaKind = node.mediaType;
         card.setAttribute('aria-label', `${node.code} ${node.title}`);
+        const hubIcon = idx === 0
+          ? '<img class="hub-strip-icon" src="/assets/images/arkshift/node-00-icon.svg" alt="" width="16" height="16" draggable="false">'
+          : '';
         card.innerHTML =
           `<span class="chassis">` +
-          `<span class="strip"><em>${escapeHtml(node.code)}</em>${escapeHtml(node.shortCategory)}</span>` +
-          `<span class="still">${buildStillHTML(node)}</span>` +
+          `<span class="strip"><em>${escapeHtml(node.code)}</em>${hubIcon}${escapeHtml(node.shortCategory)}</span>` +
+          `<span class="still">${buildStillHTML(node)}<span class="card-kind-pill${node.mediaType === 'sheet' ? ' is-sheet' : ''}">${escapeHtml(node.mediaBadge)}</span></span>` +
           `<span class="date">${escapeHtml(node.year)}</span>` +
           `<span class="name">${escapeHtml(node.title)}</span>` +
           `</span>`;
@@ -288,18 +338,41 @@
       let tick = existingTicks[idx];
       if (!tick) {
         tick = document.createElement('a');
-        tick.className = 'rail-tick';
+        tick.className = `rail-tick${idx === 0 ? ' rail-hub' : ''}`;
         tick.href = node.permalink;
         tick.dataset.nodeId = node.id;
         tick.dataset.index = String(idx);
-        tick.title = node.title;
+        tick.title = `${node.code} · ${node.title}`;
         tick.setAttribute('aria-label', `${node.code} ${node.title}`);
         tick.textContent = node.code;
         railEl.appendChild(tick);
       }
+
+      // Bidirectional Rail <-> Map Radar Highlight & Station Preview Pill
+      const onTickPreviewIn = () => {
+        showRailPreview(formatStationPreviewHTML(idx));
+        if (state.active < 0 && !state.dragging) {
+          highlightCard(idx);
+        }
+      };
+      const onTickPreviewOut = () => {
+        showRailPreview('');
+        if (state.active < 0 && state.hover === idx && !state.dragging) {
+          highlightCard(-1);
+        }
+      };
+
+      tick.addEventListener('pointerenter', onTickPreviewIn);
+      tick.addEventListener('pointerleave', onTickPreviewOut);
+      tick.addEventListener('focus', () => {
+        if (tick.matches(':focus-visible')) onTickPreviewIn();
+      });
+      tick.addEventListener('blur', onTickPreviewOut);
+
       tick.addEventListener('click', (ev) => {
         if (!isPlainLeftClick(ev)) return;
         ev.preventDefault();
+        showRailPreview('');
         goToStation(node.id, { historyMode: 'push' });
       });
       ticks.push(tick);
@@ -326,6 +399,45 @@
         dst: side === 'left' ? $('left-wing-socket') : $('right-wing-socket')
       };
     });
+  }
+
+  function setMapFilter(groupId = 'all') {
+    const valid = ['all', 'dossier', 'producer', 'postvfx', 'brand'].includes(groupId) ? groupId : 'all';
+    state.mapFilter = valid;
+
+    if (mapFilterBarEl) {
+      mapFilterBarEl.querySelectorAll('.filter-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === valid;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    cards.forEach((card, idx) => {
+      const match = valid === 'all' || NODES[idx].group === valid;
+      card.classList.toggle('is-filter-match', valid !== 'all' && match);
+      card.classList.toggle('is-filter-dim', valid !== 'all' && !match);
+    });
+
+    for (const { a, b, pair, joint } of routes) {
+      if (valid === 'all') {
+        pair[0].classList.remove('filter-hot', 'filter-dim');
+        pair[1].classList.remove('filter-dim');
+        joint.classList.remove('filter-dim');
+        continue;
+      }
+      const matchA = NODES[a] && NODES[a].group === valid;
+      const matchB = b !== null && NODES[b] && NODES[b].group === valid;
+      const bothMatch = matchA && matchB;
+      const eitherMatch = matchA || (b !== null ? matchB : false);
+      pair[0].classList.toggle('filter-hot', bothMatch);
+      pair[0].classList.toggle('filter-dim', !eitherMatch);
+      pair[1].classList.toggle('filter-dim', !eitherMatch);
+      joint.classList.toggle('filter-dim', !eitherMatch);
+    }
+
+    syncChromeNavigation();
+    notifyStateListeners();
   }
 
   function placeCardsAndRoutes() {
@@ -466,10 +578,10 @@
       captionEl.firstElementChild.textContent = idx < 0 ? 'CHỌN TÁC PHẨM' : NODES[idx].title;
       captionEl.lastElementChild.textContent =
         state.active >= 0
-          ? 'Cuộn / ← →  Chuyển trạm   ·   Esc  Quay lại'
+          ? 'Cuộn / ← →  Chuyển trạm   ·   G  Danh mục   ·   Esc  Quay lại'
           : idx < 0
-            ? 'Cuộn để zoom · Kéo để di chuyển'
-            : `Click để mở trạm ${pad2(idx)}`;
+            ? 'Cuộn để zoom · Kéo để di chuyển · Lọc theo vai trò phía trên'
+            : `${NODES[idx].code} · ${NODES[idx].shortCategory} (${NODES[idx].year}) · Click để mở`;
     }
   }
 
@@ -478,15 +590,27 @@
     return [r.left + r.width * 0.5, r.top + r.height * 0.5];
   }
 
+  // Batched DOM reads before SVG writes (living-3d compositor discipline)
   function drawTethers(progress, fireBolt = false) {
     const p = clamp(progress, 0, 1);
     state.tetherPhase = p <= 0 ? 'HIDDEN' : p >= 1 ? 'CONNECTED' : 'CONNECTING';
     if (narrowQuery.matches) return;
 
-    for (const link of tetherLinks) {
-      if (!link.src || !link.dst) continue;
-      const [x, y] = centerOf(link.src);
-      const [u, v] = centerOf(link.dst);
+    const endpoints = [];
+    for (let i = 0; i < tetherLinks.length; i++) {
+      const link = tetherLinks[i];
+      if (!link.src || !link.dst) {
+        endpoints.push(null);
+      } else {
+        endpoints.push([centerOf(link.src), centerOf(link.dst)]);
+      }
+    }
+
+    for (let i = 0; i < tetherLinks.length; i++) {
+      const link = tetherLinks[i];
+      const coords = endpoints[i];
+      if (!coords) continue;
+      const [[x, y], [u, v]] = coords;
       const { d: path, jx, jy } = tetherRoute(x, y, u, v, link.side);
 
       for (const seg of [link.glow, link.ghost, link.wave, link.core]) {
@@ -558,7 +682,6 @@
       return;
     }
 
-    // Left wing wipes outward from its right socket (100% -> 0%)
     const lCut = (1 - p) * 126 - 14;
     const lEdgePct = clamp((1 - p) * 104, 0, 100);
     wingVessels.left.vessel.style.setProperty(
@@ -566,7 +689,6 @@
       `polygon(${(lCut + 14).toFixed(1)}% -12%, 115% -12%, 115% 112%, ${lCut.toFixed(1)}% 112%)`
     );
 
-    // Right wing wipes outward from its left socket (0% -> 100%)
     const rCut = p * 126 - 2;
     const rEdgePct = clamp(p * 104, 0, 100);
     wingVessels.right.vessel.style.setProperty(
@@ -627,6 +749,9 @@
     delete codeEl.dataset.fxRaw;
     delete fileNoEl.dataset.fxRaw;
     codeEl.textContent = node.code;
+    if (crownNode00Icon) {
+      crownNode00Icon.hidden = node.code !== '00';
+    }
     $('category').textContent = node.category;
     $('year').textContent = node.year;
     $('hero-title').textContent = node.title;
@@ -741,6 +866,7 @@
       t0: performance.now(),
       dur: 230
     };
+    ensureFrameLoop();
   }
 
   function openNodeMedia(nodeIdOrOpt, opts = {}) {
@@ -759,19 +885,19 @@
       mediaBodyEl.innerHTML = renderMainMediaSheetHTML(node);
       document.body.removeAttribute('data-media-playing');
     } else if (node.video && node.video.embedUrl) {
-      const frame = document.createElement('iframe');
+      const frameEl = document.createElement('iframe');
       let embedHref = node.video.embedUrl;
       if (autoplay && node.video.provider === 'youtube') {
         const u = new URL(node.video.embedUrl);
         u.searchParams.set('autoplay', '1');
         embedHref = u.href;
       }
-      frame.src = embedHref;
-      frame.title = node.title;
-      frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
-      frame.allowFullscreen = true;
-      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      mediaBodyEl.appendChild(frame);
+      frameEl.src = embedHref;
+      frameEl.title = node.title;
+      frameEl.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+      frameEl.allowFullscreen = true;
+      frameEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      mediaBodyEl.appendChild(frameEl);
       document.body.setAttribute('data-media-playing', 'true');
     } else {
       return;
@@ -786,7 +912,6 @@
     syncLeftWingMediaButton(node, true);
     mediaOpener = opts.opener || playBtn;
     if (opts.opener) {
-      // The stacked layout puts both secondary actions below the cinema.
       if (narrowQuery.matches) detailEl.scrollTop = 0;
       closeMediaBtn.focus({ preventScroll: true });
     }
@@ -808,6 +933,7 @@
       t0: performance.now(),
       dur: 320
     };
+    ensureFrameLoop();
   }
 
   function toggleNodeMedia(opener = playBtn) {
@@ -883,6 +1009,12 @@
 
   function goToStation(nodeIdOrIdx, opts = {}) {
     cancelPendingWheel();
+    showRailPreview('');
+
+    if (document.body.dataset.intro === 'open' && global.IntroGate) {
+      global.IntroGate.dismissImmediate();
+    }
+
     let targetIdx = -1;
     if (typeof nodeIdOrIdx === 'string') {
       targetIdx = getNodeIndexById(nodeIdOrIdx);
@@ -929,6 +1061,7 @@
 
     syncChromeNavigation();
     syncLocationUrl(historyMode);
+    notifyStateListeners();
     fx.light(heroEl);
 
     if (immediate) {
@@ -942,7 +1075,6 @@
     const r = heroEl.getBoundingClientRect();
 
     if (wasInOverview) {
-      // Production Enter Node (IN: 565ms overlapping causal choreography)
       heroSpringScale.snap(0.9);
       heroSpringScale.set(1);
       heroSpringScale.impulse(2.15);
@@ -981,7 +1113,6 @@
         barsCharged: false
       };
     } else {
-      // Production Scroll / Station Step (STEP: 440ms directional HUD re-lock)
       const dir = targetIdx > prevIdx ? 1 : -1;
       heroSpringScale.snap(0.925);
       heroSpringScale.set(1);
@@ -1027,10 +1158,12 @@
         barsCharged: false
       };
     }
+    ensureFrameLoop();
   }
 
   function enterOverviewMode(opts = {}) {
     cancelPendingWheel();
+    showRailPreview('');
     const immediate = Boolean(opts.immediate) || scene.reduced;
     const historyMode = opts.historyMode !== undefined ? opts.historyMode : 'push';
     const wasInNode = state.active >= 0;
@@ -1046,13 +1179,13 @@
 
     syncChromeNavigation();
     syncLocationUrl(historyMode);
+    notifyStateListeners();
 
     if (!wasInNode || immediate) {
       finishNodeSettled();
       return;
     }
 
-    // Production Exit Node (OUT: 260ms reverse laser retract + Hero tuck)
     state.stageMoving = true;
     document.body.classList.add('is-exiting-node');
     const r = heroEl.getBoundingClientRect();
@@ -1070,11 +1203,15 @@
       boltFired: true,
       barsCharged: true
     };
+    ensureFrameLoop();
   }
 
   function stepJourney(delta, historyMode = 'push') {
     const step = Math.trunc(Number(delta) || 0);
     if (!step) return;
+    if (document.body.dataset.intro === 'open' && global.IntroGate) {
+      global.IntroGate.dismissImmediate();
+    }
     if (state.active < 0) {
       if (step > 0) {
         goToStation(0, { historyMode });
@@ -1140,6 +1277,36 @@
     });
     const z = Math.min(1, 1560 / Math.max(1, right - left), 885 / Math.max(1, bottom - top));
     moveMapCamera(800 - (left + right) * 0.5, 450 - (top + bottom) * 0.5, Math.floor(z * 100) / 100);
+  }
+
+  function focusHub() {
+    const hubPt = pointAt(0);
+    const targetZoom = Math.max(scene.zoom, 0.76);
+    moveMapCamera(800 - hubPt.x, 450 - hubPt.y, targetZoom);
+    highlightCard(0);
+    if (!scene.reduced && cards[0]) {
+      const r = cards[0].getBoundingClientRect();
+      fx.glint(r.left + r.width * 0.5, r.top + r.height * 0.5, { r: 34, dur: 280 });
+    }
+  }
+
+  function setIntroVeil(isOpen, opts = {}) {
+    state.introVeiled = Boolean(isOpen);
+    if (opts.immediate || scene.reduced) {
+      state.pitch = state.introVeiled ? 20.5 : scene.pitch;
+      state.roll = state.introVeiled ? -4.2 : scene.roll;
+      state.zoom = state.introVeiled ? scene.zoom * 0.72 : scene.zoom;
+    }
+    ensureFrameLoop();
+  }
+
+  function fireIntroLaunchFx(cx = global.innerWidth * 0.5, cy = global.innerHeight * 0.5) {
+    if (scene.reduced) return;
+    fx.slash(cx - 260, cy + 88, cx + 260, cy - 88, { dur: 340, width: 22, bend: -32 });
+    fx.ring(cx, cy, { r0: 42, r1: 310, dur: 420 });
+    fx.sparks(cx, cy, { n: 18, speed: 275, dur: 450 });
+    fx.glint(cx, cy, { r: 44, dur: 280 });
+    ensureFrameLoop();
   }
 
   function resolveUrlDestination() {
@@ -1209,8 +1376,41 @@
       });
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => stepJourney(-1, 'push'));
-    if (nextBtn) nextBtn.addEventListener('click', () => stepJourney(1, 'push'));
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        showRailPreview('');
+        stepJourney(-1, 'push');
+      });
+      prevBtn.addEventListener('pointerenter', () => {
+        if (!prevBtn.disabled) {
+          showRailPreview(formatStationPreviewHTML(state.active - 1, '◀'));
+        }
+      });
+      prevBtn.addEventListener('pointerleave', () => showRailPreview(''));
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        showRailPreview('');
+        stepJourney(1, 'push');
+      });
+      nextBtn.addEventListener('pointerenter', () => {
+        if (!nextBtn.disabled) {
+          const nextIdx = state.active < 0 ? 0 : state.active + 1;
+          showRailPreview(formatStationPreviewHTML(nextIdx, '▶'));
+        }
+      });
+      nextBtn.addEventListener('pointerleave', () => showRailPreview(''));
+    }
+
+    if (mapFilterBarEl) {
+      mapFilterBarEl.addEventListener('click', (ev) => {
+        const pill = ev.target instanceof Element ? ev.target.closest('.filter-pill') : null;
+        if (!pill) return;
+        const nextFilter = pill.getAttribute('data-filter') || 'all';
+        setMapFilter(state.mapFilter === nextFilter && nextFilter !== 'all' ? 'all' : nextFilter);
+      });
+    }
 
     const zIn = $('zoom-in');
     const zOut = $('zoom-out');
@@ -1218,11 +1418,13 @@
     if (zIn) zIn.addEventListener('click', () => zoomAt(1.2));
     if (zOut) zOut.addEventListener('click', () => zoomAt(1 / 1.2));
     if (fitBtn) fitBtn.addEventListener('click', () => fitMap());
+    if (focusHubBtn) focusHubBtn.addEventListener('click', () => focusHub());
 
     // Desktop Node Mode Wheel Stepping (debounced 75ms, preserves [data-hud-scroll] & #media scroll)
     global.addEventListener(
       'wheel',
       (ev) => {
+        if (isOverlayBlockingScene()) return;
         if (state.active < 0 || ev.ctrlKey || ev.metaKey || narrowQuery.matches || !ev.deltaY || state.dragging) {
           return;
         }
@@ -1267,6 +1469,7 @@
     viewportEl.addEventListener(
       'wheel',
       (ev) => {
+        if (isOverlayBlockingScene()) return;
         if (state.active >= 0 || ev.ctrlKey || ev.metaKey || narrowQuery.matches || !ev.deltaY || state.dragging) {
           return;
         }
@@ -1279,8 +1482,9 @@
 
     // Map Drag Panning + Pointer Parallax
     global.addEventListener('pointerdown', (ev) => {
+      if (isOverlayBlockingScene()) return;
       if (ev.button !== 0 || state.dragging || state.active >= 0 || narrowQuery.matches) return;
-      if (ev.target instanceof Element && ev.target.closest('.card, header, footer')) return;
+      if (ev.target instanceof Element && ev.target.closest('.card, header, footer, #map-filter-bar')) return;
       if (!(ev.target instanceof Element) || !ev.target.closest('#viewport')) return;
 
       viewportEl.setPointerCapture(ev.pointerId);
@@ -1327,13 +1531,24 @@
 
     global.addEventListener('pointerup', endDrag);
     global.addEventListener('pointercancel', endDrag);
+    global.addEventListener('blur', () => {
+      if (state.dragging) {
+        viewportEl.classList.remove('is-panning');
+        state.dragging = null;
+      }
+    });
 
-    // Keyboard Shortcuts (0/+/- Map Zoom, Esc Close Media/Back to Map, Arrows Step Stations)
+    // Keyboard Shortcuts (0/+/-/H Map Tools, Esc Close Media/Reset Filter/Back to Map, Arrows Step Stations)
     global.addEventListener('keydown', (ev) => {
+      if (isOverlayBlockingScene()) return;
       if (ev.target instanceof Element && ev.target.closest('input, select, textarea')) return;
       if (state.active < 0 && !narrowQuery.matches && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
         if (ev.key === '0') {
           fitMap();
+          return;
+        }
+        if (ev.key === 'h' || ev.key === 'H') {
+          focusHub();
           return;
         }
         if (ev.key === '+' || ev.key === '=') {
@@ -1350,6 +1565,8 @@
           closeNodeMedia({ immediate: false });
         } else if (state.active >= 0) {
           enterOverviewMode({ historyMode: 'push' });
+        } else if (state.mapFilter !== 'all') {
+          setMapFilter('all');
         }
         return;
       }
@@ -1391,7 +1608,6 @@
   }
 
   function stepTransitions(now) {
-    // 1. Shutter IN/OUT animation on #media
     if (state.shutter) {
       const sh = state.shutter;
       const k = clamp((now - sh.t0) / sh.dur, 0, 1);
@@ -1410,7 +1626,6 @@
       }
     }
 
-    // 2. Node Cockpit IN (565ms) / STEP (440ms) / OUT (260ms) choreography
     if (!state.transition) return;
     const tr = state.transition;
     const elapsed = Math.max(0, now - tr.t0);
@@ -1455,19 +1670,24 @@
       heroEl.style.setProperty('--sp-y', `${(14 * hEase).toFixed(2)}px`);
       heroEl.style.setProperty('--hero-op', (1 - hEase).toFixed(3));
     }
-    // Snap residual spring movement at the end of the authored transition.
     if (elapsed >= tr.dur) finishNodeSettled();
   }
 
   let lastFrameMs = 0;
   let lastPoseStr = '';
+  let rafId = 0;
 
   function frame(now) {
+    if (document.hidden) {
+      rafId = 0;
+      lastFrameMs = 0;
+      return;
+    }
+
     const dtMs = lastFrameMs > 0 ? Math.min(64, Math.max(1, now - lastFrameMs)) : 16.667;
     lastFrameMs = now;
     const dtFrames = dtMs / 16.667;
 
-    // Step Hero Spring Physics (when not running OUT tuck)
     if (!state.transition || state.transition.kind !== 'out') {
       if (scene.reduced) {
         heroSpringScale.snap(1);
@@ -1482,31 +1702,36 @@
       heroEl.style.setProperty('--sp-y', `${(heroSpringY.x + idleFloatY).toFixed(2)}px`);
     }
 
-    // Production Camera & Pointer Smoothing (Aura Clash UI standard: camAlpha 0.135, ptrAlpha 0.08)
-    const camAlpha = scene.reduced || state.dragging ? 1 : 1 - Math.pow(1 - 0.135, dtFrames);
+    const camAlpha = scene.reduced || state.dragging ? 1 : 1 - Math.pow(1 - 0.125, dtFrames);
     const ptrAlpha = scene.reduced || state.dragging ? 1 : 1 - Math.pow(1 - 0.08, dtFrames);
     const focus = state.active >= 0 ? pointAt(state.active) : null;
     const followPtr = !scene.reduced && !state.dragging && !focus;
 
     if (!state.dragging) {
-      state.px += ((followPtr ? state.tx * scene.parallax : 0) - state.px) * ptrAlpha;
-      state.py += ((followPtr ? state.ty * scene.parallax : 0) - state.py) * ptrAlpha;
+      const ptrScale = state.introVeiled ? 0.55 : scene.parallax;
+      state.px += ((followPtr ? state.tx * ptrScale : 0) - state.px) * ptrAlpha;
+      state.py += ((followPtr ? state.ty * ptrScale : 0) - state.py) * ptrAlpha;
     }
 
     const mapFloatY = !scene.reduced && !state.dragging && !focus ? Math.sin(now * 0.0012) * 4.2 : 0;
     const targetCamX = focus ? 800 - focus.x : scene.x;
     const targetCamY = (focus ? 450 - focus.y : scene.y) + mapFloatY;
-    const targetZoom = focus ? 1.75 : scene.zoom;
+    const targetZoom = focus ? 1.75 : (state.introVeiled && !scene.reduced ? scene.zoom * 0.72 : scene.zoom);
+    const targetPitch = state.introVeiled && !focus && !scene.reduced ? 20.5 : scene.pitch;
+    const targetRoll = state.introVeiled && !focus && !scene.reduced ? -4.2 : scene.roll;
 
     state.camX += (targetCamX - state.camX) * camAlpha;
     state.camY += (targetCamY - state.camY) * camAlpha;
+    state.pitch += (targetPitch - state.pitch) * camAlpha;
+    state.roll += (targetRoll - state.roll) * camAlpha;
     state.zoom = 1 / (1 / state.zoom + (1 / targetZoom - 1 / state.zoom) * camAlpha);
 
     if (!narrowQuery.matches) {
+      // Lusion Invariant: pointer parallax capped strictly <= 1.8 deg yaw, <= 1.2 deg pitch
       const pose =
-        `rotateX(${(scene.pitch - state.py * 1.35).toFixed(3)}deg) ` +
+        `rotateX(${(state.pitch - state.py * 1.2).toFixed(3)}deg) ` +
         `rotateY(${(state.px * 1.8).toFixed(3)}deg) ` +
-        `rotateZ(${scene.roll}deg) ` +
+        `rotateZ(${state.roll.toFixed(3)}deg) ` +
         `scale(${(state.fit * state.zoom).toFixed(6)}) ` +
         `translate(${state.camX.toFixed(2)}px, ${state.camY.toFixed(2)}px)`;
       if (pose !== lastPoseStr) {
@@ -1517,8 +1742,27 @@
 
     stepTransitions(now);
     fx.frame(now);
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
+
+  function ensureFrameLoop() {
+    if (!rafId && !document.hidden) {
+      lastFrameMs = 0;
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastFrameMs = 0;
+    } else {
+      ensureFrameLoop();
+    }
+  });
 
   function rectsOverlap(a, b, pad = 0) {
     return !(
@@ -1557,6 +1801,9 @@
     return {
       mode: state.active < 0 ? 'OVERVIEW' : 'JOURNEY',
       arkshiftMode: state.active < 0 ? 'map' : 'node',
+      introOpen: document.body.dataset.intro === 'open',
+      directoryOpen: document.body.dataset.directory === 'open',
+      mapFilter: state.mapFilter,
       compactViewport: narrowQuery.matches,
       activeNodeId: state.active >= 0 ? NODES[state.active].id : NODES[0].id,
       activeNodeIndex: state.active >= 0 ? state.active : 0,
@@ -1574,6 +1821,12 @@
     };
   }
 
+  function onStateChange(fn) {
+    if (typeof fn === 'function') {
+      stateListeners.push(fn);
+    }
+  }
+
   // Boot Sequence
   buildMapAndTethers();
   applyLayout();
@@ -1586,6 +1839,12 @@
   const forcePoster = bootParams.get('poster') === '1';
 
   if (initialDest.index >= 0) {
+    document.body.dataset.intro = 'closed';
+    state.introVeiled = false;
+    state.pitch = scene.pitch;
+    state.roll = scene.roll;
+    state.zoom = scene.zoom;
+
     const initialNode = NODES[initialDest.index];
     const isDirectSSR = document.body.getAttribute('data-initial-node-id') === initialNode.id;
     goToStation(initialNode.id, {
@@ -1608,7 +1867,7 @@
     });
   }
 
-  requestAnimationFrame(frame);
+  ensureFrameLoop();
 
   global.SceneEngine = {
     enterOverviewMode,
@@ -1618,7 +1877,13 @@
     closeNodeMedia,
     toggleNodeMedia,
     fitMap,
+    focusHub,
     zoomAt,
+    setMapFilter,
+    setIntroVeil,
+    fireIntroLaunchFx,
+    clearRailPreview: () => showRailPreview(''),
+    onStateChange,
     getDiagnostics
   };
 

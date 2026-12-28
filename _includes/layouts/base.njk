@@ -69,11 +69,19 @@
   {% endif %}
 </head>
 {% if isPortfolio %}
-<body data-mode="{{ 'node' if currentNode else 'map' }}" data-scene-state="static"{% if currentNode %} data-initial-node-id="{{ currentNode.id }}"{% endif %}>
+<body data-mode="{{ 'node' if currentNode else 'map' }}" data-intro="{{ 'closed' if currentNode else 'open' }}" data-scene-state="static"{% if currentNode %} data-initial-node-id="{{ currentNode.id }}"{% endif %}>
   <script>
-    if (new URLSearchParams(location.search).get('motion') === 'reduced') {
-      document.body.dataset.motion = 'reduced';
-    }
+    (function () {
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('motion') === 'reduced') {
+        document.body.dataset.motion = 'reduced';
+      }
+      if (document.body.dataset.initialNodeId || location.hash || qs.get('intro') === '0') {
+        document.body.dataset.intro = 'closed';
+      } else if (qs.get('intro') === '1') {
+        document.body.dataset.intro = 'open';
+      }
+    })();
   </script>
   {{ content | safe }}
 </body>
