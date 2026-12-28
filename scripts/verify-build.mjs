@@ -131,15 +131,14 @@ function checkDataAndLayoutSeparation() {
   const blueprint = nodes[1].dossier;
   assert.deepEqual(blueprint.examples.map(ex => ex.label), ['Default', 'Kỹ thuật', 'Living Prompt']);
   assert.equal(new Set(blueprint.examples.map(ex => ex.images?.gemini || ex.image)).size, 3);
+  assert.equal(new Set(blueprint.examples.flatMap(ex => [ex.images.gemini, ex.images.gpt])).size, 6);
+  assert.notEqual(blueprint.mascot, nodes[1].stageArt);
   for (const ex of blueprint.examples) {
     assert.ok(ex.vi && ex.en && ex.note && ex.alt, 'Incomplete Blueprint comparison');
     assert.ok(ex.images && typeof ex.images.gemini === 'string', 'Missing ex.images.gemini on Blueprint example');
     assert.equal(ex.image, ex.images.gemini, 'ex.image and ex.images.gemini should stay in sync');
     assert.ok(fs.existsSync(path.join(SITE_DIR, ex.images.gemini.replace(/^\//, ''))), 'Missing Gemini image ' + ex.images.gemini);
-    if (ex.images.gpt !== null && ex.images.gpt !== '') {
-      assert.equal(typeof ex.images.gpt, 'string', 'ex.images.gpt must be string path or null');
-      assert.ok(fs.existsSync(path.join(SITE_DIR, ex.images.gpt.replace(/^\//, ''))), 'Missing GPT image ' + ex.images.gpt);
-    }
+    assert.ok(ex.images.gpt && ex.gptAlt && fs.existsSync(path.join(SITE_DIR, ex.images.gpt)), 'Missing GPT image or alt for ' + ex.label);
   }
   assert.ok(blueprint.instruction.vi && blueprint.instruction.en, 'Missing Living Prompt instructions');
 
@@ -378,11 +377,13 @@ function checkDataAndLayoutSeparation() {
     'bp-compare-stage',
     'id="bp-large"',
     'id="bp-large-gpt"',
-    'id="bp-gpt-slot"',
     'seo-bp-grid'
   ]) {
     assert.ok(blueprintHtml.includes(bpMarker), `Blueprint page missing dual-engine marker: ${bpMarker}`);
   }
+
+  assert.ok(!blueprintHtml.includes('Khung dọc 3:4'), 'Duplicate aspect ratio label in Blueprint');
+  assert.ok(!blueprintHtml.includes('**'), 'Formatting markers leaked into the Blueprint page');
 
   const archiveVibHtml = readText(path.join(SITE_DIR, 'work', 'vib-its-her-2024-brand-roster', 'index.html'));
   const archiveLdMatches = [...archiveVibHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
@@ -588,6 +589,10 @@ async function checkHttpServing() {
     { path: '/assets/js/blueprint.js', expectedStatus: 200 },
     { path: '/assets/css/blueprint.css', expectedStatus: 200 },
     { path: '/assets/images/arkshift/witness-chibi.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/living-entity.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/set-default-gpt.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/set-technical-gpt.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/set-living-gpt.webp', expectedStatus: 200 },
     { path: '/assets/images/arkshift/set-default-gemini.webp', expectedStatus: 200 },
     { path: '/assets/images/arkshift/set-technical-gemini.webp', expectedStatus: 200 },
     { path: '/assets/images/arkshift/set-living-gemini.webp', expectedStatus: 200 },

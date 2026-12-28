@@ -745,9 +745,7 @@
 
   function populateNodeCockpit(node, opts = {}) {
     const codeEl = $('code');
-    const fileNoEl = $('file-no');
     delete codeEl.dataset.fxRaw;
-    delete fileNoEl.dataset.fxRaw;
     codeEl.textContent = node.code;
     if (crownNode00Icon) {
       crownNode00Icon.hidden = node.code !== '00';
@@ -767,7 +765,6 @@
 
     const leftData = renderLeftWingData(node, false);
     $('file-heading').textContent = leftData.heading;
-    fileNoEl.textContent = `Nº ${node.code}`;
     $('description').innerHTML = leftData.descriptionHTML;
     $('description').scrollTop = 0;
     $('actions').innerHTML = leftData.actionsHTML;
@@ -1113,7 +1110,6 @@
 
       if (TextFX) {
         TextFX.run($('code'), 'telemetry', { text: node.code, duration: 360 });
-        TextFX.run($('file-no'), 'telemetry', { text: `Nº ${node.code}`, duration: 380 });
       }
 
       state.transition = {
@@ -1158,7 +1154,6 @@
 
       if (TextFX) {
         TextFX.run($('code'), 'telemetry', { text: node.code, duration: 320 });
-        TextFX.run($('file-no'), 'telemetry', { text: `Nº ${node.code}`, duration: 340 });
       }
 
       state.transition = {

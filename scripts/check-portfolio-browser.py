@@ -34,7 +34,7 @@ def isolate_providers(page):
 
 
 def assert_route(page, base, path):
-    expect(page).to_have_url(base + path + "?motion=reduced")
+    expect(page).to_have_url(base + path)
     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", PUBLIC_URL + path)
     expect(page.locator('meta[property="og:url"]')).to_have_attribute("content", PUBLIC_URL + path)
     # Compare against the built permalink, independently of the client route table.
@@ -57,11 +57,14 @@ def check_journey(browser, base, width, height):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base)
-    expect(page.locator("body")).to_have_attribute("data-motion", "reduced")
+    assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
     expect(page.locator("#intro-gate button")).to_have_count(1)
     expect(page.locator("#intro-gate button")).to_have_text("Start")
     expect(page.locator("#intro-gate .rain-field canvas")).to_be_visible()
-    page.goto(base + "/?motion=full")
+    expect(page.locator("#btn-toggle-motion")).to_have_count(0)
+    expect(page.locator("#intro-viewfinder .intro-corner")).to_have_count(4)
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto(base)
     page.wait_for_function("window.SceneEngine && window.IntroGate && document.body.dataset.sceneState === '3d'")
     expect(page.locator("#intro-gate")).to_be_visible()
     page.locator("#btn-enter-map").click()
@@ -73,17 +76,19 @@ def check_journey(browser, base, width, height):
         expect(page.locator("#routes")).to_be_hidden()
         expect(page.locator("#cards .card")).to_have_count(len(STATIONS))
         expect(page.locator("#cards .card").first).to_be_in_viewport()
-    page.goto(base + "/?motion=reduced")
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(base)
     expect(page.locator("body")).to_have_attribute("data-scene-state", "3d")
-    expect(page.locator("body")).to_have_attribute("data-motion", "reduced")
+    assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
     expect(page.locator("#intro-gate")).to_be_visible()
     page.locator("#btn-enter-map").click()
-    assert page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
+    assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
     assert_route(page, base, "/")
     wing_positions = []
     for station in STATIONS[:2]:
         page.locator("#btn-next-node").click()
         assert_route(page, base, station["permalink"])
+        page.wait_for_function("() => !SceneEngine.getDiagnostics().stageMoving")
         if width > 960:
             # Compare tether anchors, since the left panel's content varies in height.
             wing_positions.append(page.evaluate("""() =>
@@ -91,8 +96,12 @@ def check_journey(browser, base, width, height):
                     const r = document.querySelector(selector).getBoundingClientRect();
                     return [r.x + r.width / 2, r.y + r.height / 2];
                 })"""))
-        animations = page.evaluate("document.getAnimations().map(a => a.animationName).filter(Boolean)")
-        assert not animations, animations
+        assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
+        if station == STATIONS[0]:
+            page.wait_for_function("document.getAnimations().some(a => a.animationName === 'energyArc')")
+        else:
+            # Compact layouts draw the aura in WebGL, outside the CSS animation list.
+            expect(page.locator("#main-aura-canvas, #ink-aura").filter(visible=True)).to_be_visible()
     if width > 960:
         assert all(abs(a - b) < 1 for a, b in zip(*wing_positions)), wing_positions
     page.go_back()
@@ -127,14 +136,19 @@ def check_contact_rows(page):
 
 
 def check_node00_dossier_and_witness(browser, base):
-    page = browser.new_page(viewport={"width": 1600, "height": 900})
+    page = browser.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
     isolate_providers(page)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(base + STATIONS[0]["permalink"] + "?motion=reduced")
+    page.goto(base + STATIONS[0]["permalink"])
     expect(page.locator("body")).to_have_attribute("data-scene-state", "3d")
     expect(page.locator("body")).to_have_attribute("data-mode", "node")
-    expect(page.locator("#dossier .status-meter")).to_have_count(5)
+    skills = STATIONS[0]["dossier"]["skills"]
+    meters = page.locator("#dossier .status-meter")
+    expect(meters).to_have_count(len(skills))
+    expect(meters.locator(".status-meter-val")).to_have_text([f"{s['pct']}%" for s in skills])
+    expect(meters.filter(has=page.locator(".status-arc")).locator(".status-meter-name")).to_have_text("Generalist")
+    page.wait_for_function("""() => document.getAnimations().some(a => a.animationName === 'energyArc')""")
     expect(page.locator("#profile-cover .rain-field canvas")).to_be_visible()
     expect(page.locator("#btn-toggle-directory, #directory-drawer")).to_have_count(0)
     page.keyboard.press("g")
@@ -148,11 +162,17 @@ def check_node00_dossier_and_witness(browser, base):
     expect(page.locator("#chat-prompts.choices-grid-2x2 .prompt-chip")).to_have_count(4)
     expect(page.locator("#media")).to_be_hidden()
 
-    page.locator("#play").click()
+    # The profile floats continuously. Click its visible center without waiting for a static box.
+    play = page.locator("#play")
+    expect(play).to_be_in_viewport()
+    box = play.bounding_box()
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     expect(page.locator("#media")).to_be_visible()
     expect(page.locator('#media .sheet[data-sheet-kind="profile"]')).to_be_visible()
     expect(page.locator("#crown-node00-icon")).to_be_visible()
     expect(page.locator("#media .timeline-card")).to_have_count(6)
+    for company in ["Bee Nguyen", "Tebi"]:
+        expect(page.locator("#media")).to_contain_text(company)
     check_contact_rows(page)
     for card in page.locator("#media .timeline-card").all():
         expect(card).to_have_css("opacity", "1")
@@ -172,7 +192,7 @@ def check_node00_dossier_and_witness(browser, base):
     assert page.evaluate("SceneEngine.getDiagnostics().cardClearsHud")
     assert not errors, errors
     page.close()
-    print("Node 00: 5 status bars, Witness grid, reduced-motion timeline and keyboard passed", flush=True)
+    print("Node 00: 5 status bars, Witness grid, animated timeline and keyboard passed", flush=True)
 
 
 def check_blueprint(browser, base, width):
@@ -187,10 +207,32 @@ def check_blueprint(browser, base, width):
     page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
         value: {writeText: async text => {window.copied = text;}}
     });""")
-    url = base + station["permalink"] + "?motion=reduced"
+    url = base + station["permalink"]
     page.goto(url)
     expect(page.locator("#blueprint")).to_be_visible()
-    expect(page.locator("#description")).to_contain_text(data["authorNote"][0])
+    expect(page.locator("#file-heading")).to_have_text("Living Prompt là gì?")
+    expect(page.locator(".bp-banner img")).to_have_attribute("src", data["mascot"])
+    expect(page.locator('#cards [data-index="1"] .still img')).to_have_attribute("src", station["stageArt"])
+    expect(page.locator("#description p")).to_have_text([p.replace("*", "") for p in data["authorNote"]])
+    expect(page.locator("#description em")).to_have_text(["Thất lạc cõi người", "Cho tôi xin một vé đi tuổi thơ"])
+    expect(page.locator("#chat-dock h2 small")).to_have_text("STAGE π.3.14")
+    expect(page.locator("#file-no")).to_have_count(0)
+    if width > 960:
+        for w, h in [(1280, 600), (1000, 480), (width, 844)]:
+            page.set_viewport_size({"width": w, "height": h})
+            page.wait_for_function("() => !SceneEngine.getDiagnostics().stageMoving")
+            clearance = page.evaluate("""async () => {
+                await document.fonts.ready;
+                await new Promise(requestAnimationFrame);
+                const extra = document.createElement('div');
+                extra.textContent = 'Một dòng phát sinh';
+                document.querySelector('#description').append(extra);
+                const gap = document.querySelector('.bottom-bar nav').getBoundingClientRect().top -
+                    document.querySelector('#dossier').getBoundingClientRect().bottom;
+                extra.remove();
+                return gap;
+            }""")
+            assert clearance >= 24, (w, h, clearance)
     expect(page.locator("#blueprint textarea, #blueprint [data-medium]")).to_have_count(0)
     photos = page.locator(".bp-gallery button")
     expect(photos).to_have_count(3)
@@ -212,19 +254,23 @@ def check_blueprint(browser, base, width):
     for i, ex in enumerate(data["examples"]):
         photos.nth(i).click()
         expect(viewer).to_be_visible()
+        expect(viewer.locator("#bp-view-title")).to_have_text(data["heading"])
+        for selector in (".bp-engine-col", ".bp-gallery button:first-child .bp-model-tag"):
+            colors = page.locator(selector).evaluate_all("els => els.map(el => getComputedStyle(el).backgroundColor)")
+            assert len(set(colors)) == 2, (selector, colors)
         gemini_src = (ex.get("images") or {}).get("gemini") or ex["image"]
         gpt_src = (ex.get("images") or {}).get("gpt")
         expect(viewer.locator("#bp-large")).to_have_attribute("src", gemini_src)
         assert viewer.locator("#bp-large").evaluate(
             "async el => {await el.decode(); return el.naturalWidth >= 900 && el.naturalHeight > el.naturalWidth;}"
         )
-        if gpt_src:
-            expect(viewer.locator("#bp-large-gpt")).to_be_visible()
-            expect(viewer.locator("#bp-gpt-slot")).to_be_hidden()
-        else:
-            expect(viewer.locator("#bp-gpt-slot")).to_be_visible()
-            expect(viewer.locator("#bp-large-gpt")).to_be_hidden()
-        expect(viewer.locator("#bp-note span:visible")).to_have_text(ex["note"])
+        expect(viewer.locator("#bp-large-gpt")).to_be_visible()
+        expect(viewer.locator("#bp-large-gpt")).to_have_attribute("src", gpt_src)
+        expect(viewer.locator("#bp-large-gpt")).to_have_attribute("alt", ex["gptAlt"])
+        assert viewer.locator("#bp-large-gpt").evaluate(
+            "async el => {await el.decode(); return el.naturalWidth === 960 && el.naturalHeight === 1280;}"
+        )
+        expect(viewer.locator("#bp-note span:visible")).to_have_text(ex["note"].replace("*", ""))
         before = viewer_positions()
         for tab in viewer.locator("[data-variant]").all():
             tab.click()
@@ -271,7 +317,8 @@ def check_blueprint(browser, base, width):
 def check_stacked_media(browser, base, width, reduced):
     page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=True)
     isolate_providers(page)
-    page.goto(base + ("/?intro=0&motion=reduced" if reduced else "/?intro=0"))
+    page.emulate_media(reduced_motion="reduce" if reduced else "no-preference")
+    page.goto(base + "/?intro=0")
     for index in (0, 4, 12):
         page.locator(f'#cards .card[data-index="{index}"]').tap()
         prompts = page.locator("#chat-prompts .prompt-chip")
@@ -310,11 +357,11 @@ def check_stacked_media(browser, base, width, reduced):
 
 
 def check_direct_video(browser, base, station, mode):
-    page = browser.new_page(java_script_enabled=(mode != "no-script"), viewport={"width": 390, "height": 844})
+    page = browser.new_page(reduced_motion="reduce", java_script_enabled=(mode != "no-script"), viewport={"width": 390, "height": 844})
     requests = isolate_providers(page)
     if mode == "no-3d":
         page.route("**/arkshift-fx.js", lambda route: route.fulfill(content_type="text/javascript", body=""))
-    page.goto(base + station["permalink"] + "?motion=reduced")
+    page.goto(base + station["permalink"])
     scene = {"3d": "3d", "no-3d": "fallback", "no-script": "static"}[mode]
     expect(page.locator("body")).to_have_attribute("data-scene-state", scene)
     container = ".node-media-slot" if mode == "3d" else ".seo-player-frame"
@@ -328,11 +375,50 @@ def check_direct_video(browser, base, station, mode):
     print(f"{station['slug']} ({mode}): one player document", flush=True)
 
 
+def check_full_motion_default(browser, base):
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    isolate_providers(page)
+    page.goto(base + "/")
+    expect(page.locator("#intro-gate .rain-field canvas")).to_be_visible()
+    assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
+    page.locator("#btn-enter-map").click()
+    expect(page.locator("#intro-gate")).to_be_hidden()
+    page.locator("#btn-next-node").click()
+    expect(page).to_have_url(base + STATIONS[0]["permalink"])
+    page.wait_for_function("""() => {
+        const animations = document.getAnimations().map(a => a.animationName);
+        return animations.includes('energySpark') && animations.includes('energyArc');
+    }""")
+    assert page.evaluate("""() => {
+        const duration = (bar, name) => bar.getAnimations({subtree:true})
+            .find(a => a.animationName === name).effect.getTiming().duration;
+        const max = document.querySelector('.status-meter.is-full');
+        const charging = document.querySelector('.status-meter:not(.is-full)');
+        return duration(max, 'energyFlow') === 1800 && duration(charging, 'energyFlow') === 3400 &&
+            duration(max, 'energyArc') / max.querySelectorAll('.status-arc path').length === 120;
+    }""")
+    page.reload()
+    assert not page.evaluate("SceneEngine.getDiagnostics().reducedMotion")
+    page.close()
+    print("Full FX default: intro, navigation, animated charge and lightning passed", flush=True)
+
+
 def check_wheel(browser, base):
-    page = browser.new_page(viewport={"width": 1000, "height": 670})
+    page = browser.new_page(viewport={"width": 1000, "height": 670}, reduced_motion="no-preference")
     isolate_providers(page)
     page.goto(base + STATIONS[0]["permalink"])
     expect(page.locator("body")).to_have_attribute("data-scene-state", "3d")
+    expect(page.locator("#profile-cover .intro-corner")).to_have_count(4)
+    page.wait_for_function("""skills => {
+        const bars = Array.from(document.querySelectorAll('.status-fill.is-charged'));
+        return bars.length === skills.length && bars.every((bar, i) => {
+            const names = bar.getAnimations({subtree:true}).map(a => a.animationName);
+            const pct = skills[i].pct;
+            return Math.abs(bar.offsetWidth - bar.parentElement.clientWidth * pct / 100) <= 1 &&
+                ['energyFlow','energySpark'].every(name => names.includes(name)) &&
+                names.includes('energyArc') === (pct === 100);
+        });
+    }""", arg=STATIONS[0]["dossier"]["skills"])
     page.mouse.move(5, 150)
 
     def expect_station(index):
@@ -386,6 +472,7 @@ def main():
             for width in (1440, 320):
                 check_blueprint(browser, base, width)
             check_node00_dossier_and_witness(browser, base)
+            check_full_motion_default(browser, base)
             check_wheel(browser, base)
             for width, height in [(1440, 900), (768, 1024), (390, 844)]:
                 check_journey(browser, base, width, height)

@@ -14,32 +14,28 @@
     </button>
   </div>
 {% endmacro %}
+<template id="bp-author">
+  {% for p in bp.authorNote %}<p>{{ p | hudEmphasis | safe }}</p>{% endfor %}
+  <div class="bp-signature">— Witness</div>
+</template>
 <section id="blueprint" aria-labelledby="bp-title" hidden>
   <header class="bp-banner">
     <h2 id="bp-title">Living <i>Prompt</i></h2>
-    <p>{{ bp.heading }} · Ba cách viết · Khung dọc <em>Gemini</em> | <em>GPT</em></p>
-    <img src="{{ catalog.nodes[1].stageArt }}" alt="Witness chibi" width="498" height="1040" draggable="false">
+    <p>{{ bp.heading }} · <em>Gemini</em> × <em>GPT</em></p>
+    <img src="{{ bp.mascot }}" alt="Witness chibi" width="498" height="1040" draggable="false">
   </header>
   <div class="bp-body">
     <div class="bp-gallery">
       {% for ex in bp.examples %}
-      {% set geminiSrc = ex.images.gemini if (ex.images and ex.images.gemini) else ex.image -%}
-      {% set gptSrc = ex.images.gpt if (ex.images and ex.images.gpt) else null -%}
       <button type="button" data-photo="{{ loop.index0 }}" aria-haspopup="dialog" aria-label="Mở khung đối chiếu Gemini và GPT — {{ ex.label }}">
         <span class="bp-pair-thumb">
           <span class="bp-thumb-cell is-gemini">
-            <b class="bp-model-tag is-gemini">Gemini</b>
-            <img src="{{ geminiSrc }}" alt="{{ ex.alt }}" width="960" height="1280" loading="lazy" draggable="false">
+            <b class="bp-model-tag">Gemini</b>
+            <img src="{{ ex.images.gemini }}" alt="{{ ex.alt }}" width="960" height="1280" loading="lazy" draggable="false">
           </span>
-          <span class="bp-thumb-cell is-gpt{% if not gptSrc %} is-pending{% endif %}">
-            <b class="bp-model-tag is-gpt">GPT</b>
-            {% if gptSrc %}
-            <img src="{{ gptSrc }}" alt="{{ ex.alt }} (GPT)" width="960" height="1280" loading="lazy" draggable="false">
-            {% else %}
-            <i class="bp-thumb-slot" aria-hidden="true">
-              <em>Chờ ảnh</em>
-            </i>
-            {% endif %}
+          <span class="bp-thumb-cell is-gpt">
+            <b class="bp-model-tag">GPT</b>
+            <img src="{{ ex.images.gpt }}" alt="{{ ex.gptAlt }}" width="960" height="1280" loading="lazy" draggable="false">
           </span>
         </span>
         <span class="bp-card-foot">
@@ -49,7 +45,7 @@
       </button>
       {% endfor %}
     </div>
-    <p class="bp-help">Bấm vào từng cặp khung dọc để đọc prompt và đối chiếu 2 model. Dán bản mẫu bên dưới vào AI của bạn để tự thử.</p>
+    <p class="bp-help">Chọn <strong>một cặp ảnh</strong> để đọc prompt. Sao chép <strong>bản mẫu</strong> để thử với AI của bạn.</p>
     <div class="bp-block">
       {{ toolbar("Bản mẫu", "bp-copy") }}
       <pre tabindex="0" class="scroll" data-hud-scroll aria-label="Hướng dẫn cho AI"><code id="bp-code">{{ bp.instruction.vi }}</code></pre>
@@ -57,36 +53,21 @@
   </div>
   <dialog id="bp-viewer" aria-labelledby="bp-view-title" data-hud-scroll>
     <header>
-      <h3 id="bp-view-title">{{ bp.heading }} <small>· Đối chiếu khung dọc 3:4 (Gemini vs GPT)</small></h3>
+      <h3 id="bp-view-title">{{ bp.heading }}</h3>
       <button id="bp-close" type="button" aria-label="Đóng khung đối chiếu" autofocus>✕</button>
     </header>
     <div class="bp-view-body">
-      <div class="bp-compare-stage" aria-label="Khung đối chiếu hai engine tạo ảnh">
+      <div class="bp-compare-stage" aria-label="Đối chiếu ảnh từ Gemini và GPT">
         <figure class="bp-engine-col is-gemini">
-          <figcaption class="bp-engine-bar">
-            <span class="bp-engine-pill is-gemini">GEMINI</span>
-            <small>Đã render · Khung dọc 3:4</small>
-          </figcaption>
+          <figcaption class="bp-engine-bar">Gemini</figcaption>
           <div class="bp-frame-3x4">
-            <img id="bp-large" src="{{ bp.examples[0].images.gemini if (bp.examples[0].images and bp.examples[0].images.gemini) else bp.examples[0].image }}" alt="{{ bp.examples[0].alt }}" width="960" height="1280">
+            <img id="bp-large" src="{{ bp.examples[0].images.gemini }}" alt="{{ bp.examples[0].alt }}" width="960" height="1280">
           </div>
         </figure>
         <figure class="bp-engine-col is-gpt">
-          <figcaption class="bp-engine-bar">
-            <span class="bp-engine-pill is-gpt">GPT</span>
-            <small id="bp-gpt-meta">{% if bp.examples[0].images and bp.examples[0].images.gpt %}Đã render · Khung dọc 3:4{% else %}Chờ ảnh đối chiếu · 3:4{% endif %}</small>
-          </figcaption>
+          <figcaption class="bp-engine-bar">GPT</figcaption>
           <div class="bp-frame-3x4">
-            <img id="bp-large-gpt" src="{{ bp.examples[0].images.gpt if (bp.examples[0].images and bp.examples[0].images.gpt) else '' }}" alt="" width="960" height="1280"{% if not (bp.examples[0].images and bp.examples[0].images.gpt) %} hidden{% endif %}>
-            <div id="bp-gpt-slot" class="bp-gpt-slot"{% if bp.examples[0].images and bp.examples[0].images.gpt %} hidden{% endif %}>
-              <i class="bp-reticle tl" aria-hidden="true"></i>
-              <i class="bp-reticle tr" aria-hidden="true"></i>
-              <i class="bp-reticle bl" aria-hidden="true"></i>
-              <i class="bp-reticle br" aria-hidden="true"></i>
-              <span class="bp-slot-tag">GPT · KHUNG DỌC 3:4</span>
-              <strong>Vị trí đối chiếu model</strong>
-              <p>Khung dành riêng cho ảnh render từ GPT trên cùng bản prompt bên cạnh để so trực tiếp góc máy, ánh sáng và chất liệu với Gemini.</p>
-            </div>
+            <img id="bp-large-gpt" src="{{ bp.examples[0].images.gpt }}" alt="{{ bp.examples[0].gptAlt }}" width="960" height="1280">
           </div>
         </figure>
       </div>
@@ -98,7 +79,7 @@
         </div>
         <p id="bp-note">
           {% for ex in bp.examples %}
-          <span aria-hidden="true">{{ ex.note }}</span>
+          <span aria-hidden="true">{{ ex.note | hudEmphasis | safe }}</span>
           {% endfor %}
         </p>
         <div class="bp-block">

@@ -237,9 +237,21 @@
     return `<div class="row"><b>${escapeHtml(label)}</b><span>${escapeHtml(value)}</span></div>`;
   }
 
+  const fullChargeArc = `
+    <svg class="status-arc" viewBox="0 0 300 26" preserveAspectRatio="none" focusable="false">
+      <path d="M0 13 25 15 39 9 36 14 61 11 77 18 91 12 88 16 120 8 114 15 140 12 154 16 181 9 177 14 203 11 224 17 218 12 245 15 260 9 258 14 282 10 300 13
+               M61 11 52 5 43 6 35 1 M140 12 132 19 126 18 118 25 M245 15 233 6 222 5 218 1"/>
+      <path d="M0 13 21 10 17 14 41 12 60 17 82 9 79 15 105 11 120 16 143 8 138 14 165 11 186 17 213 10 207 16 231 12 244 16 269 10 266 13 300 13
+               M41 12 33 20 25 19 16 24 M105 11 119 4 126 6 137 1 M231 12 216 20 207 19 200 24"/>
+      <path d="M0 13 18 16 37 8 34 13 54 10 66 14 82 12 97 18 94 14 116 9 126 13 152 15 170 8 166 14 192 11 218 16 240 9 236 14 267 11 278 16 300 13
+               M37 8 26 4 19 6 10 2 M126 13 145 4 153 6 169 1 M218 16 237 22 243 20 257 25"/>
+      <path d="M0 13 19 11 36 15 55 9 50 14 78 16 93 10 114 14 111 10 141 17 162 12 158 16 181 10 200 15 218 8 214 14 249 11 268 17 264 12 300 13
+               M78 16 89 22 98 19 111 24 M181 10 167 5 159 7 146 1 M249 11 264 4 275 6 285 2"/>
+    </svg>`;
+
   // Left 2.5D Sub-HUD Content:
   // - Node 00 (genesis-node): 5 Isekai/P3R Skewed Operator Status Bars
-  // - Node 01: Living Prompt author note
+  // - Node 01: Witness introduces Living Prompt
   // - Nodes 02..12: Film Production Specs
   function renderLeftWingData(node, isMediaOpen) {
     const d = node && node.dossier;
@@ -249,13 +261,17 @@
         .map((s, idx) => {
           const pct = Math.max(0, Math.min(100, Number(s.pct) || 0));
           return `
-            <div class="status-meter">
+            <div class="status-meter${pct === 100 ? ' is-full' : ''}">
               <div class="status-meter-head">
                 <span class="status-meter-name">${escapeHtml(s.label)}</span>
                 <span class="status-meter-val" data-text-fx="telemetry">${pct}%</span>
               </div>
               <div class="status-track">
-                <div class="status-fill" style="--pct:${pct}%;--bar-i:${idx}"></div>
+                <div class="status-fill" aria-hidden="true" style="--pct:${pct}%;--bar-i:${idx}">
+                  <i class="status-flow"></i>
+                  ${pct === 100 ? fullChargeArc : ''}
+                  <i class="status-tip"><i></i><i></i><i></i><i></i><i></i></i>
+                </div>
               </div>
             </div>`;
         })
@@ -270,10 +286,8 @@
 
     if (d?.kind === 'blueprint') {
       return {
-        heading: 'Góc tác giả',
-        descriptionHTML: `<h3>Vì sao tôi viết Living Prompt?</h3>` +
-          d.authorNote.map(p => `<p>${escapeHtml(p)}</p>`).join('') +
-          '<div class="bp-signature">Lương Bảo Huy</div>',
+        heading: 'Living Prompt là gì?',
+        descriptionHTML: document.getElementById('bp-author').innerHTML,
         actionsHTML: ''
       };
     }

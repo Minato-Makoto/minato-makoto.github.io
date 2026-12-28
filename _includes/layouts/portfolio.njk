@@ -39,6 +39,13 @@ isPortfolioLayout: true
     <i></i>
   </div>
 
+  {% macro corners() %}
+      <i class="intro-corner tl" aria-hidden="true"></i>
+      <i class="intro-corner tr" aria-hidden="true"></i>
+      <i class="intro-corner bl" aria-hidden="true"></i>
+      <i class="intro-corner br" aria-hidden="true"></i>
+  {% endmacro %}
+
   {% macro crest(icon) %}
     <div class="intro-crest-rig">
       <svg class="intro-iris-ring" viewBox="0 0 160 160" aria-hidden="true">
@@ -58,10 +65,7 @@ isPortfolioLayout: true
     <div class="rain-field" aria-hidden="true"></div>
     <div class="intro-scanlines" aria-hidden="true"></div>
     <div class="intro-viewfinder" id="intro-viewfinder">
-      <i class="intro-corner tl" aria-hidden="true"></i>
-      <i class="intro-corner tr" aria-hidden="true"></i>
-      <i class="intro-corner bl" aria-hidden="true"></i>
-      <i class="intro-corner br" aria-hidden="true"></i>
+      {{ corners() }}
       {{ crest('mark') }}
       <h2 class="intro-headline" id="intro-headline">
         <span>Welcome to the</span>
@@ -87,12 +91,6 @@ isPortfolioLayout: true
     </div>
 
     <div class="top-actions">
-      <button type="button" id="btn-toggle-motion" class="top-action-btn" aria-pressed="false" title="Bật / giảm chuyển động sân khấu">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2 10.5C4.2 5.5 6.4 5.5 8.5 8s3.8 2.5 5.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <span>FX</span>
-      </button>
       <button type="button" id="btn-open-intro" class="top-action-btn" title="Mở lại màn hình giới thiệu">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <polygon points="8,1 15,8 8,15 1,8" stroke="currentColor" stroke-width="1.8"/>
@@ -203,6 +201,7 @@ isPortfolioLayout: true
 
           <div id="profile-cover">
             <div class="rain-field" aria-hidden="true"></div>
+            {{ corners() }}
             {{ crest('node-00-icon') }}
             <h2>{{ catalog.author.name }}</h2>
           </div>
@@ -238,8 +237,7 @@ isPortfolioLayout: true
         <div class="wing-shell">
           <h2>
             <span class="stripes" aria-hidden="true"></span>
-            <span id="file-heading">{% if currentNode and currentNode.id == 'genesis-node' %}STATUS{% elseif currentNode and currentNode.dossier %}GÓC TÁC GIẢ{% else %}SẢN XUẤT{% endif %}</span>
-            <small id="file-no">Nº {{ currentNode.code if currentNode else '00' }}</small>
+            <span id="file-heading">{% if currentNode and currentNode.id == 'genesis-node' %}STATUS{% elseif currentNode and currentNode.dossier %}Living Prompt là gì?{% else %}SẢN XUẤT{% endif %}</span>
           </h2>
           <div id="description" class="scroll" data-hud-scroll tabindex="0" role="region" aria-labelledby="file-heading"></div>
           <div id="actions"></div>
@@ -257,7 +255,7 @@ isPortfolioLayout: true
           <h2>
             <span class="stripes" aria-hidden="true"></span>
             <span id="chat-channel-title">{{ catalog.witness.channelTitle }}</span>
-            <small>π.3.14</small>
+            <small>STAGE π.3.14</small>
           </h2>
           <div id="chat-stream" class="scroll chat-stream" data-hud-scroll tabindex="0" role="log" aria-labelledby="chat-channel-title" aria-live="polite">
             {% set dialogueExprs = catalog.witness.dialogueExpressions if catalog.witness.dialogueExpressions else null -%}
@@ -382,30 +380,25 @@ isPortfolioLayout: true
         </ul>
         {% elif currentNode.dossier.kind == 'blueprint' %}
         {% set bp = currentNode.dossier %}
-        <h3>{{ bp.heading }} · Ba cách viết &amp; Đối chiếu khung dọc Gemini vs GPT</h3>
+        <h3>{{ bp.heading }} · Ba cách viết · Gemini và GPT</h3>
         {% for example in bp.examples %}
-          {% set geminiImg = example.images.gemini if (example.images and example.images.gemini) else example.image -%}
-          {% set gptImg = example.images.gpt if (example.images and example.images.gpt) else null -%}
           <h4>{{ example.label }}</h4>
           <div class="seo-bp-grid">
-            <figure class="seo-bp-card">
-              <figcaption>Gemini · Khung dọc 3:4</figcaption>
-              <img src="{{ geminiImg }}" alt="{{ example.alt }}" width="960" height="1280" loading="lazy">
+            <figure class="seo-bp-card is-gemini">
+              <figcaption>Gemini</figcaption>
+              <img src="{{ example.images.gemini }}" alt="{{ example.alt }}" width="960" height="1280" loading="lazy">
             </figure>
-            <figure class="seo-bp-card">
-              <figcaption>GPT · Khung dọc 3:4</figcaption>
-              {% if gptImg %}
-              <img src="{{ gptImg }}" alt="{{ example.alt }} (GPT)" width="960" height="1280" loading="lazy">
-              {% else %}
-              <div class="seo-bp-pending">Khung đối chiếu 3:4 chừa sẵn cho kết quả render từ GPT trên cùng prompt.</div>
-              {% endif %}
+            <figure class="seo-bp-card is-gpt">
+              <figcaption>GPT</figcaption>
+              <img src="{{ example.images.gpt }}" alt="{{ example.gptAlt }}" width="960" height="1280" loading="lazy">
             </figure>
           </div>
-          <p>{{ example.note }}</p>
+          <p>{{ example.note | hudEmphasis | safe }}</p>
           <p>{{ example.vi }}</p><p lang="en">{{ example.en }}</p>
         {% endfor %}
-        <h3>Vì sao tôi viết Living Prompt?</h3>
-        {% for p in bp.authorNote %}<p>{{ p }}</p>{% endfor %}
+        <h3>Living Prompt là gì?</h3>
+        {% for p in bp.authorNote %}<p>{{ p | hudEmphasis | safe }}</p>{% endfor %}
+        <p>— Witness</p>
         <h3>Bản mẫu · Dán vào trợ lý AI của bạn</h3>
         <p style="white-space:pre-line"><code>{{ bp.instruction.vi }}</code></p>
         <p lang="en" style="white-space:pre-line"><code>{{ bp.instruction.en }}</code></p>

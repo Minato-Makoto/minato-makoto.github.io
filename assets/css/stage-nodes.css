@@ -218,40 +218,39 @@ body[data-mode="node"] #bleed {
   opacity: 0;
 }
 
+/* Two luminous rails meet at each viewfinder corner. */
 .intro-corner {
+  --edge: #ff375e;
+  --light: #ffe4cc;
+  --inset: -2px;
   position: absolute;
-  width: 26px;
-  height: 26px;
+  width: clamp(26px, 4vw, 45px);
+  aspect-ratio: 1;
   pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--light) 5%, var(--edge) 60%, transparent) left top / 100% 3px no-repeat,
+    linear-gradient(var(--light) 5%, var(--edge) 60%, transparent) left top / 3px 100% no-repeat;
+  filter: drop-shadow(0 0 3px var(--edge)) drop-shadow(0 0 9px var(--edge));
 }
-
-.intro-corner.tl {
-  top: -1px;
-  left: 0;
-  border-top: 3px solid var(--hot);
-  border-left: 3px solid var(--hot);
+.intro-corner::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle, white 10%, var(--light) 22%, transparent 69%);
+  box-shadow: 0 0 18px 3px var(--edge);
+  border-radius: 50%;
+  animation: crestPulse 3.4s ease-in-out infinite alternate;
 }
-
-.intro-corner.tr {
-  top: -1px;
-  right: 0;
-  border-top: 3px solid var(--paper);
-  border-right: 3px solid var(--paper);
-}
-
-.intro-corner.bl {
-  bottom: -1px;
-  left: 0;
-  border-bottom: 3px solid var(--paper);
-  border-left: 3px solid var(--paper);
-}
-
-.intro-corner.br {
-  bottom: -1px;
-  right: 0;
-  border-bottom: 3px solid var(--hot);
-  border-right: 3px solid var(--hot);
-}
+.intro-corner.tl { top: var(--inset); left: var(--inset); }
+.intro-corner.tr { top: var(--inset); right: var(--inset); transform: rotate(90deg); }
+.intro-corner.bl { bottom: var(--inset); left: var(--inset); transform: rotate(-90deg); }
+.intro-corner.br { bottom: var(--inset); right: var(--inset); transform: rotate(180deg); }
+.intro-corner:is(.tr, .bl) { --edge: #b77aff; --light: #fff5ff; }
+.intro-corner:is(.tr, .bl)::before { animation-delay: -3.4s; }
+#profile-cover .intro-corner { --inset: clamp(9px, 2.6cqw, 17px); width: clamp(21px, 6cqw, 38px); }
 
 .intro-crest-rig {
   position: relative;
@@ -261,10 +260,23 @@ body[data-mode="node"] #bleed {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle, #130914 35%, #ec123721 58%, transparent 69%);
+  background: radial-gradient(circle, #1b0819 29%, #ec123735 53%, transparent 70%);
+}
+.intro-crest-rig::before {
+  content: "";
+  position: absolute;
+  inset: -27%;
+  background: radial-gradient(circle, #fb175951, #e8104552 28%, #c819523b 41%, transparent 66%);
+  animation: crestPulse 2.6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes crestPulse {
+  from { opacity: .48; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1.07); }
 }
 
 .intro-iris-ring {
+  filter: drop-shadow(0 0 4px #ff335bbb);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -300,7 +312,7 @@ body[data-mode="node"] #bleed {
   height: 55%;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 0 24px rgba(236, 18, 55, 0.36));
+  filter: drop-shadow(0 0 2px #fff7ec8c) drop-shadow(0 0 7px #ff365be0) drop-shadow(0 0 19px #ff144d99);
 }
 
 .intro-brand-emblem img {

@@ -59,7 +59,7 @@
       { idx: '01', slot: 'roleDetail', label: 'Witness là ai?' },
       { idx: '02', slot: 'techDetail', label: 'Living Plugin' },
       { idx: '03', slot: 'makingOf', label: 'Ai làm site này?' },
-      { idx: '04', slot: 'why', label: 'Witness Triad' }
+      { idx: '04', slot: 'why', label: 'Entity là gì?' }
     ] : [
       { idx: '01', slot: 'roleDetail', label: 'Vai trò của Huy' },
       { idx: '02', slot: 'techDetail', label: 'Quy trình & hậu kỳ' },
@@ -164,7 +164,17 @@
       finishActiveStream = null;
       bubble.onclick = null;
       caret.remove();
-      bodySpan.textContent = chars.join('');
+      if (currentNode.dossier?.kind === 'blueprint' && slot !== 'greeting') {
+        const pieces = text.split(/(Living Prompt|Living Plugin|Witness|Entity|AI agent|Codex|Gemini)/g);
+        bodySpan.replaceChildren(...pieces.map((piece, i) => {
+          if (i % 2 === 0) return piece;
+          const term = document.createElement('strong');
+          term.textContent = piece;
+          return term;
+        }));
+      } else {
+        bodySpan.textContent = text;
+      }
 
       if (kaomoji) {
         const kSpan = document.createElement('span');

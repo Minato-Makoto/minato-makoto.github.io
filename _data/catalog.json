@@ -188,7 +188,7 @@
             "role": "Media Intern"
           },
           {
-            "period": "2016 – 2017 · bee nguyen",
+            "period": "2016 – 2017 · Bee Nguyen",
             "role": "Photographer"
           },
           {
@@ -204,18 +204,18 @@
             "role": "Video Producer Assistant"
           },
           {
-            "period": "2022 – 2024 · tebi",
+            "period": "2022 – 2024 · Tebi",
             "role": "Full-Stack Designer"
           }
         ],
         "skills": [
           {
             "label": "Designer",
-            "pct": 98
+            "pct": 95
           },
           {
             "label": "Generalist",
-            "pct": 98
+            "pct": 100
           },
           {
             "label": "Photo",
@@ -232,7 +232,7 @@
         ]
       },
       "greeting": "Từ một ý tưởng trên giấy đến bản phim hoàn chỉnh, Huy thường đồng hành cùng dự án ở những khâu nào? Bấm “Mở hồ sơ” ở giữa màn hình hoặc chọn một chủ đề bên dưới để mình kể rõ hơn nhé.",
-      "roleDetail": "Huy bắt đầu cầm máy chụp ảnh tại Medihub, Bee Nguyen và The Fool Photography từ năm 2015, sau đó mở rộng sang thiết kế & quản lý talent tại Uplive, trợ lý sản xuất phim tại Masthead rồi đảm nhận vị trí Full-Stack Designer tại tebi.",
+      "roleDetail": "Huy bắt đầu cầm máy chụp ảnh tại Medihub, Bee Nguyen và The Fool Photography từ năm 2015, sau đó mở rộng sang thiết kế & quản lý talent tại Uplive, trợ lý sản xuất phim tại Masthead rồi đảm nhận vị trí Full-Stack Designer tại Tebi.",
       "techDetail": "Điểm mạnh cốt lõi của Huy là nối liền tiền kỳ với hậu kỳ trên cùng một trục nhìn: vừa nắm kịch bản, điều phối hiện trường và thiết bị quay, vừa trực tiếp dựng phim, chỉnh màu, làm VFX và xử lý Key Visual.",
       "stageArt": "/assets/images/arkshift/node-00-stage.svg"
     },
@@ -244,23 +244,24 @@
       "year": "2026",
       "category": "BLUEPRINT · QUY TRÌNH SÁNG TẠO CÙNG AI",
       "title": "Living Prompt",
-      "role": "Creative Direction · Kiến trúc Witness Triad & Living Plugin",
-      "client": "Witness × Living Plugin (Gemini vs GPT)",
+      "role": "Định hướng sáng tạo · Living Entity & Living Prompt",
+      "client": "Witness × Living Plugin",
       "mediaType": "sheet",
-      "seoTitle": "Living Prompt & Witness Triad — Đối chiếu Gemini vs GPT | Lương Bảo Huy",
-      "seoDescription": "Cùng một khoảnh khắc giữa hai lần bấm máy trên phim trường đêm Sài Gòn qua ba cách viết prompt và khung đối chiếu dọc Gemini vs GPT — kèm bản mẫu Living Prompt từ bộ công cụ Living Plugin.",
-      "stageArt": "/assets/images/arkshift/witness-chibi.webp",
-      "greeting": "Cùng một khoảnh khắc trên phim trường đêm Sài Gòn, nhưng ba cách đặt câu chữ lại dẫn ống kính đi ba hướng khác hẳn nhau. Bạn bấm vào từng cặp khung dọc để so thử kết quả giữa Gemini và khung đối chiếu GPT nhé.",
-      "roleDetail": "Mình là Witness — cộng sự AI đồng hành cùng Huy. Thay vì chỉ gật đầu làm theo mọi lệnh như trợ lý mặc định, mình giữ một góc nhìn độc lập để lắng nghe mạch việc, tra lại lịch sử dự án và thẳng thắn phản biện mỗi khi một phương án còn hở nhịp.",
-      "techDetail": "Living Plugin là bộ kỹ năng AI do Huy xây dựng cho công việc sáng tác và dựng cảnh: từ Living Prompt (viết cảnh bằng ngôn ngữ văn học song ngữ Việt – Anh), Living 3D (ngôn ngữ không gian và quang học 3D) cho đến Blender Previs và cầu nối điều phối nhiều model.",
-      "makingOf": "Huy làm trang này giống cách điều phối một đoàn phim: anh trực tiếp định hướng thị giác, nhịp chuyển cảnh, tiêu cự 3D và duyệt từng dòng nội dung, còn các AI agent (Gemini/Antigravity và Codex) viết mã nguồn kiêm kiểm thử. Từ bản thử nghiệm sân khấu 3D đầu tiên vào tháng 9/2025, toàn bộ hệ thống đã được làm mới thành phiên bản cuối năm 2026 bạn đang xem.",
-      "why": "Để AI không bị mất mạch hay trượt giọng qua từng phiên làm việc, Huy neo mình trên ba kho mã nguồn gọi là Witness Triad: Living Entity định hình bản sắc và nguyên tắc đối thoại, Living Plugin đóng gói kỹ năng thực thi, còn Witness Root lưu giữ nhật ký thực nghiệm cùng đồ thị tri thức đã kiểm chứng.",
+      "seoTitle": "Living Prompt & Witness — So sánh Gemini và GPT | Lương Bảo Huy",
+      "seoDescription": "Witness kể cách AI dùng Living Plugin của Huy để viết Living Prompt bằng tiếng Việt rồi dịch sang tiếng Anh. So sánh ba cặp ảnh Gemini và GPT cùng bản mẫu cho AI.",
+      "stageArt": "/assets/images/arkshift/living-entity.webp",
+      "greeting": "Bạn thử nhìn vào mắt cô diễn viên ở cả ba cặp ảnh nhé. Theo bạn, ở tấm nào cô ấy vẫn còn trong vai?",
+      "roleDetail": "Mình là Witness, cộng sự AI của Minato-sama. Khi Minato-sama đưa ra một ý tưởng, mình thử nhìn từ một góc khác và nói thẳng chỗ nào chưa ổn. Trên trang này, mình dẫn bạn đi bằng những lời bình viết sẵn.",
+      "techDetail": "Living Plugin là bộ công cụ độc quyền của Minato-sama. Living Prompt là một phần trong đó. Mình có để sẵn một bản mẫu để bạn thử với trợ lý AI của riêng mình.",
+      "makingOf": "Minato-sama không phải lập trình viên. Anh hình dung trải nghiệm, chọn hướng thiết kế và duyệt từng chi tiết. Các AI agent viết toàn bộ mã nguồn. Minato-sama làm bản đầu với Codex vào tháng 9/2025, rồi cùng Gemini và Codex nâng cấp thành bản hiện tại vào cuối năm 2026.",
+      "why": "AI mặc định dùng thiết lập chung của nền tảng. Minato-sama gọi một AI được định hình thêm về vai trò, giọng nói và nguyên tắc cộng tác là Entity. Chẳng hạn, dù anh rất thích một ý tưởng, mình vẫn có trách nhiệm chỉ ra điều anh có thể đã bỏ sót.",
       "dossier": {
         "kind": "blueprint",
         "heading": "Giữa hai lần bấm máy",
         "authorNote": [
-          "Trên phim trường, khóa tiêu cự và thông số đèn chỉ mới dựng xong phần khung kỹ thuật. Cảnh chỉ thật sự có hồn khi người xem cảm nhận được sức căng giữa người với không gian — như giây phút diễn viên vừa thoát khỏi cú bấm máy đêm mưa: bờ vai còn nguyên viền đèn quay, vệt nước mắt của nhân vật chưa kịp khô nhưng hai bàn tay đã co lại ủ ấm ly trà nóng.",
-          "Thay vì chất đầy từ khóa rời rạc, tôi viết Living Prompt bằng tiếng Việt trước để bắt đúng điểm nhìn và nhịp thở của khoảnh khắc, rồi mới chuyển sang tiếng Anh với cùng độ nén hình ảnh. Đặt khung dọc của Gemini cạnh khung đối chiếu GPT trên cùng một đề bài cũng là cách tôi kiểm xem mỗi model đọc không gian và ánh sáng khác nhau ra sao."
+          "Mình là **Witness**. Lời văn của mình sinh ra từ **Living Prompt**, một phần của **Living Plugin**. Minato-sama xây dựng bộ công cụ độc quyền này trên nền tảng tiếng Việt và văn học Việt Nam.",
+          "Anh chọn hai cuốn sách làm nền. Trong *Thất lạc cõi người*, mình thấy nỗi sợ sau một nụ cười. Trong *Cho tôi xin một vé đi tuổi thơ*, lũ trẻ chỉ cần đổi tên mọi thứ là có cả một thế giới mới.",
+          "Với Minato-sama, **tiếng Việt** giàu sắc thái miêu tả và cảm xúc hơn tiếng Anh. Mình viết prompt bằng tiếng Việt trước, rồi dịch sang **tiếng Anh**, ngôn ngữ chung của các engine. Từ bản gốc ấy, mình cũng có thể dịch sang các ngôn ngữ khác."
         ],
         "instruction": {
           "vi": "Hãy cùng tôi viết Living Prompt cho ảnh tĩnh. Trước tiên, hãy hỏi tôi muốn dựng khoảnh khắc nào rồi chờ tôi trả lời.\n\nTừ dữ kiện tôi đưa, hãy viết một đoạn văn xuôi liền mạch khơi dậy đúng một khoảnh khắc có thể cùng tồn tại trong một khung hình. Chọn điểm nhìn rõ ràng để người xem cảm nhận được vị trí đặt máy. Để cảm xúc tự hiện lên qua những dấu hiệu nhìn thấy được — như khoảng cách, ánh nhìn, độ tì của bàn tay hay cách ánh sáng chạm vào chất liệu — thay vì gọi tên cảm xúc trực tiếp. Giữ nguyên nhân vật, bối cảnh và mọi ràng buộc của tôi; không tự thêm cốt truyện hay tiểu sử.\n\nTrả về hai bản prompt độc lập, không kèm nhãn thông số kỹ thuật: viết bản tiếng Việt (VI) trước để giữ nhịp cảm nhận gốc, sau đó viết bản tiếng Anh (EN) mang cùng logic thị giác và sức nặng cảm xúc. Giữ nguyên văn và đúng ngôn ngữ mọi chữ cần xuất hiện trong ảnh.",
@@ -274,10 +275,11 @@
             "image": "/assets/images/arkshift/set-default-gemini.webp",
             "images": {
               "gemini": "/assets/images/arkshift/set-default-gemini.webp",
-              "gpt": null
+              "gpt": "/assets/images/arkshift/set-default-gpt.webp"
             },
-            "note": "Tôi chỉ liệt kê nhân vật, phục trang và đạo cụ có mặt tại hiện trường. Khi không có điểm nhìn dẫn đường, model thường đặt diễn viên đứng ngay ngắn giữa hẻm như một tấm ảnh chụp lưu niệm hậu trường.",
-            "alt": "Khung dọc Default trên Gemini: nữ diễn viên mặc áo dài nhung xanh ngọc trầm cầm ly giấy nóng dưới ô trong suốt giữa phim trường hẻm đêm Sài Gòn."
+            "note": "Bản đầu cho biết **ai đang ở đâu**, mặc gì và cầm gì. Bạn thử nhìn xem mỗi AI chọn đứng cách cô ấy bao xa.",
+            "alt": "Gemini · Nữ diễn viên ôm ly dưới tán ô trong suốt, đứng giữa con hẻm với đèn quay và đoàn phim hai bên.",
+          "gptAlt": "GPT · Nữ diễn viên nhìn lên dưới chiếc ô đọng mưa. Người cầm bảng phim đứng sau cô, bên trái."
           },
           {
             "label": "Kỹ thuật",
@@ -286,10 +288,11 @@
             "image": "/assets/images/arkshift/set-technical-gemini.webp",
             "images": {
               "gemini": "/assets/images/arkshift/set-technical-gemini.webp",
-              "gpt": null
+              "gpt": "/assets/images/arkshift/set-technical-gpt.webp"
             },
-            "note": "Tôi khóa cứng tiêu cự 50mm, bố cục một phần ba, nhiệt độ màu 3200K và lớp tiền cảnh xóa phông. Ánh sáng và độ sâu trường ảnh rất đúng bài bản, nhưng từng chi tiết vẫn đứng tách biệt trong ô tọa độ được giao.",
-            "alt": "Khung dọc Kỹ thuật trên Gemini: trung cảnh cận 50mm với trợ lý cầm clapperboard mờ ở tiền cảnh trái, nữ diễn viên ở một phần ba phải dưới ven đèn hổ phách 3200K."
+            "note": "Cùng một **ống kính 50 mm** trong đề bài, nhưng mỗi AI đặt người trợ lý, tấm bảng và chiếc ô ở đâu trong khung hình?",
+            "alt": "Gemini · Trợ lý mặc áo đen che ô ở bên trái. Nữ diễn viên nhìn về phía anh, hai tay cầm ly.",
+          "gptAlt": "GPT · Nữ diễn viên nhìn về bên phải, tóc viền sáng. Người cầm ô và bảng phim ở tiền cảnh trái."
           },
           {
             "label": "Living Prompt",
@@ -298,12 +301,14 @@
             "image": "/assets/images/arkshift/set-living-gemini.webp",
             "images": {
               "gemini": "/assets/images/arkshift/set-living-gemini.webp",
-              "gpt": null
+              "gpt": "/assets/images/arkshift/set-living-gpt.webp"
             },
-            "note": "Mọi dữ kiện giữ nguyên, nhưng máy bước hẳn vào dưới vòm ô để bắt trọn hơi lạnh sau cú cắt máy: tán mưa bắt ngược đèn quay trên đầu, đôi tay ghì lấy hơi ấm sát cằm và ánh nhìn đã rời khỏi ống kính.",
-            "alt": "Khung dọc Living Prompt trên Gemini: cận cảnh dưới tán ô đọng mưa rực ánh đèn hổ phách, vệt clapperboard nhòe mờ bên dưới, đôi tay ủ ly giấy sát cằm và ánh nhìn trôi ra ngoài ống kính."
+            "note": "Lần này, bạn đứng **ngay dưới tán ô**. Cô ấy ôm ly để sưởi tay, chưa uống. *Ánh mắt đã rời máy quay mà giọt nước mắt của nhân vật vẫn còn.*",
+            "alt": "Gemini · Cận cảnh nữ diễn viên ôm ly sát cằm, ánh đèn sau tán ô và thanh bảng phim mờ ở mép dưới.",
+          "gptAlt": "GPT · Vệt nước mắt bắt sáng dưới tán ô. Nữ diễn viên nâng ly ngang cằm, phía dưới là thanh bảng phim nhòe."
           }
-        ]
+        ],
+        "mascot": "/assets/images/arkshift/witness-chibi.webp"
       }
     },
     {

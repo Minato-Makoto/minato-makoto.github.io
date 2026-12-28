@@ -8,8 +8,6 @@
   const viewer = $('viewer');
   const largeGemini = $('large');
   const largeGpt = $('large-gpt');
-  const gptSlot = $('gpt-slot');
-  const gptMeta = $('gpt-meta');
   const choices = root.querySelectorAll('[data-variant]');
   const notes = $('note').children;
   const languages = root.querySelectorAll('[data-lang]');
@@ -50,25 +48,10 @@
   function selectPhoto(i) {
     index = (i + data.examples.length) % data.examples.length;
     const ex = data.examples[index];
-    const geminiSrc = (ex.images && ex.images.gemini) || ex.image;
-    const gptSrc = ex.images && ex.images.gpt ? ex.images.gpt : '';
-
-    largeGemini.src = geminiSrc;
+    largeGemini.src = ex.images.gemini;
     largeGemini.alt = ex.alt;
-
-    if (gptSrc) {
-      largeGpt.src = gptSrc;
-      largeGpt.alt = `${ex.alt} (GPT)`;
-      largeGpt.hidden = false;
-      gptSlot.hidden = true;
-      if (gptMeta) gptMeta.textContent = 'Đã render · Khung dọc 3:4';
-    } else {
-      largeGpt.removeAttribute('src');
-      largeGpt.alt = '';
-      largeGpt.hidden = true;
-      gptSlot.hidden = false;
-      if (gptMeta) gptMeta.textContent = 'Chờ ảnh đối chiếu · 3:4';
-    }
+    largeGpt.src = ex.images.gpt;
+    largeGpt.alt = ex.gptAlt;
 
     choices.forEach((button, idx) => {
       button.setAttribute('aria-pressed', String(idx === index));

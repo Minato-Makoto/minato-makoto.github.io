@@ -3,6 +3,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "public/google96fbb76f00681fc4.html": "google96fbb76f00681fc4.html" });
   eleventyConfig.addPassthroughCopy({ "public/.nojekyll": ".nojekyll" });
 
+  // Only prose uses emphasis. Prompts and clipboard text stay literal.
+  eleventyConfig.addFilter("hudEmphasis", (text) => String(text)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>"));
+
   eleventyConfig.addFilter("safeJson", (value, indent = 0) => {
     return JSON.stringify(value, null, indent).replace(/<\//g, "<\\/");
   });
@@ -145,7 +151,7 @@ export default function (eleventyConfig) {
         "hasPart": node.dossier.examples.map((ex) => ({
           "@type": "ImageObject",
           "name": `${node.dossier.heading} — ${ex.label} (Gemini 3:4)`,
-          "description": ex.note,
+          "description": ex.note.replace(/(\*{1,2})([^*]+)\1/g, "$2"),
           "contentUrl": new URL(ex.images?.gemini || ex.image, siteUrl).href,
           "width": 960,
           "height": 1280

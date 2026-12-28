@@ -78,9 +78,6 @@
   <script>
     (function () {
       var qs = new URLSearchParams(location.search);
-      if (qs.get('motion') === 'reduced' || (qs.get('motion') !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        document.body.dataset.motion = 'reduced';
-      }
       if (document.body.dataset.initialNodeId || location.hash || qs.get('intro') === '0') {
         document.body.dataset.intro = 'closed';
       } else if (qs.get('intro') === '1') {
