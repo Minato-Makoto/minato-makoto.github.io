@@ -3,11 +3,11 @@ name: Build Static Portfolio and Verify SEO
 on:
   push:
     branches:
-      - codex/portfolio-rebuild
+      - beta
       - main
   pull_request:
     branches:
-      - codex/portfolio-rebuild
+      - beta
       - main
   workflow_dispatch:
 

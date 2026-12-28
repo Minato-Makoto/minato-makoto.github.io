@@ -10,7 +10,7 @@ Yêu cầu **Node.js `>= 20`**.
 # Cài đặt dependency theo lockfile
 npm ci
 
-# Chạy máy chủ xem trước cục bộ (mặc định http://localhost:8080/)
+# Chạy máy chủ xem trước cục bộ (mặc định http://localhost:4321/)
 npm start
 
 # Xóa sạch _site/ và dựng lại toàn bộ bản tĩnh
@@ -42,6 +42,6 @@ Trên màn hình rộng hơn 960 px, cuộn để thu phóng bản đồ và ké
 
 ## 3. Xuất bản & SEO
 
-- Workflow `.github/workflows/build-portfolio.yml` chạy `npm ci` → `npm run build` → `npm run verify` trên nhánh `codex/portfolio-rebuild`, `main` và Pull Request; bước upload artifact và deploy GitHub Pages chỉ kích hoạt trên nhánh `main`.
+- Workflow `.github/workflows/build-portfolio.yml` chạy `npm ci` → `npm run build` → `npm run verify` trên nhánh `beta`, `main` và Pull Request; bước upload artifact và deploy GitHub Pages chỉ kích hoạt trên nhánh `main`.
 - Năm dự án YouTube đủ metadata công khai đang xuất schema `VideoObject`; sáu dự án Google Drive xuất `CreativeWork` cho tới khi xác nhận quyền phát/thumbnail khách và `uploadDate` thực tế rồi bật `video.exportVideoObject: true` trong `_data/catalog.json`.
 - Xem chi tiết nguồn mã nguồn mở và mã nội bộ tái sử dụng tại `THIRD_PARTY_NOTICES.md`.
