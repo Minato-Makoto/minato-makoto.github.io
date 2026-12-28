@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+
 export default function (eleventyConfig) {
+  eleventyConfig.addGlobalData("bootMark", () => readFileSync("assets/images/arkshift/mark.svg", "utf8"));
   eleventyConfig.addPassthroughCopy({ "assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "public/google96fbb76f00681fc4.html": "google96fbb76f00681fc4.html" });
   eleventyConfig.addPassthroughCopy({ "public/.nojekyll": ".nojekyll" });

@@ -23,6 +23,8 @@
   const easeInCubic = (t) => Math.pow(clamp(t, 0, 1), 3);
 
   function canInitializeScene() {
+    // A delayed download must not replace the reading view after boot timed out.
+    if (document.body.dataset.sceneState === 'fallback') return false;
     if (!Data || !FXLib || !SubHud || !global.PortfolioRoutes) return false;
     try {
       const params = new URLSearchParams(global.location.search || '');

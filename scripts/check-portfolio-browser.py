@@ -51,6 +51,37 @@ def assert_route(page, base, path):
     assert actual == expected, f"Head diverged from static HTML on {path}"
 
 
+def check_boot(browser, base):
+    # Hold the deferred engine until the browser has painted the static document.
+    for width, height, path in [(1440, 900, "/"), (390, 844, STATIONS[0]["permalink"])]:
+        page = browser.new_page(viewport={"width": width, "height": height})
+        isolate_providers(page)
+        pending = []
+        page.route("**/scene-engine.js", lambda route: pending.append(route))
+        page.goto(base + path, wait_until="commit")
+        page.wait_for_function("document.readyState === 'interactive'")
+        expect(page.locator("#scene-boot svg")).to_be_visible()
+        expect(page.locator(".seo-fallback-shell")).to_be_hidden()
+        expect(page.locator("#intro-gate")).to_be_hidden()
+        pending.pop().continue_()
+        expect(page.locator("#scene-boot")).to_be_hidden()
+        expect(page.locator(".seo-fallback-shell")).to_be_hidden()
+        expect(page.locator("#btn-enter-map" if path == "/" else "#profile-cover")).to_be_visible()
+        page.close()
+
+    for failure in ("no-script", "scene-engine.js", "intro-gate.js"):
+        page = browser.new_page(java_script_enabled=(failure != "no-script"))
+        isolate_providers(page)
+        if failure != "no-script":
+            page.route("**/" + failure, lambda route: route.abort())
+        page.goto(base)
+        expect(page.locator("#scene-boot")).to_be_hidden()
+        expect(page.locator("#intro-gate")).to_be_hidden()
+        expect(page.locator(".seo-fallback-shell h1")).to_be_visible()
+        page.close()
+    print("Boot: delayed engine, direct node, no JS and missing scripts passed", flush=True)
+
+
 def check_journey(browser, base, width, height):
     page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
     isolate_providers(page)
@@ -469,6 +500,7 @@ def main():
         base = f"http://127.0.0.1:{server.server_port}"
         browser = playwright.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         try:
+            check_boot(browser, base)
             for width in (1440, 320):
                 check_blueprint(browser, base, width)
             check_node00_dossier_and_witness(browser, base)

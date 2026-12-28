@@ -57,6 +57,43 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   {% if isPortfolio %}
+  <style>
+    /* Keep the first frame independent of external images and scene scripts. */
+    body[data-boot] .seo-fallback-shell { display: none; }
+    #scene-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 15% 24%, #460c2559, transparent 46%),
+        radial-gradient(ellipse at 88% 80%, #47117242, transparent 44%), #07060f;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease-in, visibility 0s 320ms;
+    }
+    body[data-boot] #scene-boot {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+    #scene-boot svg {
+      width: min(28vw, 16vh, 120px);
+      filter: drop-shadow(0 0 3px #fff7ec88) drop-shadow(0 0 10px #ff365bdf) drop-shadow(0 0 28px #ff144d99);
+      opacity: 0;
+      transition: opacity 155ms ease-out;
+    }
+    body[data-boot] #scene-boot svg {
+      opacity: 1;
+      animation: boot-pulse 1.3s ease-in-out infinite alternate;
+    }
+    @keyframes boot-pulse {
+      from { transform: scale(.94); }
+      to { transform: scale(1.04); }
+    }
+  </style>
   <link rel="preload" href="/assets/fonts/barlow-condensed-vietnamese-900-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/display.css">
@@ -83,8 +120,23 @@
       } else if (qs.get('intro') === '1') {
         document.body.dataset.intro = 'open';
       }
+
+      // With scripts disabled the original static document stays visible.
+      var body = document.body;
+      body.dataset.boot = '';
+      function finishBoot() {
+        if (!body.hasAttribute('data-boot')) return;
+        clearTimeout(deadline);
+        if (!window.SceneEngine || (body.dataset.intro === 'open' && !window.IntroGate)) {
+          body.dataset.sceneState = 'fallback';
+        }
+        body.removeAttribute('data-boot');
+      }
+      var deadline = setTimeout(finishBoot, 12000);
+      document.addEventListener('DOMContentLoaded', finishBoot, { once: true });
     })();
   </script>
+  <div id="scene-boot" aria-hidden="true">{{ bootMark | safe }}</div>
   {{ content | safe }}
 </body>
 {% else %}
