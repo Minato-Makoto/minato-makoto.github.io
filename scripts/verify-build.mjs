@@ -588,7 +588,7 @@ async function checkHttpServing() {
     { path: '/work/vib-its-her-2024-brand-roster/', expectedStatus: 200 },
     { path: '/assets/js/blueprint.js', expectedStatus: 200 },
     { path: '/assets/css/blueprint.css', expectedStatus: 200 },
-    { path: '/assets/images/arkshift/witness-chibi.webp', expectedStatus: 200 },
+    { path: '/assets/images/arkshift/witness-chibi.png', expectedStatus: 200 },
     { path: '/assets/images/arkshift/living-entity.webp', expectedStatus: 200 },
     { path: '/assets/images/arkshift/set-default-gpt.webp', expectedStatus: 200 },
     { path: '/assets/images/arkshift/set-technical-gpt.webp', expectedStatus: 200 },

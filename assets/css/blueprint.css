@@ -83,13 +83,14 @@ body[data-blueprint] #description p:first-child strong:nth-child(2) { color: #aa
 }
 .bp-banner img {
   position: absolute;
-  right: 18px;
-  top: -6px;
-  width: 96px;
+  /* Frame the native PNG's transparent side margins without shrinking Witness. */
+  right: -11px;
+  top: -3px;
+  width: 146px;
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(9, 5, 18, 0.55));
-  mask-image: linear-gradient(black 44%, transparent 56%);
+  mask-image: linear-gradient(black 42%, transparent 51%);
 }
 .bp-banner h2 {
   font: italic 900 44px/1 'Ark Display', var(--display);
@@ -355,7 +356,7 @@ body[data-blueprint] #description p:first-child strong:nth-child(2) { color: #aa
   body[data-blueprint] #category { font: italic 900 clamp(13px, 3.8vw, 17px)/1.1 'Ark Display', var(--display); white-space: normal; text-wrap: balance; text-align: center; }
   body[data-blueprint] #year { font-size: 11px; padding: 3px 5px; }
   .bp-banner { padding: 14px 86px 10px 11px; min-height: 76px; }
-  .bp-banner img { right: 6px; top: -4px; width: 76px; }
+  .bp-banner img { right: -14px; width: 116px; }
   .bp-banner h2 { font-size: clamp(24px, 7.6vw, 36px); }
   .bp-banner p { font-size: clamp(11px, 3vw, 14px); }
   .bp-body { padding: 6px 9px 12px; }
